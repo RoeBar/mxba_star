@@ -52,8 +52,8 @@ class LowLevelSearch(AStar):
             if current.position == vg.position:
                 return current.f, self.reconstruct_path(current)
             # 2. Pruning: If current total cost exceeds the bound, stop early.
-            elif min_f != math.inf and current.f + start_g > min_f:
-                return -1*current.f, []
+            elif min_f != math.inf and current.f > min_f:
+                return -1 * current.f, []
             # 3. Expand neighbors
             else:
                 # add_to_close will update count_expanded.
@@ -88,7 +88,8 @@ class LowLevelSearch(AStar):
                     self.local_walls += 1
             return True
         elif self.high_level_open_list is not None and self.high_level_open_list.contains(node.position):
-            if self.high_level_open_list.get(node.position).g < node.g + self.start_g:
+            # FIXED: node.g already includes start_g. Also changed to <=
+            if self.high_level_open_list.get(node.position).g <= node.g:
                 self.wall_list.add(node.position)
                 self.local_walls += 1
                 return True

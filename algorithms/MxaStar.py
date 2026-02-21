@@ -38,73 +38,93 @@ class MXAStar(AStar):
         super().add_2_close(node)
         self.last_iteration += 1
     #done
-    def calc_h(self, v1: Node, v2: Node) -> int|float:
+    def calc_h(self, v1: Node, v2: Node) -> int | float:
         """
         Calculates the heuristic.
         If walls have been discovered, it uses the Oracle to find the true shortest path.
         note: return float if return math.inf, else return int.
         """
-        # If no walls known yet, use standard Manhattan
+        # If no walls known yet, use standard Manhattan/Diagonal distance
         if len(self.wall_list) == 0:
             return self.base_h_func_min_max(v1.position, v2.position)[0]
 
-        # Check cache: if we already calculated h for this node with the current set of walls
+        # Check cache: Return the stored true heuristic if it matches current wall constraints
         if v1.position in self.h_updated and \
                 self.h_updated[v1.position][0] == len(self.wall_list) and \
                 self.h_updated[v1.position][1] > 0 and \
                 self.h_updated[v1.position][1] != math.inf:
             return self.h_updated[v1.position][1]
 
-        # find min_f for pruning the oracle search
+        # Find min_f for pruning the oracle search
         min_f_bound = math.inf
         peek_node = self.open_list.peek()
         if peek_node:
             min_f_bound = peek_node.f
-        # setup and run the oracle
+
+        # Setup and run the oracle
         oracle = self.get_low_level_oracle()
         path_len, path = oracle.search(v1, v2, start_g=v1.g, min_f=min_f_bound)
-        # Update local stats from the sub-search
-        self.local_generated=+ oracle.nodes_generated
-        self.local_expanded=+ oracle.nodes_expanded
-        self.local_walls=+ oracle.local_walls
-        # Cache the result
-        self.h_updated[v1.position] = (len(self.wall_list), path_len)
 
-        # Handle pruning/infinity results
-        if path_len < 0:
-            path_len = path_len * -1
+        # Fix: Use += instead of =+ to accumulate statistics rather than resetting them!
+        self.local_generated += oracle.nodes_generated
+        self.local_expanded += oracle.nodes_expanded
+        self.local_walls += oracle.local_walls
+
+        # Calculate the actual heuristic value (h)
         if path_len == math.inf:
-            return math.inf
-        return path_len
+            result_h = math.inf
+        elif path_len < 0:
+            # Handle cases where path_len might be encoded/flagged
+            result_h = (path_len * -1) - v1.g
+        else:
+            result_h = path_len - v1.g
 
-    #todo
+        # Fix: Store result_h in cache instead of the inflated path_len!
+        self.h_updated[v1.position] = (len(self.wall_list), result_h)
+
+        return result_h
+    #done
     def get_next_expansion_node(self) -> Node | None:
-        vn = self.open_list.pop()
-        done = (vn.generation_iteration == self.last_iteration)
-        while not done:
-            current_h=vn.h
+        while not self.open_list.is_empty():
+            vn = self.open_list.pop()
+
+            if vn is None:
+                return None
+
+            # 1. Check if the node is updated to the current generation (the check previously missed)
+            if vn.generation_iteration == self.last_iteration:
+                return vn
+
+            # 2. Node is outdated - recalculate using the oracle
+            current_h = vn.h
             new_h = self.calc_h(vn, self.vg)
-            # case A: Path blocked (Inf)
+
+            # Case A: Path blocked (Infinity)
             if new_h == math.inf:
-                vn.h = new_h
+                vn.h = math.inf
                 vn.f = math.inf
                 self.generated_before.add(vn.position)
-                self.add_to_open(vn)    # can replace it with add to close but the what original MXA did
-                self.last_iteration += 1
-                vn = self.open_list.pop() # get next node
-                self.lazy_switch += 1   # increase counter of recalculation of heuristic
+                self.add_2_close(vn)
+                self.lazy_switch += 1
+                # Loop continues and will automatically fetch the next node
                 continue
+
+            # Case B: Heuristic Increased (Found new obstacles)
             elif current_h < new_h:
                 vn.h = new_h
                 vn.f = vn.g + vn.h
+                vn.generation_iteration = self.last_iteration
                 self.add_to_open(vn)
-                vn = self.open_list.pop() # get next node
-                self.lazy_switch += 1   # increase counter of recalculation of heuristic
+                self.lazy_switch += 1
+                # Loop returns to the start to pull the new best node
                 continue
-                # Case: Heuristic is consistent or lower (Good to go) or vn = none
+
+            # Case C: Heuristic is consistent or lower
             else:
-                done = True
-        return vn
+                vn.generation_iteration = self.last_iteration
+                return vn
+
+        return None
     #done
     def get_low_level_oracle(self)-> LowLevelSearch:
         obstacles = set(self.closed_list.keys()) | self.wall_list
