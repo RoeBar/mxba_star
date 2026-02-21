@@ -1,0 +1,60 @@
+---
+description: Core guidance and modes for the heuristic search / MX A* research project
+alwaysApply: true
+---
+
+# Heuristic Search Research Project
+
+This project is a research playground for heuristic search algorithms in grid maps, including:
+
+- Standard A* with full knowledge
+- Lazy / sensing variants that discover walls during search
+- MXA* variants that use a **low-level oracle search** to refine heuristics dynamically
+- Bidirectional search algorithms (forward / backward fronts with meeting points)
+
+The main entry point is `main.py`, which wires a chosen algorithm and a map into the `VisualizationRunner`.
+
+## Running Modes
+
+- **Graphic run (interactive)**: Use `main.py` with the `VisualizationRunner` (Pygame window).
+  - Press **SPACE** to toggle between **PAUSED** and **RUNNING**.
+  - Press **RIGHT ARROW** while paused to **step one expansion at a time** (debug-style stepping).
+  - The side panel shows live stats such as nodes expanded/generated, lazy switch count, wall hits, and upper bounds.
+  - The grid colors distinguish forward/backward open and closed lists, sensed walls, final path, and oracle "ghost" path.
+
+- **Quick run (non-visual)**:
+  - Preferred future pattern: add / use a non-Pygame runner that instantiates an algorithm, calls its `search` generator until completion, and prints summary stats (expanded, generated, path length, etc.).
+  - When implementing such runners, reuse the same algorithms (`AStar`, `SensingAStar`, `MXAStar`, `MXAStarLE`, bidirectional variants) and keep the interface (`search(vs, vg)`) consistent with the visualization mode.
+
+- **Debug step‑by‑step**:
+  - Use the **graphic mode** and keep the simulation **paused**.
+  - Advance one search step at a time with **RIGHT ARROW** to inspect how open/closed sets, sensed walls, and oracle paths evolve.
+  - Treat each yielded frame from `search` as a logical "debug step".
+
+## Logging and Heuristic Tracking
+
+- Algorithms inherit from `SearchAlgorithm`, which exposes fields for **global stats**:
+  - `nodes_generated`, `nodes_expanded`
+  - `local_generated`, `local_expanded`, `local_walls` for low-level (oracle) searches
+  - `lazy_switch` for counting lazy heuristic recalculations
+  - `sensing`, `wall_list`, and `generated_before` sets for tracking which positions were sensed, confirmed as walls, or ever generated.
+- MXA* variants maintain `latest_oracle_path` so the visualization can overlay a **ghost path** showing the most recent low-level oracle solution.
+- When adding new algorithms, ensure they:
+  - Derive from `SearchAlgorithm` (or follow its contract),
+  - Update the shared counters appropriately,
+  - Expose any additional state needed for visualization through simple attributes (e.g., extra open/closed sets for bidirectional search).
+
+## Project Conventions
+
+- **Maps** live under `maps/` and use a simple text format:
+  - `.` = traversable cell
+  - `@` = wall
+  - `S` = start
+  - `G` = goal
+- The visualization expects algorithms to:
+  - Use grid coordinates as `(row, col)` integer tuples.
+  - Represent paths as lists of `(row, col)` positions from start to goal.
+  - Keep forward/backward frontier states in dictionaries/containers keyed by `(row, col)` when possible so the runner can color them.
+
+When extending the project, keep these modes and statistics in mind so that new algorithms can be compared fairly and visualized clearly.
+

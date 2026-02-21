@@ -1,0 +1,13 @@
+todo:
+- add log ?
+- add dbugmode ?
+- add mxabe*
+- mxa* not running like old code need to fix it.
+        now need to rewrite mxa* now can look exactly like the old code but with the new structure.
+    - not showing ghost path
+    - need to make is_wall like original code
+    - cheack if g is smaller then old g need to make it more clear.
+    - lezy switch not working as much as the original maybe not calling as much as needed. same as local_walls, local_generated, local_expanded.
+Notes:
+- A* the gen_count  new_code = old_code +1 ; old code forget to add the start node to the gen_count.
+    other then that same performance.

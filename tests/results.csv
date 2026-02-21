@@ -1,0 +1,6 @@
+instance,algorithm,map,start,goal,cost,start_h,time,generated,expanded,expanded_forward,expanded_backward,walls_added,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,sensing
+1,AStar,lak304d.map,185_82,1_80,256,186,0.02819,3982,3793,0,0,572,0,0,0,0,0,4554
+1,SensingAStar,lak304d.map,185_82,1_80,256,186,0.02804,4554,3793,0,0,550,0,0,0,0,0,4344
+old,MXA_STAR,lak304d.map,185_82,1_80,256,186,26.077121,915,502,,,203,5421,3379835,3001808,387947,,2031
+1,AStar,lak304d.map,185_82,1_80,256,186,0.02656,3982,3793,0,0,572,0,0,0,0,0,4554
+1,MXAStar,lak304d.map,185_82,1_80,262,186,0.02668,809,482,0,0,117,9,1481,1169,1,0,926
