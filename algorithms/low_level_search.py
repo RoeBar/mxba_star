@@ -36,12 +36,12 @@ class LowLevelSearch(AStar):
         self._vs = Vs
         self._vg = Vg
         self.start_g = start_g
-        vs = Node(Vs.position, prev=None,md=Vs.md)
-        vg = Node(Vg.position, prev=None, md=Vg.md)
+        vs = Node(Vs.position, parent=None,md=Vs.md)
+        vg = Node(Vg.position, parent=None, md=Vg.md)
         vs.g = start_g
         if vs is None:
             vs.g = 0
-        vs.h = self.base_h_func_min_max(vs.position, vg.position)
+        vs.h = self.base_h_func_min_max(vs.position, vg.position)[0]
         self.add_to_open(vs)
         while not self.open_list.is_empty():
             current = self.get_next_expansion_node() # get best node from open list using lazy removal.
@@ -59,16 +59,16 @@ class LowLevelSearch(AStar):
                 # add_to_close will update count_expanded.
                 for vn in self.get_neighbors(current):
                     vn.g = current.g + 1
-                    vn.prev = current   #also do it in get neighbors,duble check.
+                    vn.parent = current   #also do it in get neighbors,duble check.
 
                     if self.is_wall(vn) == 1:
                         continue
 
-                    elif not self.open_list.contains(vn) and vn.position not in self.closed_list:
+                    elif not self.open_list.contains(vn.position) and vn.position not in self.closed_list:
                         vn.h = self.base_h_func_min_max(vn.position, vg.position)[0]
                         self.add_to_open(vn)
 
-                    elif self.open_list.contains(vn) and self.open_list.get(vn.position).g > current.g + 1 :
+                    elif self.open_list.contains(vn.position) and self.open_list.get(vn.position).g > current.g + 1 :
                         vn.h = self.base_h_func_min_max(vn.position, vg.position)[0]
                         self.add_to_open(vn)
 
@@ -87,8 +87,8 @@ class LowLevelSearch(AStar):
                     self.wall_list.add(node.position)
                     self.local_walls += 1
             return True
-        elif node.position in self.high_level_open_list:
-            if self.high_level_open_list[node.position].g < node.g + self.start_g:
+        elif self.high_level_open_list is not None and self.high_level_open_list.contains(node.position):
+            if self.high_level_open_list.get(node.position).g < node.g + self.start_g:
                 self.wall_list.add(node.position)
                 self.local_walls += 1
                 return True

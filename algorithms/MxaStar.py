@@ -89,7 +89,7 @@ class MXAStar(AStar):
                 vn.h = new_h
                 vn.f = math.inf
                 self.generated_before.add(vn.position)
-                self.hash_open[vn.position] = vn
+                self.add_to_open(vn)    # can replace it with add to close but the what original MXA did
                 self.last_iteration += 1
                 vn = self.open_list.pop() # get next node
                 self.lazy_switch += 1   # increase counter of recalculation of heuristic
