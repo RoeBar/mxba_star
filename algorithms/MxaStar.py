@@ -103,7 +103,8 @@ class MXAStar(AStar):
                 vn.h = math.inf
                 vn.f = math.inf
                 self.generated_before.add(vn.position)
-                self.add_2_close(vn)
+                self.closed_list[vn.position] = vn
+                self.open_list.push(vn)
                 self.lazy_switch += 1
                 # Loop continues and will automatically fetch the next node
                 continue
