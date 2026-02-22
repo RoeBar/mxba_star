@@ -65,7 +65,7 @@ class MXAStar(AStar):
         oracle = self.get_low_level_oracle()
         path_len, path = oracle.search(v1, v2, start_g=v1.g, min_f=min_f_bound)
 
-        # Fix: Use += instead of =+ to accumulate statistics rather than resetting them!
+        # add to sum of lowlevel stats.
         self.local_generated += oracle.nodes_generated
         self.local_expanded += oracle.nodes_expanded
         self.local_walls += oracle.local_walls
@@ -79,9 +79,8 @@ class MXAStar(AStar):
         else:
             result_h = path_len - v1.g
 
-        # Fix: Store result_h in cache instead of the inflated path_len!
         self.h_updated[v1.position] = (len(self.wall_list), result_h)
-
+        self.latest_oracle_path = path  # Store the path for visualization
         return result_h
     #done
     def get_next_expansion_node(self) -> Node | None:

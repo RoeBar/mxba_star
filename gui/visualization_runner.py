@@ -223,6 +223,7 @@ class VisualizationRunner:
         # 3. Draw Oracle Ghost (The Translucent Path)
         if hasattr(self.algorithm, 'latest_oracle_path') and self.algorithm.latest_oracle_path:
             self._draw_ghost_path(self.algorithm.latest_oracle_path)
+                # Draw Oracle Ghost Path
 
         # 4. Draw Start / Goal / Path
         self._draw_node(self.start_pos, COLORS['START'])
