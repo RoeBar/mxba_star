@@ -7,14 +7,16 @@ from core.map_loader import load_map_to_grid
 
 # Algorithms
 from algorithms.AStar import AStar
-from algorithms.a_star_LE import SensingAStar
 from algorithms.MxaStar import MXAStar
-from algorithms.mx_a_star_LE import MXAStarLE
+
 
 algorithm_class = MXAStar
 map_file = "maps/lak304d.map"
-start_pos = (68, 21)#(185, 82)
-goal_pos = (150, 147)#(1, 80)
+start_pos = (68, 21)
+goal_pos = (150, 147)
+
+# start_pos = (185, 82)
+# goal_pos = (1, 80)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)

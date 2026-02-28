@@ -4,44 +4,48 @@ class Node:
     Holds coordinate info and cost values (f, g, h).
     """
 
-    def __init__(self, position, parent=None, generation_iteration=None, md=(0, 0, 0)):
+    def __init__(self, position: tuple, parent=None, generation_iteration=None, md=(0, 0, 0)):
         """
         Args:
             position (tuple): (row, col)
             parent (Node): The parent node
-            g (float): Cost from start
+            generation_iteration (int): Used for MXA* lazy evaluation tag
             md (tuple): A tuple containing (Manhattan Cost, Min Delta, Max Delta)
-                        md[0] is used as the 'h' value.
-                        md[2] is used for tie-breaking.
         """
         self.position = position
         self.parent = parent
 
-        self.g = None
-        self.h = None
-        self.f = None
+        self.g = 0
+        self.h = 0
+        self.f = 0
 
         # md = (Manhattan Distance, Min(dx, dy), Max(dx, dy))
         self.md = md
-        self.generation_iteration = generation_iteration    # used for lazy evaluation in some algorithms
+        self.generation_iteration = generation_iteration
 
     def __eq__(self, other):
+        if not isinstance(other, Node):
+            return False
         return self.position == other.position
 
     def __lt__(self, other):
         """
-        Custom tie-breaking logic as requested:
+        Custom tie-breaking logic based strictly on the original code's requirements:
         1. f-score (smaller is better)
-        2. h-score (smaller is better)
-        3. Max Delta (md[2]) (smaller is better)
-        4. Row index (smaller is better)
-        5. Column index (smaller is better or equal)
+        2. md[0] / h-score (smaller is better)
+        3. md[1] / Min Delta (smaller is better)
+        4. md[2] / Max Delta (smaller is better)
+        5. Row index (smaller is better)
+        6. Column index (smaller is better or equal)
         """
         if self.f != other.f:
             return self.f < other.f
 
-        if self.h != other.h:
-            return self.h < other.h
+        if self.md[0] != other.md[0]:
+            return self.md[0] < other.md[0]
+
+        if self.md[1] != other.md[1]:
+            return self.md[1] < other.md[1]
 
         if self.md[2] != other.md[2]:
             return self.md[2] < other.md[2]
