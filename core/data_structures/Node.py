@@ -1,33 +1,23 @@
-class Node:
-    """
-    Represents a specific state (cell) in the search grid.
-    Holds coordinate info and cost values (f, g, h).
-    """
 
-    def __init__(self, position: tuple, parent=None, generation_iteration=None, md=(0, 0, 0)):
+class Node:
+    def __init__(self, position:tuple, parent:tuple = None, generation_iteration:int=0):
         """
+        Initialize the node.
+
         Args:
-            position (tuple): (row, col)
-            parent (Node): The parent node
-            generation_iteration (int): Used for MXA* lazy evaluation tag
-            md (tuple): A tuple containing (Manhattan Cost, Min Delta, Max Delta)
+            position (tuple): The (x, y) coordinates on the map.
+            prev (g_node, optional): The parent node that led to this node. Used for path reconstruction.
+            generation_iteration (int, optional): A counter used in some lazy algorithms (like MXA*)
+                                                  to track validity across iterations.
         """
         self.position = position
         self.parent = parent
+        self.f = None  # f = g + h (Total estimated cost)
+        self.g = None  # g = Cost from start node to this node
+        self.h = None  # h = Heuristic cost estimate from this node to goal
 
-        self.g = 0
-        self.h = 0
-        self.f = 0
-
-        # md = (Manhattan Distance, Min(dx, dy), Max(dx, dy))
-        self.md = md
+        self.md = None          # md = (Manhattan Distance, Min(dx, dy), Max(dx, dy))
         self.generation_iteration = generation_iteration
-
-    def __eq__(self, other):
-        if not isinstance(other, Node):
-            return False
-        return self.position == other.position
-
     def __lt__(self, other):
         """
         Custom tie-breaking logic based strictly on the original code's requirements:

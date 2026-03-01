@@ -7,16 +7,16 @@ from core.map_loader import load_map_to_grid
 
 # Algorithms
 from algorithms.AStar import AStar
-from algorithms.MxaStar import MXAStar
+# from algorithms.MxaStar import MXAStar
 
 
-algorithm_class = MXAStar
+algorithm_class = AStar
 map_file = "maps/lak304d.map"
-start_pos = (68, 21)
-goal_pos = (150, 147)
+# start_pos = (68, 21)
+# goal_pos = (150, 147)
 
-# start_pos = (185, 82)
-# goal_pos = (1, 80)
+start_pos = (185, 82)
+goal_pos = (1, 80)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
@@ -38,7 +38,7 @@ def run_fast_batch():
     scen_file = "maps/lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [AStar, SensingAStar, MXAStarLE]
+    algorithms_to_compare = [AStar] #[AStar, SensingAStar, MXAStarLE]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
@@ -50,6 +50,6 @@ if __name__ == "__main__":
     # --- MODE SELECTOR ---
     # Uncomment the mode you want to use:
 
-    run_gui_mode()
-    # run_fast_single()
+    # run_gui_mode()
+    run_fast_single()
     # run_fast_batch()

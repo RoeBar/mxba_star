@@ -1,0 +1,59 @@
+from core.data_structures import Node
+from core.data_structures.my_heap import MinHeap
+from typing import Dict,Tuple,Optional
+class Open_list:
+    def __init__(self,name:str="Open_List"):
+        self.name = name
+        self._heap = MinHeap()
+        self._hash : Dict[Tuple[int, int], Node] = {}
+
+    def __len__(self)->int:
+        """Returns the number of UNIQUE nodes in the list."""
+        return len(self._hash)
+    def is_empty(self)->bool:
+        return len(self._hash)==0
+
+    def push(self,vn:Node)->None:
+        self._hash[vn.position]=vn
+        self._heap.insert(vn)
+    def pop(self)->Node:
+        """
+        Extracts the best node (lowest f) from the heap.
+        Handles 'lazy removal': skips nodes that are no longer valid
+        (e.g., if a better path to the same node was found and inserted later).
+        """
+        vn = self._heap.remove()     # Node or None
+
+        # Verify if the popped node is the most up-to-date version in hash_open
+        while vn.position not in self._hash or vn.g > self._hash[vn.position].g:
+            if self.is_empty():
+                return None
+
+            # Clean up stale entries
+            if vn.position in self._hash and vn.g == self._hash[vn.position].g:
+                del self._hash[vn.position]
+
+            vn = self._heap.remove()
+
+        # Remove from hash map as it moves to closed/processing
+        if vn.position in self._hash and vn.g == self._hash[vn.position].g:
+            del self._hash[vn.position]
+
+        return vn
+
+    def peek(self)->Node:
+        """
+        Returns the node with the lowest F-score WITHOUT removing it.
+        Cleans up ghosts at the top of the heap if necessary.
+        """
+        while self._heap:
+            vn = self._heap[0]
+            if vn.position in self._hash and self._hash[vn.position]==vn:
+                return vn
+            #if it's old pop it and keep looking
+            self._heap.remove() # remove top node which is vn
+        return None
+
+    def get(self,position:Tuple[int,int])->Node:
+        """Returns the Node object if it exists, O(1)."""
+        return self._hash.get(position)

@@ -6,88 +6,72 @@ class AStar(SearchAlgorithm):
     """
     Standard A* Implementation.
     Inherits grid management and neighbor generation from SearchAlgorithm.
-    Uses NodeList for the Open List to ensure performance and correctness.
     """
+    def calc_h(self, v1: Node, v2: Node) -> int:
+        v1_pos, v2_pos = v1.position, v2.position
+        return abs(v1_pos[0] - v2_pos[0]) + abs(v1_pos[1] - v2_pos[1])
+    def get_next_expansion_node(self) -> Node | None:
+       return self.open_list.pop()  # open list data structure make sure to pop best node + valid
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
-        """
-        Executes the A* search.
-        Yields state for GUI visualization, and returns final state for FastRunner.
-        """
-        # 1. Initialization
-        self.goal_pos = vg.position
+        # 1. init
+        self.start_g = start_g
+        self.start_h = self.calc_h(vs,vg)
         self.init_stats()
-
-        # Setup Start Node (vs)
-        vs.g = start_g
-        vs.md = self.base_h_func_min_max(vs.position, vg.position)
-        vs.h = self.calc_h(vs, vg)
-        self.start_h = vs.h  # Tracked for CSV reporting
-        self.vg = vg
         self.vs = vs
-        # Add to open list using the base class method
-        self.add_to_open(vs)
+        self.vg = vg
 
-        # 2. Main Loop
+        # 2. Setup start node
+        self.vs.h = self.start_h
+        if self.vs.g is None:
+            self.vs.g=0
+        self.add_to_open(self.vs)
+
+        # 3. Main Loop
         while not self.open_list.is_empty():
 
-            # Get the node with the lowest F score
-            current_node = self.get_next_expansion_node()
-
+            vn = self.get_next_expansion_node()
             # --- YIELD STATE FOR GUI ---
             if self.visualize:
                 yield {
                     'open_list': self.open_list,
                     'closed_list': self.closed_list,
-                    'current_node': current_node,
+                    'current_node': vn,
                     'path': None
                 }
-
-            if current_node is None:
+            # If open list is empty when pop, then no path
+            if vn is None:
                 break
-
-            # 3. Goal Test
-            if current_node.position == self.goal_pos:
-                final_path = self.reconstruct_path(current_node)
+            # 4. Goal Test
+            if vn.position == self.vg.position:
+                final_path = self.reconstruct_path(vn)
 
                 final_state = {
                     'path': final_path,
-                    'cost': current_node.g
+                    'cost': vn.g
                 }
-
                 # Yield final state with path for GUI
                 if self.visualize:
                     yield {
                         'open_list': self.open_list,
                         'closed_list': self.closed_list,
-                        'current_node': current_node,
+                        'current_node': vn,
                         'path': final_path,
-                        'cost': current_node.g
+                        'cost': vn.g
                     }
 
                 # Return final state for FastRunner
                 return final_state
-
-            # 4. Move to Closed List
-            self.add_2_close(current_node)
-
-            # 5. Expand Neighbors
-            neighbors = self.get_neighbors(current_node)
-
-            for neighbor in neighbors:
-
-                # A. Wall Check (Incurs sensing cost if not checked before)
+            # 5. move to close this node will exp
+            self.add_to_close(vn)
+            # 6. Expand
+            for neighbor in self.get_neighbors(vn):
                 if self.is_wall(neighbor.position):
                     continue
-
-                # B. Check Closed List
                 if neighbor.position in self.closed_list:
                     continue
-
-                # Calculate heuristic for the valid neighbor
-                neighbor.h = self.calc_h(neighbor, vg)
-
-                # C. Check Open List
+                # valid new neighbor
+                neighbor.h = self.calc_h(neighbor,self.vg)
                 existing_node = self.open_list.get(neighbor.position)
 
                 # If it's a new node OR we found a shorter path to an existing node
@@ -105,9 +89,3 @@ class AStar(SearchAlgorithm):
             yield failure_state
 
         return failure_state
-
-    def calc_h(self,v1:Node,v2:Node)-> int:
-        return self.base_h_func_min_max(v1.position, v2.position)[0]
-
-    def get_next_expansion_node(self)-> Node|None:
-        return self.open_list.pop()

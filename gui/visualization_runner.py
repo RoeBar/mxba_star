@@ -250,7 +250,7 @@ class VisualizationRunner:
         # Access the internal lookup to get all open nodes O(N)
         # Assuming NodeList exposes _lookup or we iterate
         if node_list:
-            for pos in node_list._lookup:
+            for pos in node_list._hash:
                 self._draw_node(pos, color)
 
     def _draw_path(self, path, color, width=2):
