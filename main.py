@@ -7,17 +7,19 @@ from core.map_loader import load_map_to_grid
 
 # Algorithms
 from algorithms.AStar import AStar
-# from algorithms.MxaStar import MXAStar
+from algorithms.MxaStar import MxaStar
 
 
-algorithm_class = AStar
+algorithm_class = MxaStar
 map_file = "maps/lak304d.map"
-# start_pos = (68, 21)
-# goal_pos = (150, 147)
+start_pos = (68, 21)
+goal_pos = (150, 147)
 
-start_pos = (185, 82)
-goal_pos = (1, 80)
+# start_pos = (185, 82)
+# goal_pos = (1, 80)
 
+# start_pos = (45, 117)
+# goal_pos = (74, 143)
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
     runner.load_map(map_file)
@@ -50,6 +52,6 @@ if __name__ == "__main__":
     # --- MODE SELECTOR ---
     # Uncomment the mode you want to use:
 
-    # run_gui_mode()
-    run_fast_single()
+    run_gui_mode()
+    # run_fast_single()
     # run_fast_batch()

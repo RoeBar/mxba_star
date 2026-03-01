@@ -5,19 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/core/data_structures/Open_list.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/mxbae_star02.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mxbae_star02.iml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/algorithms/LowLevelSearch.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/algorithms/MxaStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/AStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/AStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MxaStar.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/low_level_search.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/core/data_structures/Node.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/data_structures/Node.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/data_structures/node_list.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/visualization_runner.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/data_structures/Open_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/data_structures/Open_list.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/todo+notes" beforeDir="false" afterPath="$PROJECT_DIR$/todo+notes" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -34,24 +31,24 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "RoeBar"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;RoeBar&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/RoeBar/mxbae_star02.git",
-    "accountId": "0ee9a55e-527d-48aa-8180-09efe348bac5"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/RoeBar/mxbae_star02.git&quot;,
+    &quot;accountId&quot;: &quot;0ee9a55e-527d-48aa-8180-09efe348bac5&quot;
   }
-}]]></component>
+}</component>
   <component name="ProblemsViewState">
     <option name="selectedTabId" value="CurrentFile" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 2
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 2
+}</component>
   <component name="ProjectId" id="3AJQws1B8HfwUgdVQM8pC8KFreB" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -64,15 +61,39 @@
     "Python.visualization_runner.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/roe23/Desktop/MXBAE-Star-main01"
+    "last_opened_file_path": "C:/Users/roe23/Desktop/MXBAE-Star-main01",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable"
   }
 }]]></component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-python-sdk-f5635417b835-31b6be0877a2-com.jetbrains.pycharm.community.sharedIndexes.bundled-PC-241.18968.29" />
-      </set>
-    </attachedChunks>
+  <component name="RunManager">
+    <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+      <module name="mxbae_star02" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+      <option name="IS_MODULE_SDK" value="true" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
+      <option name="PARAMETERS" value="" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <recent_temporary>
+      <list>
+        <item itemvalue="Python.main" />
+      </list>
+    </recent_temporary>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">

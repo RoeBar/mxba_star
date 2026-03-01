@@ -119,5 +119,5 @@ class SearchAlgorithm:
     def calc_h(self, v1: Node, v2: Node) -> int:
         raise NotImplementedError("Subclasses must implement the calc_h method.")
 
-    def get_next_expansion_node(self) -> Node | None:
+    def get_next_expansion_node(self) -> Node:
         raise NotImplementedError("Subclasses must implement the get_next_expansion_node method.")

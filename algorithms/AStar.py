@@ -10,7 +10,7 @@ class AStar(SearchAlgorithm):
     def calc_h(self, v1: Node, v2: Node) -> int:
         v1_pos, v2_pos = v1.position, v2.position
         return abs(v1_pos[0] - v2_pos[0]) + abs(v1_pos[1] - v2_pos[1])
-    def get_next_expansion_node(self) -> Node | None:
+    def get_next_expansion_node(self) -> Node:
        return self.open_list.pop()  # open list data structure make sure to pop best node + valid
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
@@ -23,6 +23,7 @@ class AStar(SearchAlgorithm):
 
         # 2. Setup start node
         self.vs.h = self.start_h
+        self.vs.md = self.base_h_func_min_max(self.vs.position, self.vg.position)
         if self.vs.g is None:
             self.vs.g=0
         self.add_to_open(self.vs)

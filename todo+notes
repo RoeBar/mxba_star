@@ -5,6 +5,8 @@ todo:
 - mxa* not running like old code need to fix it.
       - new mxa* works slitly worse then old need to check why.
       - need to add ghost path
+
+-i worked last on the calc_h
 Notes:
 - A* the gen_count  new_code = old_code +1 ; old code forget to add the start node to the gen_count.
     other then that same performance.

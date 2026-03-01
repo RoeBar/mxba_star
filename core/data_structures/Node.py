@@ -28,23 +28,30 @@ class Node:
         5. Row index (smaller is better)
         6. Column index (smaller is better or equal)
         """
-        if self.f != other.f:
-            return self.f < other.f
+        # if self.f != other.f:
+        #     return self.f < other.f
+        #
+        # if self.md[0] != other.md[0]:
+        #     return self.md[0] < other.md[0]
+        #
+        # if self.md[1] != other.md[1]:
+        #     return self.md[1] < other.md[1]
+        #
+        # if self.md[2] != other.md[2]:
+        #     return self.md[2] < other.md[2]
+        #
+        # if self.position[0] != other.position[0]:
+        #     return self.position[0] < other.position[0]
+        #
+        # return self.position[1] <= other.position[1]
 
-        if self.md[0] != other.md[0]:
-            return self.md[0] < other.md[0]
-
-        if self.md[1] != other.md[1]:
-            return self.md[1] < other.md[1]
-
-        if self.md[2] != other.md[2]:
-            return self.md[2] < other.md[2]
-
-        if self.position[0] != other.position[0]:
-            return self.position[0] < other.position[0]
-
-        return self.position[1] <= other.position[1]
-
+        return self.f < other.f or \
+            (self.f == other.f and self.h < other.h) or \
+            (self.f == other.f and self.h == other.h and self.md[2] < other.md[2]) or \
+            (self.f == other.f and self.h == other.h and self.md[2] == other.md[2] and self.position[0] <
+             other.position[0]) or \
+            (self.f == other.f and self.h == other.h and self.md[2] == other.md[2] and
+             self.position[0] == other.position[0] and self.position[1] <= other.position[1])
     def __hash__(self):
         return hash(self.position)
 
