@@ -8,9 +8,9 @@ from core.map_loader import load_map_to_grid
 # Algorithms
 from algorithms.AStar import AStar
 from algorithms.MxaStar import MxaStar
+from algorithms.MxaStarLE import MxaStarLE
 
-
-algorithm_class = MxaStar
+algorithm_class = MxaStarLE
 map_file = "maps/lak304d.map"
 start_pos = (68, 21)
 goal_pos = (150, 147)

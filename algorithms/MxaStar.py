@@ -84,7 +84,7 @@ class MxaStar(AStar):
         super().add_to_open(vn)
 
     def add_to_close(self,vn:Node,is_expended:bool=True):
-        super().add_to_close(vn)
+        super().add_to_close(vn,is_expended)
         self.last_iteration += 1
 
     def get_low_level(self):
