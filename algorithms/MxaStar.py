@@ -57,9 +57,8 @@ class MxaStar(AStar):
                 vn.h = new_h
                 vn.f = math.inf
                 self.generated_before.add(vn.position)
-                self.add_to_open(vn)
+                self.add_to_open(vn) # this is for gui, will not inc stats
                 self.last_iteration += 1
-
                 vn = self.open_list.pop()
                 self.lazy_switch += 1
             # Case B: Heuristic Increased (found a wall/obstacle)
@@ -83,7 +82,7 @@ class MxaStar(AStar):
     def add_to_open(self,vn:Node) ->None:
         super().add_to_open(vn)
 
-    def add_to_close(self,vn:Node,is_expended:bool=True):
+    def add_to_close(self,vn:Node , is_expended:bool=True) ->None:
         super().add_to_close(vn,is_expended)
         self.last_iteration += 1
 

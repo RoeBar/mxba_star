@@ -31,6 +31,7 @@ class SearchAlgorithm:
         self.lazy_switch = 0
 
         # Knowledge tracking
+        self.last_iteration = 0
         self.sensing = set()
         self.wall_list = set()
         self.generated_before = set()
@@ -64,6 +65,7 @@ class SearchAlgorithm:
             self.wall_list.add(position)
 
         return is_obstacle
+
     def get_neighbors(self,vn:Node)->List[Node]:
         """
         Returns adjacent valid grid coordinates as Nodes.
@@ -79,24 +81,26 @@ class SearchAlgorithm:
             if 0 <= new_r < self.rows and 0 <= new_c < self.cols:
                 new_pos = (new_r, new_c)
 
-                new_node = Node(new_pos, parent=vn)
+                new_node = Node(new_pos, parent=vn,generation_iteration=self.last_iteration)
                 new_node.g = vn.g + 1
                 new_node.md = self.base_h_func_min_max(new_pos, self.goal_pos)
 
                 neighbors.append(new_node)
 
         return neighbors
+
     def add_to_open(self,vn:Node)->None:
         vn.f = vn.g + vn.h
         if vn.position not in self.generated_before:
             self.nodes_generated += 1
             self.generated_before.add(vn.position)
         self.open_list.push(vn)
+
     def add_to_close(self,vn:Node,is_expended:bool=True):
-        if is_expended: # no need to increase count if you add a wall in non-lazy
+        if is_expended:  # need only in lazy if a wall pop we can't expand it.
             if vn.position not in self.closed_list:
                 self.nodes_expanded += 1
-        self.closed_list[vn.position]=vn
+        self.closed_list[vn.position] = vn
 
     @staticmethod
     def reconstruct_path(current_node: Node) -> List[tuple]:
@@ -106,6 +110,7 @@ class SearchAlgorithm:
             path.append(temp.position)
             temp = temp.parent
         return path[::-1]
+
     @staticmethod
     def base_h_func_min_max(v1_pos: tuple, v2_pos: tuple) -> Tuple[int, int, int]:
         """Returns: (Manhattan Distance, Min(dx, dy), Max(dx, dy))"""

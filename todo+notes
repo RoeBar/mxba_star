@@ -2,11 +2,21 @@ todo:
 - add log ?
 - add dbugmode ?
 - add mxabe*
-- mxa* not running like old code need to fix it.
-      - new mxa* works slitly worse then old need to check why.
-      - need to add ghost path
+    - i think i know why it didn't work,md was calc with same goal node... this is due to get_nighbor.
+    - todo need to check with dor if need to inc iteration_f and iteration_b as well if add to open list.
+    - do we need cache?
+        1.the other side frontier changed -> need to re calc h
+        2.our side changed new for a node -> need to re calc h
+        3. found a wall -> need to re calc h
+        in this point why cache? every exp result need to re calc h no point for cache...
+    - do i need iteration_f / iteration_b ?
+    - i stop at get_next_expansion_node not sure it correct not using iteration_f/iteration_b
 
--i worked last on the calc_h
 Notes:
 - A* the gen_count  new_code = old_code +1 ; old code forget to add the start node to the gen_count.
     other then that same performance.
+
+- MXA* why: generated + wall_added = sensing ??? why not  ? original was only wall_added
+why value not
+
+- MXA* local sums not the same when i do peek i remove stale node and the original code didn't do that.

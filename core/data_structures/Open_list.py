@@ -10,8 +10,14 @@ class Open_list:
     def __len__(self)->int:
         """Returns the number of UNIQUE nodes in the list."""
         return len(self._hash)
+
+    def __contains__(self, position:Tuple[int,int])->bool:
+        """Checks if a position is in the open list."""
+        return position in self._hash
+
     def is_open(self,vn:Node):
         return vn.position in self._hash
+
     def is_empty(self)->bool:
         return len(self._hash)==0
 

@@ -9,8 +9,14 @@ from core.map_loader import load_map_to_grid
 from algorithms.AStar import AStar
 from algorithms.MxaStar import MxaStar
 from algorithms.MxaStarLE import MxaStarLE
+from algorithms.MxbaeStar import MxbaeStar
 
-algorithm_class = MxaStarLE
+algorithm_class = MxbaeStar
+
+# map_file = "maps/debug_trap_10x10.map"
+# start_pos = (4, 1)
+# goal_pos = (4, 7)
+
 map_file = "maps/lak304d.map"
 start_pos = (68, 21)
 goal_pos = (150, 147)
@@ -33,14 +39,14 @@ def run_fast_single():
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
 
     # Test two algorithms back-to-back
-    runner.run_single(1, "lak304d.map", grid_map, start_pos, goal_pos,algorithm_class )
+    runner.run_single(1, map_file, grid_map, start_pos, goal_pos,algorithm_class )
 
 def run_fast_batch():
     # You need a .scen file in your maps folder for this to work
     scen_file = "maps/lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [AStar] #[AStar, SensingAStar, MXAStarLE]
+    algorithms_to_compare = [MxaStar, MxbaeStar] #[AStar, MxaStar, MxaStarLE,MxbaeStar]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)

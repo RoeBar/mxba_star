@@ -1,6 +1,6 @@
-
+from typing import Tuple
 class Node:
-    def __init__(self, position:tuple, parent:tuple = None, generation_iteration:int=0):
+    def __init__(self, position:Tuple[int,int], parent:'Node' = None, generation_iteration:int=0):
         """
         Initialize the node.
 
@@ -10,8 +10,8 @@ class Node:
             generation_iteration (int, optional): A counter used in some lazy algorithms (like MXA*)
                                                   to track validity across iterations.
         """
-        self.position = position
-        self.parent = parent
+        self.position:Tuple[int,int] = position
+        self.parent:Tuple[int,int] = parent
         self.f = None  # f = g + h (Total estimated cost)
         self.g = None  # g = Cost from start node to this node
         self.h = None  # h = Heuristic cost estimate from this node to goal
