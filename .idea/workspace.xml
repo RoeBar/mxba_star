@@ -5,24 +5,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/algorithms/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/mxbae_star02.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mxbae_star02.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/LowLevelMxbaeStar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MxaStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MxaStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/data_structures/Node.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/data_structures/Node.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/data_structures/Open_list.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/data_structures/Open_list.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/visualization_runner.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MxbaeStar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/old_algorithms/SearchAlgorithm.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/old_algorithms/__init__.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/LowLevelMxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/old_algorithms/a_star.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/old_algorithms/low_level_search.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/old_algorithms/mx_a_star.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/todo+notes" beforeDir="false" afterPath="$PROJECT_DIR$/todo+notes" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

@@ -19,27 +19,6 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
 
         self.latest_oracle_path = []
 
-    # def check_collision(self, node: Node, other_open: Open_list, other_closed:dict) -> bool:
-    #     """
-    #     Checks if the generated node exists in the opposing frontier.
-    #     If it does, and the combined cost is better than self.UP, update self.UP.
-    #     """
-    #     # SAFEGUARD: We should never bypass the open list and hit the closed list directly.
-    #     if node.position in other_closed:
-    #         raise Exception(
-    #             f"Critical Error: Node {node.position} collided with opposing closed list!")
-    #
-    #     # SENSOR: Check collision with the opposing open list
-    #     if node.position in other_open:
-    #         opp_node = other_open.get(node.position)
-    #         cost = node.g + opp_node.g
-    #
-    #         if cost < self.UP:
-    #             self.UP = cost
-    #             self.meeting_node = node
-    #             return True
-    #     return False
-    # todo this function is a fix by chet not sure if ok need to see if develop closed of other side.
     def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
         """
         Checks if the generated node exists in the opposing frontier or closed list.

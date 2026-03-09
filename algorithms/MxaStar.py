@@ -25,7 +25,9 @@ class MxaStar(AStar):
 
         # Run search to find exact cost to goal from v1
         oracle = self.get_low_level()
-        path_len, path = oracle.search(Node(v1.position), v2, v1.g, self.open_list.peek().f)
+        next_best_node = self.open_list.peek()
+        pruning_bound = next_best_node.f if next_best_node is not None else math.inf
+        path_len, path = oracle.search(Node(v1.position), v2, v1.g, pruning_bound)
 
         # Update local stats from the sub-search
         self.local_generated += oracle.nodes_generated

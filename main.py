@@ -17,15 +17,23 @@ algorithm_class = MxbaeStar
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
 
-map_file = "maps/lak304d.map"
-start_pos = (68, 21)
-goal_pos = (150, 147)
+map_file = "maps/den009d.map"
+start_pos = (2, 5)
+goal_pos = (2, 27)
+
+# map_file = "maps/lak304d.map"
+# start_pos = (68, 21)
+# goal_pos = (150, 147)
 
 # start_pos = (185, 82)
 # goal_pos = (1, 80)
 
+# start_pos = (1, 80)
+# goal_pos = (185, 82)
+
 # start_pos = (45, 117)
 # goal_pos = (74, 143)
+
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
     runner.load_map(map_file)

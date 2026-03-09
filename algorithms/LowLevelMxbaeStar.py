@@ -48,18 +48,6 @@ class LowLevelMxbaeStar(AStar):
                 return math.inf, []
             self.add_to_close(vn)
 
-            #todo this is original code
-
-            # if vn.position in self.opp_closed:
-            #     raise Exception(
-            #         f"Critical Error: Node {vn.position} reached opposing closed list without hitting open list first! ")
-            # if vn.position in self.opp_open:
-            #     vn_opp: Node = self.opp_open.get(vn.position)
-            #     heuristic_price = vn.g + vn_opp.g
-            #     return heuristic_price , self.reconstruct_path(vn)
-            # --- SENSOR: Reached Opposing Frontier OR Opposing Closed List ---
-            #todo ########################################################################################
-            #todo this is a fix by chet need to see if ok
             opp_node = self.opp_open.get(vn.position)
             if not opp_node:
                 opp_node = self.opp_closed.get(vn.position)
@@ -67,7 +55,6 @@ class LowLevelMxbaeStar(AStar):
             if opp_node:
                 heuristic_price = vn.g + opp_node.g
                 return float(heuristic_price), self.reconstruct_path(vn)
-            #todo ########################################################################################
 
             # from now same as LowLevelSearch of MXA*.
             elif min_f != math.inf and vn.f + self.start_g > min_f:
