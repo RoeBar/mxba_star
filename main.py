@@ -11,15 +11,16 @@ from algorithms.MxaStar import MxaStar
 from algorithms.MxaStarLE import MxaStarLE
 from algorithms.MxbaeStar import MxbaeStar
 
-algorithm_class = MxbaeStar
+algorithm_class = AStar
+
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
 
-map_file = "maps/den009d.map"
-start_pos = (2, 5)
-goal_pos = (2, 27)
+# map_file = "maps/den009d.map"
+# start_pos = (2, 5)
+# goal_pos = (2, 27)
 
 # map_file = "maps/lak304d.map"
 # start_pos = (68, 21)
@@ -33,6 +34,10 @@ goal_pos = (2, 27)
 
 # start_pos = (45, 117)
 # goal_pos = (74, 143)
+
+map_file = "maps/random512-35-6.map"
+start_pos = (73,214)
+goal_pos = (176,166)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
