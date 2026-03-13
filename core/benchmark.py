@@ -3,7 +3,6 @@ import sys
 import csv
 import time
 import datetime
-import multiprocessing as mp
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from itertools import combinations
 from collections import defaultdict
@@ -18,7 +17,11 @@ sys.path.append(PROJECT_ROOT)
 from core.data_structures.Node import Node
 from core.map_loader import load_map_to_grid
 from core.scen_parser import ScenParser
+
+# Algorithm
 from algorithms.AStar import AStar
+from algorithms.MXA_Star.MxaStar import MxaStar
+from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 
 # ==========================================
 # MULTIPROCESSING WORKER LOGIC
@@ -359,9 +362,6 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    from algorithms.AStar import AStar
-    from algorithms.MxaStar import MxaStar
-    from algorithms.MxbaeStar import MxbaeStar
 
     # You can easily change this string, or leave it as "" to default to the time!
     MY_RUN_NAME = ""

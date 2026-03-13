@@ -1,0 +1,34 @@
+================================================================================
+Map Type: RANDOM | Total Scenarios Sampled: 8
+================================================================================
+Pair: MxaStar (A) vs MxbaeStar (B) | Shared Valid Runs: 7
+--------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Avg Margin (%) | B Avg Margin (%)
+--------------------------------------------------------------------------------
+Sensing      | 4      | 3      | 0    | saved  8.2%      | saved 15.0%     
+Generated    | 4      | 3      | 0    | saved  8.8%      | saved 14.9%     
+Expanded     | 4      | 3      | 0    | saved  7.6%      | saved 16.8%     
+
+--------------------------------------------------------------------------------
+Algorithm Status Tally (Random - 8 Total Scenarios Sampled):
+ * MxaStar   :   8 Succeeded |  0 Timeouts |  0 Suboptimal
+ * MxbaeStar :   7 Succeeded |  0 Timeouts |  1 Suboptimal
+================================================================================
+
+================================================================================
+Map Type: ROOM | Total Scenarios Sampled: 8
+================================================================================
+Pair: MxaStar (A) vs MxbaeStar (B) | Shared Valid Runs: 7
+--------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Avg Margin (%) | B Avg Margin (%)
+--------------------------------------------------------------------------------
+Sensing      | 4      | 3      | 0    | saved 14.4%      | saved 31.1%     
+Generated    | 4      | 3      | 0    | saved 15.5%      | saved 33.1%     
+Expanded     | 3      | 4      | 0    | saved 18.2%      | saved 30.2%     
+
+--------------------------------------------------------------------------------
+Algorithm Status Tally (Room - 8 Total Scenarios Sampled):
+ * MxaStar   :   8 Succeeded |  0 Timeouts |  0 Suboptimal
+ * MxbaeStar :   7 Succeeded |  0 Timeouts |  1 Suboptimal
+================================================================================
+

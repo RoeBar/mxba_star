@@ -6,13 +6,10 @@ from core.fast_runner import FastRunner
 from core.map_loader import load_map_to_grid
 
 # Algorithms
-from algorithms.AStar import AStar
-from algorithms.MxaStar import MxaStar
-from algorithms.MxaStarLE import MxaStarLE
-from algorithms.MxbaeStar import MxbaeStar
+from algorithms.MXA_Star.MxaStar import MxaStar
+from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 
-algorithm_class = AStar
-
+algorithm_class = MxaStar
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -35,9 +32,22 @@ algorithm_class = AStar
 # start_pos = (45, 117)
 # goal_pos = (74, 143)
 
-map_file = "maps/random512-35-6.map"
-start_pos = (73,214)
-goal_pos = (176,166)
+# map_file = "maps/random512-35-6.map"
+# start_pos = (73,214)
+# goal_pos = (176,166)
+
+
+# map_file = "maps/random512-35-0.map"
+# start_pos = (213,263)
+# goal_pos = (353,257)
+
+# start_pos = (384,459)
+# goal_pos = (245,414)
+
+
+map_file ="maps/8room_005.map"
+start_pos =(35,255)
+goal_pos = (60,124)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)

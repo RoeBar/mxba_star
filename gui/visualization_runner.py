@@ -32,19 +32,21 @@ COLORS = {
 
 
 class VisualizationRunner:
-    def __init__(self, width=1200, height=800, cell_size=20):
+    def __init__(self, width=1200, height=800, cell_size=None):
         pygame.init()
-        self.width = width
-        self.height = height
-        self.cell_size = cell_size
-        self.panel_width = 300  # Width of the side panel
+        # Fixed Window Size
+        self.width = 1200
+        self.height = 800
+        self.panel_width = 300
+        self.map_area_w = self.width - self.panel_width
+        self.map_area_h = self.height
 
         # Setup Display
         self.screen = pygame.display.set_mode((self.width, self.height))
-        pygame.display.set_caption("Advanced Pathfinding Research Tool")
+        pygame.display.set_caption("Advanced Pathfinding Research Tool (Camera Viewport)")
         self.font = pygame.font.SysFont('Arial', 18)
         self.clock = pygame.time.Clock()
-        self.fps = 120  # Starting speed (frames per second)
+        self.fps = 120
 
         # State
         self.running = True
@@ -54,6 +56,13 @@ class VisualizationRunner:
         self.grid_map = []
         self.start_pos = None
         self.goal_pos = None
+
+        # --- CAMERA CONTROLS ---
+        self.cell_size = 20  # Starting zoom level
+        self.camera_x = 0.0
+        self.camera_y = 0.0
+        self.is_dragging = False
+        self.last_mouse_pos = (0, 0)
 
         # Current Algorithm State Snapshot
         self.current_state = {}
@@ -66,12 +75,8 @@ class VisualizationRunner:
         self.elapsed_time = 0.0
         self.logged = False
 
-
     def load_map(self, file_path):
-        """
-        Loads a map from a text file.
-        Robustly handles MovingAI benchmark formats (.map) and custom txt formats.
-        """
+        """ Loads map and calculates an initial viewport that fits the map on screen """
         self.grid_map = []
         self.map_name = os.path.basename(file_path)
 
@@ -81,44 +86,35 @@ class VisualizationRunner:
 
             for line in lines:
                 line = line.strip()
-                # Skip MovingAI headers
                 if line.startswith('type') or line.startswith('height') or line.startswith('width') or line.startswith(
                         'map'):
                     continue
 
                 row = []
                 for char in line:
-                    # Treat standard characters as Traversable (0) or Wall (1)
                     if char in ['@', 'T', 'W']:
                         row.append(1)
-                    elif char in ['.', 'G', 'S']:  # Empty/Traversable
+                    elif char in ['.', 'G', 'S']:
                         row.append(0)
 
-                if row:  # Only append if row is not empty
+                if row:
                     self.grid_map.append(row)
 
-            # --- DYNAMIC RESIZING LOGIC ---
+            # --- INITIAL CAMERA SETUP ---
             if self.grid_map:
                 rows = len(self.grid_map)
                 cols = len(self.grid_map[0])
 
-                # Maximum dimensions the map area can comfortably take on a screen
-                max_map_w = 1500
-                max_map_h = 900
+                # Calculate initial cell size so the map fits nicely in the view area
+                self.cell_size = max(1.0, min(40.0, min(self.map_area_w / cols, self.map_area_h / rows)))
 
-                # Calculate cell size: min of 1 pixel (for 2000x2000), max of 40 pixels (for 10x10)
-                self.cell_size = max(1, min(max_map_w // cols, max_map_h // rows, 40))
+                # Center the camera on the map
+                map_pixel_w = cols * self.cell_size
+                map_pixel_h = rows * self.cell_size
+                self.camera_x = (self.map_area_w - map_pixel_w) / 2
+                self.camera_y = (self.map_area_h - map_pixel_h) / 2
 
-                # Update total window size
-                self.width = (cols * self.cell_size) + self.panel_width
-                # Ensure the window is at least 800px high so the side panel text isn't cut off
-                self.height = max(880, rows * self.cell_size)
-
-                # Resize the Pygame window dynamically
-                self.screen = pygame.display.set_mode((self.width, self.height))
-            # ------------------------------
-
-            print(f"Map Loaded: {self.map_name} ({len(self.grid_map)}x{len(self.grid_map[0])})")
+            print(f"Map Loaded: {self.map_name} ({rows}x{cols})")
 
         except FileNotFoundError:
             print(f"Error: File {file_path} not found.")
@@ -134,13 +130,52 @@ class VisualizationRunner:
             if event.type == pygame.QUIT:
                 self.running = False
 
+            # --- MOUSE PANNING ---
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                if event.button == 1 or event.button == 2:  # Left or Middle Click
+                    self.is_dragging = True
+                    self.last_mouse_pos = event.pos
+
+            elif event.type == pygame.MOUSEBUTTONUP:
+                if event.button == 1 or event.button == 2:
+                    self.is_dragging = False
+
+            elif event.type == pygame.MOUSEMOTION:
+                if self.is_dragging:
+                    dx = event.pos[0] - self.last_mouse_pos[0]
+                    dy = event.pos[1] - self.last_mouse_pos[1]
+                    self.camera_x += dx
+                    self.camera_y += dy
+                    self.last_mouse_pos = event.pos
+
+            # --- MOUSE ZOOMING ---
+            elif event.type == pygame.MOUSEWHEEL:
+                mouse_x, mouse_y = pygame.mouse.get_pos()
+
+                # Only zoom if mouse is over the map area
+                if mouse_x < self.map_area_w:
+                    old_cell_size = self.cell_size
+
+                    # Zoom factor
+                    zoom_factor = 1.1 if event.y > 0 else 0.9
+                    self.cell_size *= zoom_factor
+
+                    # Clamp cell size
+                    self.cell_size = max(0.5, min(self.cell_size, 100.0))
+
+                    # Calculate offset to keep zoom centered on the mouse cursor
+                    world_x = (mouse_x - self.camera_x) / old_cell_size
+                    world_y = (mouse_y - self.camera_y) / old_cell_size
+
+                    self.camera_x = mouse_x - (world_x * self.cell_size)
+                    self.camera_y = mouse_y - (world_y * self.cell_size)
+
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_ESCAPE:
                     self.running = False
                 elif event.key == pygame.K_SPACE:
                     self.paused = not self.paused
                 elif event.key == pygame.K_RIGHT and self.paused:
-                    # Single Step
                     try:
                         t0 = time.perf_counter()
                         self.current_state = next(self.generator)
@@ -162,17 +197,16 @@ class VisualizationRunner:
                 elif event.key == pygame.K_r:
                     self._reset_search()
 
-                # --- SPEED CONTROLS ---
                 elif event.key == pygame.K_UP:
                     if self.fps < 10:
                         self.fps += 1
                     else:
-                        self.fps = min(120, self.fps + 10)
+                        self.fps = min(1000, self.fps + 20)
                 elif event.key == pygame.K_DOWN:
                     if self.fps <= 10:
                         self.fps = max(1, self.fps - 1)
                     else:
-                        self.fps -= 10
+                        self.fps -= 20
 
     def run(self, AlgorithmClass):
         self.AlgorithmClass = AlgorithmClass
@@ -183,16 +217,14 @@ class VisualizationRunner:
 
             if not self.paused:
                 try:
-                    # Time strictly the algorithm step (ignoring Pygame drawing)
                     t0 = time.perf_counter()
                     self.current_state = next(self.generator)
                     self.elapsed_time += (time.perf_counter() - t0)
 
-                    # Check if finished (path found)
                     if self.current_state and self.current_state.get('path') is not None:
                         self.final_path = self.current_state['path']
                         self.final_cost = self.current_state.get('cost', -1)
-                        self.paused = True  # Auto-pause on finish
+                        self.paused = True
                         if not self.logged:
                             self._log_results()
                             self.logged = True
@@ -212,7 +244,6 @@ class VisualizationRunner:
         pygame.quit()
 
     def _reset_search(self):
-        """ Completely resets the algorithm, generator, and GUI state. """
         self.algorithm = self.AlgorithmClass(self.grid_map, self.start_pos, self.goal_pos)
 
         from core.data_structures.Node import Node
@@ -229,7 +260,6 @@ class VisualizationRunner:
         print(f"--- Resetting {self.AlgorithmClass.__name__} ---")
 
     def _log_results(self):
-        """ Logs the final statistics of the GUI run directly to the CSV file """
         if not self.algorithm:
             return
 
@@ -260,12 +290,29 @@ class VisualizationRunner:
     def _draw(self):
         self.screen.fill(COLORS['BG'])
 
-        # 1. Draw Grid & Walls
-        for r, row in enumerate(self.grid_map):
-            for c, val in enumerate(row):
-                rect = (c * self.cell_size, r * self.cell_size, self.cell_size - 1, self.cell_size - 1)
-                if val == 1:
-                    pygame.draw.rect(self.screen, COLORS['WALL'], rect)
+        if not self.grid_map:
+            return
+
+        # Adaptive padding: smooth transition to solid block on extreme zooms
+        self.pad = 1 if self.cell_size > 3 else 0
+
+        # --- VIEWPORT CULLING ---
+        # Calculate exactly which rows/cols are visible to avoid looping over 2M+ invisible cells
+        start_c = max(0, int(-self.camera_x // self.cell_size))
+        end_c = min(len(self.grid_map[0]), int((-self.camera_x + self.map_area_w) // self.cell_size) + 1)
+
+        start_r = max(0, int(-self.camera_y // self.cell_size))
+        end_r = min(len(self.grid_map), int((-self.camera_y + self.map_area_h) // self.cell_size) + 1)
+
+        # 1. Draw Grid Walls
+        for r in range(start_r, end_r):
+            for c in range(start_c, end_c):
+                if self.grid_map[r][c] == 1:
+                    x = int(c * self.cell_size + self.camera_x)
+                    y = int(r * self.cell_size + self.camera_y)
+                    w = int(self.cell_size - self.pad)
+                    if w <= 0: w = 1  # ensure at least 1 pixel is drawn
+                    pygame.draw.rect(self.screen, COLORS['WALL'], (x, y, w, w))
 
         # 2. Draw Algorithm State (Open/Closed Lists)
         if self.algorithm:
@@ -283,28 +330,38 @@ class VisualizationRunner:
 
             if hasattr(self.algorithm, 'wall_list'):
                 for pos in self.algorithm.wall_list:
-                    rect = (pos[1] * self.cell_size, pos[0] * self.cell_size, self.cell_size - 1, self.cell_size - 1)
-                    pygame.draw.rect(self.screen, COLORS['WALL_SENSING'], rect, 3)
+                    x = int(pos[1] * self.cell_size + self.camera_x)
+                    y = int(pos[0] * self.cell_size + self.camera_y)
+                    w = int(self.cell_size - self.pad)
+                    if w <= 0: w = 1
+                    pygame.draw.rect(self.screen, COLORS['WALL_SENSING'], (x, y, w, w))
 
         # 3. Draw Oracle Ghost
         if hasattr(self.algorithm, 'latest_oracle_path') and self.algorithm.latest_oracle_path:
             self._draw_ghost_path(self.algorithm.latest_oracle_path)
 
-        # 4. Draw Start / Goal / Path
+        # 4. Draw Start / Goal / Final Path
         self._draw_node(self.start_pos, COLORS['START'])
         self._draw_node(self.goal_pos, COLORS['GOAL'])
 
         if self.final_path:
-            self._draw_path(self.final_path, COLORS['PATH'], width=4)
+            self._draw_path(self.final_path, COLORS['PATH'])
 
-        # 5. Draw Side Panel
+        # 5. Draw UI Panel (Drawn last to overlay the map cleanly)
         self._draw_panel()
         pygame.display.flip()
 
     def _draw_node(self, pos, color):
         if pos:
-            rect = (pos[1] * self.cell_size, pos[0] * self.cell_size, self.cell_size - 1, self.cell_size - 1)
-            pygame.draw.rect(self.screen, color, rect)
+            # Simple bounds check to avoid drawing way off-screen elements
+            x = int(pos[1] * self.cell_size + self.camera_x)
+            y = int(pos[0] * self.cell_size + self.camera_y)
+            w = int(self.cell_size - self.pad)
+            if w <= 0: w = 1
+
+            # Draw if it's visible or nearly visible
+            if -w <= x <= self.map_area_w and -w <= y <= self.map_area_h:
+                pygame.draw.rect(self.screen, color, (x, y, w, w))
 
     def _draw_list(self, node_dict, color):
         for pos in node_dict:
@@ -315,23 +372,20 @@ class VisualizationRunner:
             for pos in node_list._hash:
                 self._draw_node(pos, color)
 
-    def _draw_path(self, path, color, width=2):
+    def _draw_path(self, path, color, width=None):
         if len(path) < 2: return
         points = []
         for r, c in path:
-            x = c * self.cell_size + self.cell_size // 2
-            y = r * self.cell_size + self.cell_size // 2
+            x = int(c * self.cell_size + self.camera_x + self.cell_size / 2)
+            y = int(r * self.cell_size + self.camera_y + self.cell_size / 2)
             points.append((x, y))
-        pygame.draw.lines(self.screen, color, False, points, width)
+
+        # Adaptive line width based on zoom
+        line_w = max(1, int(self.cell_size / 2)) if width is None else width
+        pygame.draw.lines(self.screen, color, False, points, line_w)
 
     def _draw_ghost_path(self, path):
-        if len(path) < 2: return
-        points = []
-        for r, c in path:
-            x = c * self.cell_size + self.cell_size // 2
-            y = r * self.cell_size + self.cell_size // 2
-            points.append((x, y))
-        pygame.draw.lines(self.screen, COLORS['GHOST'], False, points, 2)
+        self._draw_path(path, COLORS['GHOST'], width=max(1, int(self.cell_size / 4)))
 
     def _draw_panel(self):
         panel_rect = pygame.Rect(self.width - self.panel_width, 0, self.panel_width, self.height)
@@ -352,6 +406,7 @@ class VisualizationRunner:
         draw_text("Algorithm", self.algorithm.__class__.__name__ if self.algorithm else "None")
         draw_text("Status", "PAUSED" if self.paused else "RUNNING")
         draw_text("Speed (FPS)", f"{self.fps} (Up/Down)")
+        draw_text("Controls", "Click+Drag Pan | Scroll Zoom")
         y += 5
 
         if self.algorithm:
@@ -402,7 +457,6 @@ class VisualizationRunner:
                 draw_text("Local Walls Hit", getattr(self.algorithm, 'local_walls', 0))
                 draw_text("Lazy Switches", getattr(self.algorithm, 'lazy_switch', 0))
 
-            # --- NEW: Result Cost and Algorithmic Timer ---
             y += 10
             draw_text("--- Results ---")
             cost_str = self.final_cost if self.final_cost is not None else "Searching..."
