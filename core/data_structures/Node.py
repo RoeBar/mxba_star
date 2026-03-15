@@ -1,57 +1,41 @@
 from typing import Tuple
 class Node:
-    def __init__(self, position:Tuple[int,int], parent:'Node' = None, generation_iteration:int=0):
+    def __init__(self, position: Tuple[int, ...], parent: 'Node' = None, generation_iteration: int = 0):
         """
-        Initialize the node.
+        Initialize the node. Dimension-agnostic (supports 2D and 3D).
 
         Args:
-            position (tuple): The (x, y) coordinates on the map.
-            prev (g_node, optional): The parent node that led to this node. Used for path reconstruction.
-            generation_iteration (int, optional): A counter used in some lazy algorithms (like MXA*)
-                                                  to track validity across iterations.
+            position (tuple): The (x, y) or (x, y, z) coordinates on the map.
+            parent (Node, optional): The parent node that led to this node. Used for path reconstruction.
+            generation_iteration (int, optional): A counter used in lazy algorithms to track validity.
         """
-        self.position:Tuple[int,int] = position
-        self.parent:Tuple[int,int] = parent
+        self.position: Tuple[int, ...] = position
+        self.parent: 'Node' = parent
         self.f = None  # f = g + h (Total estimated cost)
         self.g = None  # g = Cost from start node to this node
         self.h = None  # h = Heuristic cost estimate from this node to goal
 
-        self.md = None          # md = (Manhattan Distance, Min(dx, dy), Max(dx, dy))
+        self.md = None          # md = (Manhattan Distance, Min(dx, dy,dz), Max(dx, dy,dz))
         self.generation_iteration = generation_iteration
-    def __lt__(self, other):
-        """
-        Custom tie-breaking logic based strictly on the original code's requirements:
-        1. f-score (smaller is better)
-        2. md[0] / h-score (smaller is better)
-        3. md[1] / Min Delta (smaller is better)
-        4. md[2] / Max Delta (smaller is better)
-        5. Row index (smaller is better)
-        6. Column index (smaller is better or equal)
-        """
-        # if self.f != other.f:
-        #     return self.f < other.f
-        #
-        # if self.md[0] != other.md[0]:
-        #     return self.md[0] < other.md[0]
-        #
-        # if self.md[1] != other.md[1]:
-        #     return self.md[1] < other.md[1]
-        #
-        # if self.md[2] != other.md[2]:
-        #     return self.md[2] < other.md[2]
-        #
-        # if self.position[0] != other.position[0]:
-        #     return self.position[0] < other.position[0]
-        #
-        # return self.position[1] <= other.position[1]
 
-        return self.f < other.f or \
-            (self.f == other.f and self.h < other.h) or \
-            (self.f == other.f and self.h == other.h and self.md[2] < other.md[2]) or \
-            (self.f == other.f and self.h == other.h and self.md[2] == other.md[2] and self.position[0] <
-             other.position[0]) or \
-            (self.f == other.f and self.h == other.h and self.md[2] == other.md[2] and
-             self.position[0] == other.position[0] and self.position[1] <= other.position[1])
+    def __lt__(self, other: 'Node'):
+        """
+        Custom tie-breaking logic.
+        Since self.position is a tuple, Python natively handles the
+        lexicographical coordinate comparison whether it is 2D or 3D!
+        """
+        if self.f != other.f:
+            return self.f < other.f
+
+        if self.h != other.h:
+            return self.h < other.h
+
+        if self.md[2] != other.md[2]:
+            return self.md[2] < other.md[2]
+
+        # Natively breaks ties by X, then Y, (then Z if 3D) automatically
+        return self.position < other.position
+
     def __hash__(self):
         return hash(self.position)
 

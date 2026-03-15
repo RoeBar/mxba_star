@@ -4,13 +4,17 @@ from algorithms.SearchAlgorithm import SearchAlgorithm
 from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
 
+
 class BidirectionalSearchAlgorithm(SearchAlgorithm):
     """
     Abstract base class for Bidirectional search algorithms.
     Manages two frontiers (Forward/Backward), collision detection, and direction-specific stats.
+    Automatically supports both 2D (x,y) and 3D (x,y,z) environments.
     """
-    def __init__(self, grid, start_pos, goal_pos):
-        super().__init__(grid, start_pos, goal_pos)
+
+    # 1. Added dimensions to constructor
+    def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
+        super().__init__(grid, start_pos, goal_pos, dimensions)
 
         # Dual Open Lists
         self.open_f: Open_list = None
@@ -31,7 +35,7 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         self.UP = math.inf
         self.LB = 0
         # Direction Control
-        self.last_iteration_f = 0  # like in MXA* used to check (if, need to call calc_h)
+        self.last_iteration_f = 0
         self.last_iteration_b = 0
         self.direction = -1  # 0 for Forward, 1 for Backward
         self.direction_flip_count = 0
@@ -68,7 +72,7 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         else:
             return self.open_b, self.closed_b, self.open_f, self.closed_f
 
-    def update_direction_stats(self, new_direction: int)->None:
+    def update_direction_stats(self, new_direction: int) -> None:
         if self.direction != -1 and self.direction != new_direction:
             self.direction_flip_count += 1
         self.direction = new_direction
@@ -111,14 +115,13 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
 
         curr_closed[vn.position] = vn
 
+    # 2. Upgraded to Dimension-Agnostic Neighbor Generation
     def get_neighbors_dir(self, vn: Node, direction: int) -> List[Node]:
         """
         Overrides neighbor generation to ensure the tie-breaking heuristic (md)
-        is calculated towards the correct target (Goal for Forward, Start for Backward).
+        is calculated towards the correct target. Supports both 2D and 3D.
         """
         neighbors = []
-        directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
-        r, c = vn.position
 
         # Forward search targets goal_pos. Backward search targets start_pos.
         if direction == 0:
@@ -127,26 +130,43 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         else:
             target_pos = self.start_pos
             last_iteration_dir = self.last_iteration_b
-        for dr, dc in directions:
-            new_r, new_c = r + dr, c + dc
 
-            if 0 <= new_r < self.rows and 0 <= new_c < self.cols:
-                new_pos = (new_r, new_c)
+        if self.is_3d:
+            x, y, z = vn.position
+            # 6-way 3D directions
+            directions = [(-1, 0, 0), (1, 0, 0), (0, -1, 0), (0, 1, 0), (0, 0, -1), (0, 0, 1)]
 
-                new_node = Node(new_pos, parent=vn,generation_iteration=last_iteration_dir)
-                new_node.g = vn.g + 1
-                # FIXED: Now calculates md towards the correct target
-                new_node.md = self.base_h_func_min_max(new_pos, target_pos)
+            for dx, dy, dz in directions:
+                new_x, new_y, new_z = x + dx, y + dy, z + dz
 
-                neighbors.append(new_node)
+                # Bounds check using width(cols), height(rows), depth
+                if 0 <= new_x < self.cols and 0 <= new_y < self.rows and 0 <= new_z < self.depth:
+                    new_pos = (new_x, new_y, new_z)
+                    new_node = Node(new_pos, parent=vn, generation_iteration=last_iteration_dir)
+                    new_node.g = vn.g + 1
+                    new_node.md = self.base_h_func_min_max(new_pos, target_pos)
+                    neighbors.append(new_node)
+        else:
+            r, c = vn.position
+            # 4-way 2D directions
+            directions = [(-1, 0), (1, 0), (0, -1), (0, 1)]
+
+            for dr, dc in directions:
+                new_r, new_c = r + dr, c + dc
+
+                # Bounds check for 2D
+                if 0 <= new_r < self.rows and 0 <= new_c < self.cols:
+                    new_pos = (new_r, new_c)
+                    new_node = Node(new_pos, parent=vn, generation_iteration=last_iteration_dir)
+                    new_node.g = vn.g + 1
+                    new_node.md = self.base_h_func_min_max(new_pos, target_pos)
+                    neighbors.append(new_node)
 
         return neighbors
 
     def merge_paths(self) -> list:
         """
         Stitches the path from Start -> MeetingNode -> Goal.
-        Uses the position of 'self.meeting_node' to look up the actual nodes
-        in both trees to trace parents.
         """
         if self.meeting_node is None:
             return []
@@ -154,19 +174,15 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         meet_pos = self.meeting_node.position
 
         # 1. Retrieve the corresponding nodes from both trees
-        # The meeting node could be in Open OR Closed, so we check both.
-        # Forward Tree Node:
         node_f = self.open_f.get(meet_pos)
         if not node_f:
             node_f = self.closed_f.get(meet_pos)
 
-        # Backward Tree Node:
         node_b = self.open_b.get(meet_pos)
         if not node_b:
             node_b = self.closed_b.get(meet_pos)
 
         if not node_f or not node_b:
-            # Should not happen if logic is correct, but safe fallback
             return []
 
         # 2. Trace Forward: Start -> Meeting
@@ -178,7 +194,6 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         path_f.reverse()  # Start is now first
 
         # 3. Trace Backward: Goal -> Meeting
-        # Note: In backward search, 'parent' points towards the Goal
         path_b = []
         curr = node_b
         # Skip the first one (meeting point) to avoid duplication
@@ -190,18 +205,8 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         # 4. Combine
         return path_f + path_b
 
-    # --- Abstract Methods ---
-    # todo need to implement: search, calc_h, get_next_expansion_node .
     def check_collision(self, node: Node, other_open: Open_list, other_closed: Dict[tuple, Node]) -> bool:
-        """
-        Checks if the expanded node exists in the opposing OPEN or CLOSED list.
-        If yes, and cost is lower than UP, updates UP and meeting node.
-        """
         raise NotImplementedError("Subclasses must implement check_collision.")
 
-    def decide_direction(self)->int:
-        """
-        Abstract: Logic to choose which frontier to expand next.
-        Returns 0 (Forward) or 1 (Backward).
-        """
+    def decide_direction(self) -> int:
         raise NotImplementedError("Subclasses must implement decide_direction.")

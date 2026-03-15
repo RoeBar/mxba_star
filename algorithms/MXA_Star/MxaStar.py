@@ -4,13 +4,14 @@ from algorithms.AStar import AStar
 from core.data_structures.Node import Node
 from algorithms.MXA_Star.LowLevelSearch import LowLevelSearch
 class MxaStar(AStar):
-    def __init__(self, grid, start_pos, goal_pos):
-        super().__init__(grid, start_pos, goal_pos)
+    def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
+        super().__init__(grid, start_pos, goal_pos, dimensions)
         # Tracks the iteration of the search (used to invalidate cached h-values)
         self.last_iteration = 0
         # Cache for heuristic values: {position: (wall_count_at_calc_time, h_value)}
         self.h_updated = {}
-        self.latest_oracle_path: List[Tuple[int, int]] = []
+        self.latest_oracle_path: List[Tuple[int, ...]] = []
+        self.dimensions = dimensions
     def calc_h(self, v1: Node, v2: Node) -> int:
         # If no walls known yet, use standard Manhattan
         if len(self.wall_list) == 0:
@@ -90,4 +91,4 @@ class MxaStar(AStar):
 
     def get_low_level(self):
         obstacles = set(self.closed_list.keys()) | self.wall_list
-        return LowLevelSearch(self.grid, obstacles, self.open_list)
+        return LowLevelSearch(self.grid, obstacles, self.open_list, self.dimensions)

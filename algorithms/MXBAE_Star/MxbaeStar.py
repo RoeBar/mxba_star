@@ -9,8 +9,8 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
     MXBAE* (Standard Variant - Early Evaluation)
     Senses walls during neighbor generation.
     """
-    def __init__(self, grid, start_pos, goal_pos):
-        super().__init__(grid, start_pos, goal_pos)
+    def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
+        super().__init__(grid, start_pos, goal_pos, dimensions)
         self.last_iteration_f = 0    # like in MXA* used to check (if, need to call calc_h)
         self.last_iteration_b = 0
 
@@ -18,7 +18,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         self.cache_b = {}
 
         self.latest_oracle_path = []
-
+        self.dimensions = dimensions
     def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
         """
         Checks if the generated node exists in the opposing frontier or closed list.
@@ -77,7 +77,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             else:
                 self.last_iteration_b += 1
 
-    def is_wall(self,position:Tuple[int,int]) ->bool:
+    def is_wall(self,position:Tuple[int, ...]) ->bool:
         """
         Overrides base is_wall to track when a NEW wall is discovered.
         If a new wall is found, both caches are invalidated.
@@ -98,7 +98,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list
-        return LowLevelMxbaeStar(self.grid, obstacles, curr_open, opp_open, opp_closed)
+        return LowLevelMxbaeStar(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
 
     def calc_h(self, v1: Node,v2: Node) -> float:
 

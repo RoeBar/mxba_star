@@ -1,8 +1,9 @@
 import math
-from typing import Generator, Dict, Tuple, List ,Optional
+from typing import Generator, Dict, Tuple, List, Optional
 from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
 from algorithms.AStar import AStar
 from core.data_structures.Node import Node
+
 
 class LowLevelMxbaeStar(AStar):
     """
@@ -10,15 +11,20 @@ class LowLevelMxbaeStar(AStar):
         Stops immediately when it intersects any node in the opposing frontier.
     """
 
-    def __init__(self, grid, known_obstacles, high_level_open_list, opp_open, opp_closed):
-        super().__init__(grid, (0, 0), (0, 0))
+    # 1. Added dimensions to signature
+    def __init__(self, grid, known_obstacles, high_level_open_list, opp_open, opp_closed, dimensions: Tuple = None):
+
+        # 2. Dynamically create a 3D dummy position so the base class auto-detects 3D correctly!
+        dummy_pos = (0, 0, 0) if (dimensions and len(dimensions) == 3) else (0, 0)
+        super().__init__(grid, dummy_pos, dummy_pos, dimensions)
+
         self.known_obstacles = known_obstacles
         self.high_level_open_list = high_level_open_list
         self.opp_open = opp_open
         self.opp_closed = opp_closed
         self.visualize = False
 
-    def is_wall(self,vn:Node) ->bool:
+    def is_wall(self, vn: Node) -> bool:
         if vn.position in self.known_obstacles:
             return True
         elif not self.high_level_open_list.is_empty():
@@ -32,7 +38,10 @@ class LowLevelMxbaeStar(AStar):
                     return False
             else:
                 return False
-    def search(self,vs: Node, vg: Node, start_g: int = 0,min_f=math.inf)-> Tuple[float, List[Tuple[int, int]]]:
+        return False
+
+    # 3. Updated return type hint for path to support 3D tuples
+    def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, ...]]]:
         self.init_stats()
         vs = Node(vs.position)
         vg = Node(vg.position)
@@ -42,7 +51,7 @@ class LowLevelMxbaeStar(AStar):
         vs.md = self.base_h_func_min_max(vs.position, vg.position)
         vs.h = vs.md[0]
         self.add_to_open(vs)
-        while not  self.open_list.is_empty():
+        while not self.open_list.is_empty():
             vn: Node = self.open_list.pop()
             if vn is None:
                 return math.inf, []

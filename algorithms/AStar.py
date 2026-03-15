@@ -7,9 +7,14 @@ class AStar(SearchAlgorithm):
     Standard A* Implementation.
     Inherits grid management and neighbor generation from SearchAlgorithm.
     """
+
     def calc_h(self, v1: Node, v2: Node) -> int:
         v1_pos, v2_pos = v1.position, v2.position
-        return abs(v1_pos[0] - v2_pos[0]) + abs(v1_pos[1] - v2_pos[1])
+        if self.is_3d:
+            return abs(v1_pos[0] - v2_pos[0]) + abs(v1_pos[1] - v2_pos[1]) + abs(v1_pos[2] - v2_pos[2])
+        else:
+            return abs(v1_pos[0] - v2_pos[0]) + abs(v1_pos[1] - v2_pos[1])
+
     def get_next_expansion_node(self) -> Node:
        return self.open_list.pop()  # open list data structure make sure to pop best node + valid
 

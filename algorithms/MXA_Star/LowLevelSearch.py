@@ -4,10 +4,15 @@ from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
 from typing import Set, Tuple, List
 
-
 class LowLevelSearch(AStar):
-    def __init__(self, grid, known_obstacles: Set[Tuple[int, int]], high_level_open_list: Open_list):
-        super().__init__(grid, (0, 0), (0, 0))
+    # 1. Added dimensions to signature
+    def __init__(self, grid, known_obstacles: Set[Tuple[int, ...]], high_level_open_list: Open_list,
+                 dimensions: Tuple = None):
+
+        # 2. Dynamically create a 3D dummy position so the base class auto-detects 3D correctly!
+        dummy_pos = (0, 0, 0) if (dimensions and len(dimensions) == 3) else (0, 0)
+        super().__init__(grid, dummy_pos, dummy_pos, dimensions)
+
         self.known_obstacles = known_obstacles
         self.high_level_open_list = high_level_open_list
 
@@ -26,12 +31,9 @@ class LowLevelSearch(AStar):
                         return False
                 else:
                     return False
-            else:
-                return False
+        return False
 
-    # def get_next_expansion_node(self) -> Node: # got it from AStar
-
-    def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, int]]]:
+    def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, ...]]]:
         self.init_stats()
         vs = Node(vs.position)
         vg = Node(vg.position)
@@ -53,7 +55,7 @@ class LowLevelSearch(AStar):
             # Goal reached: return the cost + path
             if vn.position == vg.position:
                 return vn.f, self.reconstruct_path(vn)  # may need to return vn.g?
-                # Pruning: If current total cost exceeds the bound, stop early.
+            # Pruning: If current total cost exceeds the bound, stop early.
             elif min_f != math.inf and vn.f + self.start_g > min_f:
                 # Return negative value to indicate cutoff (implementation specific convention)
                 return vn.f * -1, []
@@ -72,7 +74,7 @@ class LowLevelSearch(AStar):
                     elif self.open_list.is_open(neighbor) and self.open_list.get(neighbor.position).g > vn.g + 1:
                         neighbor.h = self.base_h_func_min_max(neighbor.position, vg.position)[0]
                         self.add_to_open(neighbor)
-                    elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g+1:
+                    elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g + 1:
                         print("Error: Reopening closed node")
                         raise Exception("reopen")
         return math.inf, []

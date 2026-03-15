@@ -11,7 +11,7 @@ todo:
         in this point why cache? every exp result need to re calc h no point for cache...
     - do i need iteration_f / iteration_b ?
     - i stop at get_next_expansion_node not sure it correct not using iteration_f/iteration_b
-
+- benchmark 3d run not working need to see why
 Notes:
 - A* the gen_count  new_code = old_code +1 ; old code forget to add the start node to the gen_count.
     other then that same performance.
@@ -20,3 +20,5 @@ Notes:
 why value not
 
 - MXA* local sums not the same when i do peek i remove stale node and the original code didn't do that.
+
+- code without 3d is 3c109097e43093674e3c0fe67df23d5a884003d6

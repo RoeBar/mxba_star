@@ -15,10 +15,10 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.append(PROJECT_ROOT)
 
 from core.data_structures.Node import Node
-from core.map_loader import load_map_to_grid
+from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
 from core.scen_parser import ScenParser
 
-# Algorithm
+# Algorithms
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
@@ -29,14 +29,24 @@ from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 _worker_map_cache = {}
 
 
-def _get_worker_map(map_path: str) -> List[List[int]]:
+def _get_worker_map(map_path: str, is_3d: bool):
+    """Loads and caches the map, returning both the grid and dimensions."""
     if map_path not in _worker_map_cache:
-        _worker_map_cache[map_path] = load_map_to_grid(map_path)
+        if is_3d:
+            grid, dimensions = load_3d_vxl_to_1d_array(map_path)
+            _worker_map_cache[map_path] = (grid, dimensions)
+        else:
+            grid = load_map_to_grid(map_path)
+            # Standard 2D dimensions: (width, height)
+            dimensions = (len(grid[0]) if grid else 0, len(grid))
+            _worker_map_cache[map_path] = (grid, dimensions)
+
     return _worker_map_cache[map_path]
 
 
-def _worker_baseline(grid_map: List[List[int]], start_pos: tuple, goal_pos: tuple) -> int:
-    algo = AStar(grid_map, start_pos, goal_pos)
+def _worker_baseline(grid_map: List, start_pos: tuple, goal_pos: tuple, dimensions: tuple) -> int:
+    """Runs a headless A* search to find the true optimal cost (2D or 3D)."""
+    algo = AStar(grid_map, start_pos, goal_pos, dimensions=dimensions)
     algo.visualize = False
     vs, vg = Node(start_pos), Node(goal_pos)
     generator = algo.search(vs, vg)
@@ -58,18 +68,30 @@ def _worker_baseline(grid_map: List[List[int]], start_pos: tuple, goal_pos: tupl
 
 def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
     map_path, map_type, map_name, scen, algorithms, timeout_seconds = args
-    grid_map = _get_worker_map(map_path)
 
-    start_pos = (scen['start_row'], scen['start_col'])
-    goal_pos = (scen['goal_row'], scen['goal_col'])
+    # 1. Dimension Auto-Detection from ScenParser!
+    is_3d = scen.get('is_3d', False)
+    grid_map, dimensions = _get_worker_map(map_path, is_3d)
+
+    # 2. Extract specific tuple size based on dimensions
+    if is_3d:
+        start_pos = (scen['start_col'], scen['start_row'], scen['start_z'])
+        goal_pos = (scen['goal_col'], scen['goal_row'], scen['goal_z'])
+    else:
+        start_pos = (scen['start_col'], scen['start_row'])
+        goal_pos = (scen['goal_col'], scen['goal_row'])
+
     instance_id = scen['id']
 
-    baseline_cost = _worker_baseline(grid_map, start_pos, goal_pos)
+    # 3. Calculate True Baseline dynamically
+    baseline_cost = _worker_baseline(grid_map, start_pos, goal_pos, dimensions)
     results = []
 
     for AlgoClass in algorithms:
         start_time = time.perf_counter()
-        algo = AlgoClass(grid_map, start_pos, goal_pos)
+
+        # 4. Initialize Algorithm with Dimensions!
+        algo = AlgoClass(grid_map, start_pos, goal_pos, dimensions=dimensions)
         algo.visualize = False
 
         vs, vg = Node(start_pos), Node(goal_pos)
@@ -111,8 +133,8 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
             'instance': instance_id,
             'algorithm': AlgoClass.__name__,
             'map': map_name,
-            'start': f"{start_pos[0]}_{start_pos[1]}",
-            'goal': f"{goal_pos[0]}_{goal_pos[1]}",
+            'start': "_".join(map(str, start_pos)),  # Safe formatting for any tuple length
+            'goal': "_".join(map(str, goal_pos)),  # Safe formatting for any tuple length
             'time': round(elapsed_time, 5),
             'cost': cost,
             'start_h': getattr(algo, 'start_h', 0),
@@ -151,7 +173,7 @@ class BenchmarkRunner:
             min_cost_threshold: float = 0.0,
             num_cores: int = 2,
             timeout_seconds: int = 300,
-            run_name: str = ""  # <--- DIRECT ARGUMENT ADDED HERE
+            run_name: str = ""
     ):
         self.algorithms = algorithms
         self.map_types = map_types
@@ -163,10 +185,8 @@ class BenchmarkRunner:
         self.num_cores = num_cores
         self.timeout_seconds = timeout_seconds
 
-        # --- Directory Routing Logic Inside the Class ---
         base_tests_dir = os.path.join(PROJECT_ROOT, "tests")
 
-        # Default to timestamp if no run_name is provided
         if not run_name:
             folder_name = "run_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
         else:
@@ -174,7 +194,6 @@ class BenchmarkRunner:
 
         self.run_dir = os.path.join(base_tests_dir, folder_name)
 
-        # Safety Check: Prevent overwriting
         if os.path.exists(self.run_dir):
             self.run_dir += "_" + datetime.datetime.now().strftime("%H%M%S")
 
@@ -182,7 +201,6 @@ class BenchmarkRunner:
 
         self.raw_output_file = os.path.join(self.run_dir, "benchmark_raw.csv")
         self.summary_output_file = os.path.join(self.run_dir, "benchmark_summary.txt")
-        # ------------------------------------------------
 
         self.results: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(lambda: defaultdict(dict))
         self._init_csv()
@@ -236,17 +254,41 @@ class BenchmarkRunner:
                 print(f"[!] Could not find directories for map_type '{map_type}'. Skipping.")
                 continue
 
-            available_maps = sorted([f for f in os.listdir(map_dir) if f.endswith('.map')])
+            # Supports BOTH .map and .vxl files now!
+            available_maps = sorted(
+                [f for f in os.listdir(map_dir) if f.endswith('.map') or f.endswith('.vxl') or f.endswith('.3dmap')])
+
+            # --- DEBUG PRINT ---
+            if not available_maps:
+                print(f"[!] WARNING: Found 0 valid map files (.map, .vxl, .3dmap) in directory:\n    -> {map_dir}")
+                continue
+
             import random
             if self.map_selection_mode == "random": random.shuffle(available_maps)
             selected_maps = available_maps[:self.maps_per_type]
 
             for map_file in selected_maps:
-                scen_file = map_file + ".scen"
                 map_path = os.path.join(map_dir, map_file)
-                scen_path = os.path.join(scen_dir, scen_file)
 
-                if not os.path.exists(scen_path): continue
+                # Check all the different ways Moving AI names their 3D scenario files!
+                possible_scen_names = [
+                    map_file + ".scen",  # e.g., FB1.3dmap.scen
+                    map_file + ".3dscen",  # e.g., FB1.3dmap.3dscen
+                    map_file.replace(".3dmap", ".3dscen")  # e.g., FB1.3dscen
+                ]
+
+                scen_path = None
+                for name in possible_scen_names:
+                    temp_path = os.path.join(scen_dir, name)
+                    if os.path.exists(temp_path):
+                        scen_path = temp_path
+                        break
+
+                # --- DEBUG PRINT ---
+                if not scen_path:
+                    print(f"[!] WARNING: Skipping map '{map_file}'. Could not find scenario file in {scen_dir}")
+                    print(f"    -> Looked for: {possible_scen_names}")
+                    continue
 
                 scenarios = ScenParser.parse(scen_path)
                 scenarios = [s for s in scenarios if s['optimal_cost'] >= self.min_cost_threshold]
@@ -256,7 +298,8 @@ class BenchmarkRunner:
                     sampled_scenarios = sampled_scenarios[:self.max_scenarios_per_map]
 
                 if not sampled_scenarios:
-                    print(f"\n>> Map Type: {map_type} | Map: {map_file} | 0 Scenarios met threshold.")
+                    print(
+                        f"\n>> Map Type: {map_type} | Map: {map_file} | 0 Scenarios met threshold (min cost: {self.min_cost_threshold}).")
                     continue
 
                 print(f"\n>> Map Type: {map_type} | Map: {map_file} | Queued Tasks: {len(sampled_scenarios)}")
@@ -282,7 +325,6 @@ class BenchmarkRunner:
                         print()
 
         self.generate_summary()
-
     def generate_summary(self) -> None:
         print(f"\n========== GENERATING SUMMARY ==========")
         with open(self.summary_output_file, 'w') as f:
@@ -362,21 +404,19 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-
-    # You can easily change this string, or leave it as "" to default to the time!
-    MY_RUN_NAME = ""
+    MY_RUN_NAME = "warframe_test"
 
     runner = BenchmarkRunner(
         algorithms=[MxaStar, MxbaeStar],
-        map_types=["random", "room"],
-        maps_per_type=2,
-        map_selection_mode="random",
-        scenario_step=50,
-        max_scenarios_per_map=4,
-        min_cost_threshold=150,
-        num_cores=4,
-        timeout_seconds=300,
-        run_name=MY_RUN_NAME
+        map_types=["warframe"],               # "City","dao","maze","random","room","starcraft","warframe"
+        maps_per_type=10,                     # int
+        map_selection_mode="random",          # "sequential", "random"
+        scenario_step=50,                     # int or None
+        max_scenarios_per_map=2,              # int
+        min_cost_threshold=0,                 # int min 0
+        num_cores=4,                          # int min 1
+        timeout_seconds=150,                  # int
+        run_name=MY_RUN_NAME                  # STR if "" or None will use time stmp.
     )
 
     runner.execute()
