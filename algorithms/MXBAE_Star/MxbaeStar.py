@@ -236,6 +236,10 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         return vn
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
+        # 0. check that start/goal not wall
+        if not self.are_start_and_goal_valid(vs, vg):
+            yield {'cost': -1, 'path': [], 'status': 'INVALID_SCENARIO'}
+            return
         # 1. Initialize stats and bidirectional structures
         self.init_stats()
         self.start_g = start_g

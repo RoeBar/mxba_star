@@ -8,8 +8,10 @@ from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
 
 # Algorithms
 from algorithms.MXA_Star.MxaStar import MxaStar
+from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.AStar import AStar
+
 
 algorithm_class = AStar
 
@@ -38,7 +40,6 @@ algorithm_class = AStar
 # start_pos = (73,214)
 # goal_pos = (176,166)
 
-
 # map_file = "maps/random512-35-0.map"
 # start_pos = (213,263)
 # goal_pos = (353,257)
@@ -51,11 +52,27 @@ algorithm_class = AStar
 # start_pos =(35,255)
 # goal_pos = (60,124)
 
+
+# map_file ="maps/random512-35-4.map" # start is wall
+# start_pos =(119,457)
+# goal_pos = (169,343)
+
+# map_file = "maps/London_0_256.map"
+# start_pos =(173,148)
+# goal_pos = (57,180)
+
+# map_file ="maps/random512-15-1.map"
+# start_pos =(171,249)
+# goal_pos = (189,460)
+
+map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map"
+start_pos =(27,	351) #416
+goal_pos =(149,	337)
 # --- 3D Map Setup ---
 
-map_file = "maps/DA3.3dmap"
-start_pos = (308, 212, 316)
-goal_pos = (194, 126, 189)
+# map_file = "maps/DA3.3dmap"
+# start_pos = (308, 212, 316)
+# goal_pos = (194, 126, 189)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)

@@ -1,17 +1,17 @@
 ================================================================================
-Map Type: WARFRAME | Total Scenarios Sampled: 20
+Map Type: RANDOM | Total Scenarios Sampled: 149
 ================================================================================
-Pair: MxaStar (A) vs MxbaeStar (B) | Shared Valid Runs: 19
+Pair: MxaStar (A) vs MxbaeStar (B) | Shared Valid Runs: 119
 --------------------------------------------------------------------------------
 Metric       | A Wins | B Wins | Ties | A Avg Margin (%) | B Avg Margin (%)
 --------------------------------------------------------------------------------
-Sensing      | 13     | 6      | 0    | saved 38.9%      | saved 37.2%     
-Generated    | 13     | 5      | 1    | saved 38.6%      | saved 42.3%     
-Expanded     | 11     | 6      | 2    | saved 44.7%      | saved 48.1%     
+Sensing      | 76     | 42     | 1    | saved 32.2%      | saved 13.7%     
+Generated    | 78     | 41     | 0    | saved 32.4%      | saved 14.1%     
+Expanded     | 73     | 45     | 1    | saved 33.3%      | saved 14.2%     
 
 --------------------------------------------------------------------------------
-Algorithm Status Tally (Warframe - 20 Total Scenarios Sampled):
- * MxaStar   :  20 Succeeded |  0 Timeouts |  0 Suboptimal
- * MxbaeStar :  19 Succeeded |  0 Timeouts |  1 Suboptimal
+Algorithm Status Tally (Random - 149 Total Scenarios Sampled):
+ * MxaStar   : 119 Succeeded | 30 Timeouts |  0 Suboptimal
+ * MxbaeStar : 119 Succeeded | 30 Timeouts |  0 Suboptimal
 ================================================================================
 

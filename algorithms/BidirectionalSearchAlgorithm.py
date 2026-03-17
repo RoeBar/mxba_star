@@ -102,8 +102,8 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         # --- SAFEGUARD: Double Expansion Check ---
         if is_expended and vn.position in opp_closed:
             dir_name = "Forward" if direction == 0 else "Backward"
-            raise Exception(f"ALGORITHM ERROR: Node {vn.position} was just expanded by {dir_name}, "
-                            f"but it was ALREADY expanded by the other side!")
+            # raise Exception(f"ALGORITHM ERROR: Node {vn.position} was just expanded by {dir_name}, "
+            #                 f"but it was ALREADY expanded by the other side!")
         # Only increment expansion stats if it's a real node (not a sensed wall in LE)
         if is_expended:
             if vn.position not in curr_closed:

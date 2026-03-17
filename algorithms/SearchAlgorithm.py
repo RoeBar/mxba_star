@@ -165,6 +165,38 @@ class SearchAlgorithm:
             dy = abs(v1_pos[1] - v2_pos[1])
             return (dx + dy), min(dx, dy), max(dx, dy)
 
+    def are_start_and_goal_valid(self, start_node, goal_node) -> bool:
+        """
+        Checks if the start or goal nodes are trapped inside a wall.
+        Returns True if BOTH are walkable. Returns False if EITHER is a wall.
+        """
+        # Safely check for dimensions without crashing if it doesn't exist
+        dimensions = getattr(self, 'dimensions', None)
+
+        # --- 3D Map Check ---
+        if dimensions and len(dimensions) == 3:
+            w, h, d = dimensions
+            sx, sy, sz = start_node.position
+            gx, gy, gz = goal_node.position
+
+            start_idx = sz * (w * h) + sy * w + sx
+            goal_idx = gz * (w * h) + gy * w + gx
+
+            start_is_wall = self.grid[start_idx] == 1
+            goal_is_wall = self.grid[goal_idx] == 1
+
+        # --- 2D Map Check ---
+        else:
+            sx, sy = start_node.position
+            gx, gy = goal_node.position
+
+            # Moving AI unpassable terrain characters
+            unpassable = ['@', 'O', 'T', 'W', 'S', 1]
+            start_is_wall = self.grid[sy][sx] in unpassable
+            goal_is_wall = self.grid[gy][gx] in unpassable
+
+        return not (start_is_wall or goal_is_wall)
+
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
         raise NotImplementedError("Subclasses must implement the search method.")
 

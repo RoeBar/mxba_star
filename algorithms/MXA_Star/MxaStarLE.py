@@ -12,6 +12,10 @@ class MxaStarLE(MxaStar):
     """
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
+        # 0. check that start/goal not wall
+        if not self.are_start_and_goal_valid(vs, vg):
+            yield {'cost': -1, 'path': [], 'status': 'INVALID_SCENARIO'}
+            return
         # 1. Initialization
         self.start_g = start_g
         self.start_h = self.calc_h(vs, vg)

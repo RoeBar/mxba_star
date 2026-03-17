@@ -3,6 +3,8 @@ import sys
 import csv
 import time
 import datetime
+from pebble import ProcessPool
+from concurrent.futures import TimeoutError
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from itertools import combinations
 from collections import defaultdict
@@ -43,19 +45,23 @@ def _get_worker_map(map_path: str, is_3d: bool):
 
     return _worker_map_cache[map_path]
 
-
-def _worker_baseline(grid_map: List, start_pos: tuple, goal_pos: tuple, dimensions: tuple) -> int:
-    """Runs a headless A* search to find the true optimal cost (2D or 3D)."""
+def _worker_baseline(grid_map: List, start_pos: tuple, goal_pos: tuple, dimensions: tuple, timeout_seconds: int) -> int:
+    """Runs a headless A* search to find the true optimal cost (2D or 3D) with a timeout."""
     algo = AStar(grid_map, start_pos, goal_pos, dimensions=dimensions)
     algo.visualize = False
     vs, vg = Node(start_pos), Node(goal_pos)
     generator = algo.search(vs, vg)
 
     final_state = None
+    start_time = time.perf_counter()
+
     try:
         while True:
+            if time.perf_counter() - start_time > timeout_seconds:
+                return -2
             final_state = next(generator)
-            if final_state and final_state.get('path'):
+            # Break if it found a path OR if it was instantly flagged as invalid
+            if final_state and (final_state.get('path') or final_state.get('status') == 'INVALID_SCENARIO'):
                 break
     except StopIteration as e:
         if e.value:
@@ -69,28 +75,63 @@ def _worker_baseline(grid_map: List, start_pos: tuple, goal_pos: tuple, dimensio
 def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
     map_path, map_type, map_name, scen, algorithms, timeout_seconds = args
 
-    # 1. Dimension Auto-Detection from ScenParser!
     is_3d = scen.get('is_3d', False)
     grid_map, dimensions = _get_worker_map(map_path, is_3d)
 
-    # 2. Extract specific tuple size based on dimensions
+    # Extract positions
     if is_3d:
         start_pos = (scen['start_col'], scen['start_row'], scen['start_z'])
         goal_pos = (scen['goal_col'], scen['goal_row'], scen['goal_z'])
+
+        # --- NEW 3D WALL CHECK ---
+        w, h, d = dimensions
+        start_idx = start_pos[2] * (w * h) + start_pos[1] * w + start_pos[0]
+        goal_idx = goal_pos[2] * (w * h) + goal_pos[1] * w + goal_pos[0]
+        start_is_wall = grid_map[start_idx] != 0
+        goal_is_wall = grid_map[goal_idx] != 0
+
     else:
         start_pos = (scen['start_col'], scen['start_row'])
         goal_pos = (scen['goal_col'], scen['goal_row'])
 
+        # --- NEW 2D WALL CHECK ---
+        start_cell = grid_map[start_pos[1]][start_pos[0]]
+        goal_cell = grid_map[goal_pos[1]][goal_pos[0]]
+
+        # Standard Moving AI unpassable characters and integer walls
+        unpassable = ['@', 'O', 'T', 'W', 1]
+        start_is_wall = start_cell in unpassable
+        goal_is_wall = goal_cell in unpassable
+
     instance_id = scen['id']
 
-    # 3. Calculate True Baseline dynamically
-    baseline_cost = _worker_baseline(grid_map, start_pos, goal_pos, dimensions)
+    # --- ABORT IF START OR GOAL IS A WALL ---
+    if start_is_wall or goal_is_wall:
+        results = []
+        start_str = "_".join(map(str, start_pos))
+        goal_str = "_".join(map(str, goal_pos))
+
+        # Instantly log the scenario as invalid for all algorithms and skip the search!
+        for AlgoClass in algorithms:
+            data = {
+                'map_type': map_type, 'instance': instance_id, 'algorithm': AlgoClass.__name__,
+                'map': map_name, 'start': start_str, 'goal': goal_str,
+                'time': 0.0, 'cost': -1, 'status': "INVALID_SCENARIO",
+                'Error_Note': "SKIPPED: Start or Goal is trapped inside a wall."
+            }
+            results.append(data)
+        return results
+
+    # --- NORMAL EXECUTION CONTINUES ---
+    # Calculate True Baseline dynamically
+    baseline_cost = _worker_baseline(grid_map, start_pos, goal_pos, dimensions, timeout_seconds)
+
     results = []
 
     for AlgoClass in algorithms:
         start_time = time.perf_counter()
 
-        # 4. Initialize Algorithm with Dimensions!
+        # ... (Keep the rest of your algorithm setup and try/except block) ...
         algo = AlgoClass(grid_map, start_pos, goal_pos, dimensions=dimensions)
         algo.visualize = False
 
@@ -105,7 +146,8 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
                     timeout_triggered = True
                     break
                 final_state = next(generator)
-                if final_state and final_state.get('path'):
+                # Break if it found a path OR if it was instantly flagged as invalid
+                if final_state and (final_state.get('path') or final_state.get('status') == 'INVALID_SCENARIO'):
                     break
         except StopIteration as e:
             if e.value:
@@ -116,14 +158,35 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
 
         status = "SUCCESS"
         error_note = ""
-
-        if timeout_triggered or cost == 'TIMEOUT':
-            status = "TIMEOUT"
-            error_note = f"SKIPPED: Timeout exceeded ({timeout_seconds}s)."
+        # 1.
+        if final_state and final_state.get('status') == 'INVALID_SCENARIO':
+            status = "INVALID_SCENARIO"
+            error_note = "SKIPPED: Start or Goal is trapped inside a wall."
             cost = -1
+
+        # 1. Handle Timeouts first
+        if baseline_cost == -2:
+            status = "TIMEOUT"
+            error_note = f"SKIPPED: Baseline A* timed out ({timeout_seconds}s)."
+            cost = -1
+        elif timeout_triggered or cost == 'TIMEOUT':
+            status = "TIMEOUT"
+            error_note = f"SKIPPED: Algorithm timeout exceeded ({timeout_seconds}s)."
+            cost = -1
+
+        # 2. Handle Unreachable Scenarios (No Path Exists)
         elif baseline_cost == -1:
+            if cost == -1:
+                status = "SUCCESS"
+                error_note = "Valid: Both baseline and algorithm correctly proved no path exists."
+            else:
+                status = "SUBOPTIMAL_ERROR"
+                error_note = f"FATAL ERROR: Baseline proved unreachable, but algorithm hallucinated a path of cost {cost}!"
+
+        # 3. Handle Normal Scenarios
+        elif cost == -1:
             status = "SUBOPTIMAL_ERROR"
-            error_note = "ERROR: Baseline A* found no valid path."
+            error_note = f"ERROR: Algorithm failed to find a path, but true optimal cost is {baseline_cost}."
         elif cost != baseline_cost:
             status = "SUBOPTIMAL_ERROR"
             error_note = f"ERROR: Expected true A* cost {baseline_cost}, found {cost}."
@@ -307,23 +370,62 @@ class BenchmarkRunner:
                 tasks = [(map_path, map_type, map_file, scen, self.algorithms, self.timeout_seconds) for scen in
                          sampled_scenarios]
 
-                with ProcessPoolExecutor(max_workers=self.num_cores) as executor:
-                    futures = [executor.submit(worker_process_scenario, task) for task in tasks]
+                # Use Pebble's ProcessPool instead of Python's default ProcessPoolExecutor
+                with ProcessPool(max_workers=self.num_cores) as pool:
+                    futures = {}
+                    for task in tasks:
+                        # Pebble enforces the timeout at the OS level!
+                        # We add a 2-second buffer so your internal timer can try to exit gracefully first.
+                        future = pool.schedule(worker_process_scenario, args=[task], timeout=self.timeout_seconds + 2)
+                        futures[future] = task
 
                     for future in as_completed(futures):
-                        scenario_results = future.result()
-                        instance_id = scenario_results[0]['instance']
-                        print(f"  [Scen {instance_id:>4} Done]  ", end="")
+                        task = futures[future]
+                        scen_info = task[3]
+                        instance_id = scen_info['id']
+                        map_type = task[1]
+                        map_name = task[2]
 
-                        for data in scenario_results:
-                            self._log_to_csv(data)
-                            self.results[data['map_type']][f"{data['map']}_{data['instance']}"][
-                                data['algorithm']] = data
+                        try:
+                            scenario_results = future.result()
+                            print(f"  [Scen {instance_id:>4} Done]  ", end="")
 
-                            algo_str = f"{data['algorithm']}: {data['status']}"
-                            print(f"{algo_str:<25} ({data['time']:>5.2f}s) | ", end="")
-                        print()
+                            for data in scenario_results:
+                                self._log_to_csv(data)
+                                self.results[data['map_type']][f"{data['map']}_{data['instance']}"][
+                                    data['algorithm']] = data
+                                algo_str = f"{data['algorithm']}: {data['status']}"
+                                print(f"{algo_str:<25} ({data['time']:>5.2f}s) | ", end="")
+                            print()
 
+
+                        except TimeoutError:
+
+                            # THE NUCLEAR OPTION: If the process froze, Pebble murdered it.
+                            print(
+                                f"  [Scen {instance_id:>4} Failed] HARD TIMEOUT TRIGGERED (OS Killed at {self.timeout_seconds}s)")
+                            # Extract the raw scenario data from the task
+                            scen = task[3]
+                            is_3d = scen.get('is_3d', False)
+                            # Format the start and goal strings based on dimensions
+                            if is_3d:
+                                start_str = f"{scen['start_col']}_{scen['start_row']}_{scen['start_z']}"
+                                goal_str = f"{scen['goal_col']}_{scen['goal_row']}_{scen['goal_z']}"
+                            else:
+                                start_str = f"{scen['start_col']}_{scen['start_row']}"
+                                goal_str = f"{scen['goal_col']}_{scen['goal_row']}"
+                            # Log a timeout in the CSV with the REAL coordinates!
+                            for AlgoClass in self.algorithms:
+                                data = {
+                                    'map_type': map_type, 'instance': instance_id, 'algorithm': AlgoClass.__name__,
+                                    'map': map_name, 'start': start_str, 'goal': goal_str,
+                                    'time': self.timeout_seconds, 'cost': -1, 'status': "TIMEOUT",
+                                    'Error_Note': "SKIPPED: Hard OS Timeout"
+                                }
+                                self._log_to_csv(data)
+                                self.results[map_type][f"{map_name}_{instance_id}"][AlgoClass.__name__] = data
+                        except Exception as e:
+                            print(f"  [Scen {instance_id:>4} Failed] Unexpected Error: {e}")
         self.generate_summary()
     def generate_summary(self) -> None:
         print(f"\n========== GENERATING SUMMARY ==========")
@@ -404,18 +506,18 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "warframe_test"
+    MY_RUN_NAME = "random_check"
 
     runner = BenchmarkRunner(
         algorithms=[MxaStar, MxbaeStar],
-        map_types=["warframe"],               # "City","dao","maze","random","room","starcraft","warframe"
-        maps_per_type=10,                     # int
+        map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
+        maps_per_type=15,                     # int
         map_selection_mode="random",          # "sequential", "random"
-        scenario_step=50,                     # int or None
-        max_scenarios_per_map=2,              # int
-        min_cost_threshold=0,                 # int min 0
+        scenario_step=10,                     # int or None
+        max_scenarios_per_map=10,             # int
+        min_cost_threshold=150,               # int min 0
         num_cores=4,                          # int min 1
-        timeout_seconds=150,                  # int
+        timeout_seconds=300,                  # int
         run_name=MY_RUN_NAME                  # STR if "" or None will use time stmp.
     )
 
