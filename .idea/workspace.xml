@@ -7,20 +7,13 @@
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/AStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/AStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXA_Star/MxaStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXA_Star/MxaStar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXA_Star/MxaStarLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXA_Star/MxaStarLE.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/map_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/map_loader.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/warframe_test/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/warframe_test/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/warframe_test_140046/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/warframe_test_140046/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/todo+notes" beforeDir="false" afterPath="$PROJECT_DIR$/todo+notes" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -238,6 +231,13 @@
       <updated>1772308436179</updated>
     </task>
     <servers />
+  </component>
+  <component name="XDebuggerManager">
+    <watches-manager>
+      <configuration name="PythonConfigurationType">
+        <watch expression="self.grid[gy][gx]" />
+      </configuration>
+    </watches-manager>
   </component>
   <component name="github-copilot-workspace">
     <instructionFileLocations>

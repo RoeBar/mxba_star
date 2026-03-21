@@ -1,0 +1,115 @@
+map_type,instance,algorithm,map,start,goal,time,cost,start_h,generated,expanded,expanded_forward,expanded_backward,walls_added,sensing,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,optimal_cost_expected,status,Error_Note
+City,371,MxaStar,Denver_1_256.map,12_22,115_130,0.02167,211,211,433,212,0,0,7,440,0,4080,2006,163,0,211,SUCCESS,
+City,371,MxbaeStar,Denver_1_256.map,12_22,115_130,0.01294,211,211,693,340,171,169,5,696,0,1625,814,43,0,211,SUCCESS,
+City,382,MxaStar,Denver_1_256.map,30_28,153_105,0.05145,200,200,438,200,0,0,29,467,0,10720,5275,286,0,200,SUCCESS,
+City,382,MxbaeStar,Denver_1_256.map,30_28,153_105,0.11292,200,200,846,379,196,183,29,874,0,23794,11802,571,0,200,SUCCESS,
+City,414,MxaStar,Denver_1_256.map,37_84,44_243,2e-05,-1,166,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,414,MxbaeStar,Denver_1_256.map,37_84,44_243,4e-05,-1,166,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,406,MxaStar,Denver_1_256.map,187_113,78_12,0.42899,210,210,559,325,0,0,160,719,5,92654,44778,1569,0,210,SUCCESS,
+City,406,MxbaeStar,Denver_1_256.map,187_113,78_12,0.62159,210,210,516,292,184,108,142,657,0,130848,63891,2374,0,210,SUCCESS,
+City,430,MxaStar,Denver_1_256.map,136_180,96_28,0.07907,192,192,493,204,0,0,63,556,0,20406,9165,332,0,192,SUCCESS,
+City,430,MxbaeStar,Denver_1_256.map,136_180,96_28,0.28313,192,192,940,370,200,170,66,1005,0,57859,26633,791,0,192,SUCCESS,
+City,438,MxaStar,Denver_1_256.map,137_234,53_99,3e-05,-1,219,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,438,MxbaeStar,Denver_1_256.map,137_234,53_99,5e-05,-1,219,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,422,MxaStar,Denver_1_256.map,161_0,98_144,0.52283,207,207,612,312,0,0,120,732,0,123786,49496,2070,0,207,SUCCESS,
+City,422,MxbaeStar,Denver_1_256.map,161_0,98_144,0.78771,207,207,734,351,243,108,121,854,0,191544,82355,3288,0,207,SUCCESS,
+City,446,MxaStar,Denver_1_256.map,101_31,174_178,0.00204,220,220,518,220,0,0,0,518,0,0,0,0,0,220,SUCCESS,
+City,446,MxbaeStar,Denver_1_256.map,101_31,174_178,0.58424,220,220,1066,502,204,298,126,1191,0,119130,57281,1828,0,220,SUCCESS,
+City,390,MxaStar,Denver_1_256.map,145_145,183_6,3.72845,193,177,894,595,0,0,131,1025,963,526548,391009,55941,0,193,SUCCESS,
+City,390,MxbaeStar,Denver_1_256.map,145_145,183_6,42.12996,193,177,1131,711,485,226,208,1338,1714,4447342,4198842,196360,0,193,SUCCESS,
+City,398,MxaStar,Denver_1_256.map,10_100,34_247,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,398,MxbaeStar,Denver_1_256.map,10_100,34_247,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,373,MxaStar,Boston_0_512.map,149_487,10_468,4e-05,-1,158,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,373,MxbaeStar,Boston_0_512.map,149_487,10_468,6e-05,-1,158,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,385,MxaStar,Boston_0_512.map,508_193,452_320,0.0017,183,183,440,183,0,0,0,440,0,0,0,0,0,183,SUCCESS,
+City,385,MxbaeStar,Boston_0_512.map,508_193,452_320,0.00588,183,183,861,356,179,177,0,860,0,0,0,0,0,183,SUCCESS,
+City,417,MxaStar,Boston_0_512.map,327_499,265_360,2e-05,-1,201,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,417,MxbaeStar,Boston_0_512.map,327_499,265_360,4e-05,-1,201,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,401,MxaStar,Boston_0_512.map,444_158,480_32,11.81813,184,162,995,584,0,0,129,1124,2208,1389212,1225041,124813,0,184,SUCCESS,
+City,401,MxbaeStar,Boston_0_512.map,444_158,480_32,35.51329,184,162,1251,868,239,629,130,1380,1881,3778041,3446976,150631,0,184,SUCCESS,
+City,393,MxaStar,Boston_0_512.map,279_287,257_148,9.30468,193,161,641,355,0,0,124,765,2256,1190589,1026509,97881,0,193,SUCCESS,
+City,393,MxbaeStar,Boston_0_512.map,279_287,257_148,40.71769,193,161,958,542,294,248,184,1141,2974,4683731,4383185,211313,0,193,SUCCESS,
+City,433,MxaStar,Boston_0_512.map,493_379,370_275,0.62836,243,227,528,292,0,0,67,595,164,127410,63759,2621,0,243,SUCCESS,
+City,433,MxbaeStar,Boston_0_512.map,493_379,370_275,85.78584,243,227,1185,720,289,431,120,1304,391,7372810,7168935,65655,0,243,SUCCESS,
+City,449,MxaStar,Boston_0_512.map,295_375,415_280,1.2455,215,215,941,652,0,0,70,1011,0,264010,121538,9724,0,215,SUCCESS,
+City,449,MxbaeStar,Boston_0_512.map,295_375,415_280,2.49724,215,215,958,637,497,140,56,1013,0,382008,239980,15076,0,215,SUCCESS,
+City,409,MxaStar,Boston_0_512.map,385_301,270_385,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,409,MxbaeStar,Boston_0_512.map,385_301,270_385,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,425,MxaStar,Boston_0_512.map,492_277,335_278,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,425,MxbaeStar,Boston_0_512.map,492_277,335_278,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,441,MxaStar,Boston_0_512.map,200_291,139_440,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,441,MxbaeStar,Boston_0_512.map,200_291,139_440,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,371,MxaStar,Boston_0_256.map,255_145,156_36,0.40906,208,208,778,508,0,0,46,824,2,90290,42425,5454,0,208,SUCCESS,
+City,371,MxbaeStar,Boston_0_256.map,255_145,156_36,1.35536,208,208,1018,695,411,284,90,1107,8,237005,140904,19465,0,208,SUCCESS,
+City,407,MxaStar,Boston_0_256.map,131_6,250_99,2e-05,-1,212,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,407,MxbaeStar,Boston_0_256.map,131_6,250_99,4e-05,-1,212,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,391,MxaStar,Boston_0_256.map,124_77,226_42,1.88901,151,137,624,344,0,0,131,755,1021,286626,212114,36066,0,151,SUCCESS,
+City,391,MxbaeStar,Boston_0_256.map,124_77,226_42,10.69092,151,137,674,466,158,308,141,814,653,1292911,1182392,47904,0,151,SUCCESS,
+City,399,MxaStar,Boston_0_256.map,148_200,12_241,38.11603,217,177,1527,1067,0,0,232,1758,4062,4273724,3764875,268722,0,217,SUCCESS,
+City,399,MxbaeStar,Boston_0_256.map,148_200,12_241,141.85983,217,177,1635,1185,511,674,231,1864,1062,14193824,13963804,270550,0,217,SUCCESS,
+City,431,MxaStar,Boston_0_256.map,104_97,217_52,25.83516,186,158,820,454,0,0,182,1002,3244,2949551,2703107,201997,0,186,SUCCESS,
+City,431,MxbaeStar,Boston_0_256.map,104_97,217_52,50.35066,186,158,937,518,252,266,195,1131,1588,5426723,5248635,161230,0,186,SUCCESS,
+City,439,MxaStar,Boston_0_256.map,12_35,61_145,3.73344,167,159,616,325,0,0,90,705,670,448612,366806,29213,0,167,SUCCESS,
+City,439,MxbaeStar,Boston_0_256.map,12_35,61_145,11.15601,167,159,874,490,221,269,124,996,731,1238997,1130823,56922,0,167,SUCCESS,
+City,447,MxaStar,Boston_0_256.map,6_102,47_250,2e-05,-1,189,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,447,MxbaeStar,Boston_0_256.map,6_102,47_250,3e-05,-1,189,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,383,MxaStar,Boston_0_256.map,129_223,155_86,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,383,MxbaeStar,Boston_0_256.map,129_223,155_86,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,415,MxaStar,Boston_0_256.map,87_156,41_20,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,415,MxbaeStar,Boston_0_256.map,87_156,41_20,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,423,MxaStar,Boston_0_256.map,8_81,97_200,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,423,MxbaeStar,Boston_0_256.map,8_81,97_200,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,401,MxaStar,Paris_1_256.map,38_125,160_213,3e-05,-1,210,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,401,MxbaeStar,Paris_1_256.map,38_125,160_213,6e-05,-1,210,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,409,MxaStar,Paris_1_256.map,168_8,19_38,2e-05,-1,179,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,409,MxbaeStar,Paris_1_256.map,168_8,19_38,4e-05,-1,179,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,371,MxaStar,Paris_1_256.map,150_233,170_90,3.20619,193,163,753,384,0,0,161,914,2309,531267,389350,66626,0,193,SUCCESS,
+City,371,MxbaeStar,Paris_1_256.map,150_233,170_90,27.03027,193,163,855,411,255,156,148,1002,2126,3257235,2994856,126180,0,193,SUCCESS,
+City,425,MxaStar,Paris_1_256.map,164_67,141_223,11.36167,209,179,1242,695,0,0,188,1430,3711,1568395,1305078,194931,0,209,SUCCESS,
+City,425,MxbaeStar,Paris_1_256.map,164_67,141_223,42.34875,209,179,973,544,180,364,172,1144,2463,4853920,4570559,167224,0,209,SUCCESS,
+City,433,MxaStar,Paris_1_256.map,198_139,179_245,0.67076,135,125,530,308,0,0,91,621,502,126794,74182,14052,0,135,SUCCESS,
+City,433,MxbaeStar,Paris_1_256.map,198_139,179_245,3.37005,135,125,631,355,213,142,84,714,988,460494,370919,40463,0,135,SUCCESS,
+City,385,MxaStar,Paris_1_256.map,45_98,75_230,40.93108,202,162,1127,596,0,0,253,1380,6406,4874982,4509500,368893,0,202,SUCCESS,
+City,385,MxbaeStar,Paris_1_256.map,45_98,75_230,70.36114,202,162,1069,568,200,368,259,1327,2557,7653680,7262691,217708,0,202,SUCCESS,
+City,449,MxaStar,Paris_1_256.map,248_125,111_29,0.27866,233,233,479,237,0,0,87,566,0,64442,31550,701,0,233,SUCCESS,
+City,449,MxbaeStar,Paris_1_256.map,248_125,111_29,0.74593,233,233,920,443,234,209,129,1048,0,161009,79054,1736,0,233,SUCCESS,
+City,441,MxaStar,Paris_1_256.map,157_223,204_221,45.79736,151,49,472,259,0,0,126,598,5888,6346792,5969004,420284,0,151,SUCCESS,
+City,441,MxbaeStar,Paris_1_256.map,157_223,204_221,66.14543,151,49,791,546,151,395,180,969,4427,8861066,8334030,552145,0,151,SUCCESS,
+City,417,MxaStar,Paris_1_256.map,66_225,94_73,20.66345,244,180,1426,691,0,0,284,1710,8733,3041677,2609717,477749,0,244,SUCCESS,
+City,417,MxbaeStar,Paris_1_256.map,66_225,94_73,206.44366,244,180,1874,1010,391,619,331,2204,9778,22969428,21799532,1127614,0,244,SUCCESS,
+City,393,MxaStar,Paris_1_256.map,206_105,219_225,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,393,MxbaeStar,Paris_1_256.map,206_105,219_225,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,394,MxaStar,Sydney_2_256.map,215_126,156_244,3e-05,-1,177,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,394,MxbaeStar,Sydney_2_256.map,215_126,156_244,6e-05,-1,177,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,372,MxaStar,Sydney_2_256.map,217_149,142_249,3e-05,-1,175,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,372,MxbaeStar,Sydney_2_256.map,217_149,142_249,6e-05,-1,175,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,410,MxaStar,Sydney_2_256.map,125_143,239_215,0.27168,186,186,405,203,0,0,87,492,0,56348,26601,654,0,186,SUCCESS,
+City,410,MxbaeStar,Sydney_2_256.map,125_143,239_215,0.60932,186,186,737,341,199,142,136,872,0,129254,60975,1223,0,186,SUCCESS,
+City,386,MxaStar,Sydney_2_256.map,195_119,110_209,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,386,MxbaeStar,Sydney_2_256.map,195_119,110_209,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,402,MxaStar,Sydney_2_256.map,110_17,64_160,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,402,MxbaeStar,Sydney_2_256.map,110_17,64_160,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,418,MxaStar,Sydney_2_256.map,118_255,162_133,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,418,MxbaeStar,Sydney_2_256.map,118_255,162_133,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,434,MxaStar,Sydney_2_256.map,22_168,161_169,3e-05,-1,140,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,434,MxbaeStar,Sydney_2_256.map,22_168,161_169,6e-05,-1,140,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,442,MxaStar,Sydney_2_256.map,165_109,5_155,3e-05,-1,206,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,442,MxbaeStar,Sydney_2_256.map,165_109,5_155,6e-05,-1,206,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,450,MxaStar,Sydney_2_256.map,50_154,208_103,3e-05,-1,209,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,450,MxbaeStar,Sydney_2_256.map,50_154,208_103,6e-05,-1,209,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+City,426,MxaStar,Sydney_2_256.map,214_40,219_197,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+City,426,MxbaeStar,Sydney_2_256.map,214_40,219_197,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+dao,393,MxaStar,hrt201d.map,11_146,100_93,3e-05,-1,142,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,393,MxbaeStar,hrt201d.map,11_146,100_93,6e-05,-1,142,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,373,MxaStar,hrt201d.map,243_115,196_219,3e-05,-1,151,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,373,MxbaeStar,hrt201d.map,243_115,196_219,6e-05,-1,151,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,401,MxaStar,hrt201d.map,123_105,254_60,3e-05,-1,176,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,401,MxbaeStar,hrt201d.map,123_105,254_60,6e-05,-1,176,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,425,MxaStar,hrt201d.map,85_186,184_88,0.29332,197,197,459,232,0,0,111,570,1,68759,32969,760,0,197,SUCCESS,
+dao,425,MxbaeStar,hrt201d.map,85_186,184_88,0.58259,197,197,565,342,135,207,145,709,1,126013,62018,4491,0,197,SUCCESS,
+dao,433,MxaStar,hrt201d.map,258_123,100_91,2e-05,-1,190,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,433,MxbaeStar,hrt201d.map,258_123,100_91,3e-05,-1,190,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,441,MxaStar,hrt201d.map,178_131,46_131,2e-05,-1,132,1,1,0,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,441,MxbaeStar,hrt201d.map,178_131,46_131,3e-05,-1,132,2,1,1,0,4,4,0,0,0,0,0,-1,SUCCESS,Valid: Both baseline and algorithm correctly proved no path exists.
+dao,385,MxaStar,hrt201d.map,122_206,219_214,2.90184,147,105,811,551,0,0,156,967,1474,481873,358167,66275,0,147,SUCCESS,
+dao,385,MxbaeStar,hrt201d.map,122_206,219_214,20.92832,147,105,1177,810,491,319,272,1448,3223,2809348,2467583,258089,0,147,SUCCESS,

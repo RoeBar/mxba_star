@@ -37,7 +37,6 @@ def load_map_to_grid(file_path):
                 row.append(0)
         if row:
             grid_map.append(row)
-
     return grid_map
 
 

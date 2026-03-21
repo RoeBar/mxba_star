@@ -19,10 +19,6 @@ class AStar(SearchAlgorithm):
        return self.open_list.pop()  # open list data structure make sure to pop best node + valid
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
-        # check that start/goal not wall
-        if not self.are_start_and_goal_valid(vs, vg):
-            yield {'cost': -1, 'path': [], 'status': 'INVALID_SCENARIO'}
-            return
         # 1. init
         self.start_g = start_g
         self.start_h = self.calc_h(vs,vg)

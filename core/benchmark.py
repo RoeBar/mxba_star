@@ -506,14 +506,14 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "random_check"
+    MY_RUN_NAME = "all_map_check"
 
     runner = BenchmarkRunner(
         algorithms=[MxaStar, MxbaeStar],
-        map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
-        maps_per_type=15,                     # int
+        map_types=["City","dao","maze","random","room","starcraft","warframe"],                 # "City","dao","maze","random","room","starcraft","warframe"
+        maps_per_type=5,                     # int
         map_selection_mode="random",          # "sequential", "random"
-        scenario_step=10,                     # int or None
+        scenario_step=8,                     # int or None
         max_scenarios_per_map=10,             # int
         min_cost_threshold=150,               # int min 0
         num_cores=4,                          # int min 1

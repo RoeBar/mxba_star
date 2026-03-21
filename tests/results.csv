@@ -110,3 +110,19 @@ GUI_RUN,MxbaeStar,random512-30-9.map,256_135,368_62,-1,185,0.00336,4,2,1,1,6,0,8
 1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,136,2e-05,0,0,0,0,0,0,0,0,0,0,0
 1,MxaStarLE,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
 1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,,2e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,AStar,NewYork_2_1024.map,170_164,189_183,38,38,0.00122,80,38,0,0,0,0,0,0,0,0,80
+GUI_RUN,MxbaeStar,NewYork_2_1024.map,170_164,189_183,38,38,0.00214,84,38,19,19,0,0,0,0,0,0,82
+GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,MxbaeStar,random512-35-6.map,74_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,AStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,AStar,random512-35-6.map,73_214,176_166,167,151,0.05643,1999,1852,0,0,1009,0,0,0,0,0,3008
+GUI_RUN,AStar,random512-35-6.map,166_176,214_73,203,151,0.1734,6083,5918,0,0,3314,0,0,0,0,0,9396
+GUI_RUN,MxbaeStar,random512-35-6.map,166_176,214_73,203,151,43.91182,897,638,252,386,495,1540,4918101,4722682,172560,0,1390
+GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,2e-05,0,0,0,0,0,0,0,0,0,0,0
+1,MxbaeStar,maps/random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
+1,AStar,maps/random512-35-6.map,73_214,176_166,167,151,0.01375,1999,1852,0,0,1009,0,0,0,0,0,3008
+1,AStar,maps/random512-35-6.map,73_214,176_166,167,151,0.0135,1999,1852,0,0,1009,0,0,0,0,0,3008

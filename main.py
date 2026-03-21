@@ -36,9 +36,13 @@ algorithm_class = AStar
 # start_pos = (45, 117)
 # goal_pos = (74, 143)
 
-# map_file = "maps/random512-35-6.map"
-# start_pos = (73,214)
-# goal_pos = (176,166)
+map_file = "maps/random512-35-6.map"
+# start_pos = (166, 176)  #73_214,176_166
+# goal_pos = (214,73)
+
+start_pos = (73,214)
+goal_pos = (176,166)
+
 
 # map_file = "maps/random512-35-0.map"
 # start_pos = (213,263)
@@ -65,9 +69,10 @@ algorithm_class = AStar
 # start_pos =(171,249)
 # goal_pos = (189,460)
 
-map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map"
-start_pos =(27,	351) #416
-goal_pos =(149,	337)
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map"
+# start_pos =(27,	351) #416
+# goal_pos =(149,	337)
+
 # --- 3D Map Setup ---
 
 # map_file = "maps/DA3.3dmap"
@@ -111,6 +116,6 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    # run_gui_mode()
-    run_fast_single()
+    run_gui_mode()
+    # run_fast_single()
     # run_fast_batch()
