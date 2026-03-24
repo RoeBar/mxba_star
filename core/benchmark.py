@@ -24,6 +24,7 @@ from core.scen_parser import ScenParser
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.new_MXBAE_Star.NewMxbaeStar import NewMxbaeStar
 
 # ==========================================
 # MULTIPROCESSING WORKER LOGIC
@@ -506,18 +507,18 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "all_map_check"
+    MY_RUN_NAME = "random_map_check_mxbae_OLD_vs_NEW"
 
     runner = BenchmarkRunner(
-        algorithms=[MxaStar, MxbaeStar],
-        map_types=["City","dao","maze","random","room","starcraft","warframe"],                 # "City","dao","maze","random","room","starcraft","warframe"
+        algorithms=[NewMxbaeStar, MxbaeStar],
+        map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
         maps_per_type=5,                     # int
         map_selection_mode="random",          # "sequential", "random"
         scenario_step=8,                     # int or None
-        max_scenarios_per_map=10,             # int
+        max_scenarios_per_map=4,             # int
         min_cost_threshold=150,               # int min 0
         num_cores=4,                          # int min 1
-        timeout_seconds=300,                  # int
+        timeout_seconds=500,                  # int
         run_name=MY_RUN_NAME                  # STR if "" or None will use time stmp.
     )
 

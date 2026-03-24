@@ -10,6 +10,7 @@ from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.new_MXBAE_Star.NewMxbaeStar import NewMxbaeStar
 from algorithms.AStar import AStar
 
 
@@ -36,18 +37,18 @@ algorithm_class = AStar
 # start_pos = (45, 117)
 # goal_pos = (74, 143)
 
-map_file = "maps/random512-35-6.map"
+# map_file = "maps/random512-35-6.map"
 # start_pos = (166, 176)  #73_214,176_166
 # goal_pos = (214,73)
 
-start_pos = (73,214)
-goal_pos = (176,166)
+# start_pos = (73,214)
+# goal_pos = (176,166)
 
 
 # map_file = "maps/random512-35-0.map"
 # start_pos = (213,263)
 # goal_pos = (353,257)
-
+#
 # start_pos = (384,459)
 # goal_pos = (245,414)
 
@@ -72,6 +73,13 @@ goal_pos = (176,166)
 # map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map"
 # start_pos =(27,	351) #416
 # goal_pos =(149,	337)
+
+map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map"
+start_pos = (268,384)
+goal_pos =(254,477)
+
+# start_pos = (384,268)
+# goal_pos =(477,254)
 
 # --- 3D Map Setup ---
 
@@ -116,6 +124,6 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    run_gui_mode()
-    # run_fast_single()
+    # run_gui_mode()
+    run_fast_single()
     # run_fast_batch()

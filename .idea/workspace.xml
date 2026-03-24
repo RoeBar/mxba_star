@@ -5,15 +5,16 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/NewLowLevelMxbaeStar.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/NewMxbaeStar.py" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/__init__.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/AStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/AStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXA_Star/MxaStarLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXA_Star/MxaStarLE.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/SearchAlgorithm.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/map_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/map_loader.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/all_map_check/benchmark_raw.csv" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/todo+notes" beforeDir="false" afterPath="$PROJECT_DIR$/todo+notes" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -71,13 +72,14 @@
     "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/Roe/OneDrive/Desktop/Final degree project/mxbae_star02",
+    "last_opened_file_path": "C:/Users/Roe/OneDrive/Desktop/Final degree project/mxbae_star02/algorithms/new_MXBAE_Star",
     "run.code.analysis.last.selected.profile": "pProject Default",
     "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable"
   }
 }]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms\new_MXBAE_Star" />
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
