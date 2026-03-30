@@ -1,0 +1,35 @@
+---
+description: Map and scenario file format conventions
+globs: "{core/map_loader.py,core/scen_parser.py,maps/**}"
+alwaysApply: false
+---
+
+# Map & Scenario File Handling
+
+## Supported Formats
+
+| Format | Extension | Loader |
+|--------|-----------|--------|
+| Moving AI Lab 2D grid | `.map` | `load_map_to_grid()` |
+| 3D voxel grid | `.3dmap` | `load_3d_vxl_to_1d_array()` |
+| 2D scenarios | `.scen` | `scen_parser` |
+| 3D scenarios | `.3dscen` | `scen_parser` |
+
+## Map Directory Structure
+
+Maps are organized under `maps/` by type: `random/`, `room/`, `maze/`, `dao/`, `starcraft/`, `warframe/`, `City/`.
+
+## Coordinate Conventions
+
+- **2D**: `(x, y)` tuples — x is column, y is row
+- **3D**: `(x, y, z)` tuples
+- Dimension auto-detection: `len(start_pos) == 3` means 3D mode
+
+## Grid Representation
+
+- **2D**: list of lists — `grid[row][col]`, where passable cells are typically `.` and walls are `@` or `T`
+- **3D**: flattened 1D array with separate dimensions tuple
+
+## Adding New Maps
+
+Place map files in the appropriate `maps/<type>/` subdirectory. Scenarios go alongside or in a `scen/` subfolder. The benchmark runner discovers maps by scanning these directories.

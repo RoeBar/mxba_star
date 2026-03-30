@@ -1,0 +1,60 @@
+---
+description: Patterns for implementing search algorithms in this project
+globs: algorithms/**/*.py
+alwaysApply: false
+---
+
+# Algorithm Implementation Patterns
+
+## Class Hierarchy
+
+All search algorithms extend one of two base classes:
+
+- `SearchAlgorithm` — for unidirectional searches (A*, MXA*, Oracles)
+- `BidirectionalSearchAlgorithm` — for bidirectional searches (MXBAE*, NewMxbaeStar)
+
+## Required Overrides
+
+When creating a new algorithm, override at minimum:
+
+```python
+def search(self, vs, vg, ...) -> Generator:
+    """Must be a generator. Yield state for GUI, return final result via StopIteration.value."""
+
+def calc_h(self, node, goal) -> float:
+    """Heuristic function. Manhattan distance is the baseline."""
+
+def get_next_expansion_node(self) -> Node:
+    """Pop from open list. Handles lazy deletion."""
+```
+
+## Search as a Generator
+
+The `search()` method MUST be a generator:
+
+- **GUI mode**: caller iterates with `next()`, receiving visualization state each yield
+- **Headless mode**: `FastRunner` exhausts the generator and captures the return value via `StopIteration.value`
+
+```python
+def search(self, vs, vg, ...):
+    # ... setup ...
+    while open_list:
+        yield current_state  # for visualization
+        # ... expand node ...
+    return final_result  # captured via StopIteration.value
+```
+
+## Sensing Cost Tracking
+
+Every call to check a grid cell for obstacle status must increment `self.sensing_counter`. This is the primary research metric.
+
+## Oracle Pattern
+
+Oracle classes (e.g., `LowLevelSearch`, `NewLowLevelMxbaeStar`) inherit from `AStar` and run on an obstacle-free copy of the grid to compute exact shortest-path heuristics for the high-level search.
+
+## Bidirectional Algorithms
+
+- Maintain two open/closed lists (forward and backward)
+- Track `UP` (upper bound) and `LB` (lower bound) for termination
+- Implement `merge_paths()` to combine forward/backward paths at the collision point
+- Handle direction flipping between forward and backward expansions

@@ -92,12 +92,12 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
         goal_is_wall = grid_map[goal_idx] != 0
 
     else:
-        start_pos = (scen['start_col'], scen['start_row'])
-        goal_pos = (scen['goal_col'], scen['goal_row'])
+        start_pos = (scen['start_row'], scen['start_col'])
+        goal_pos = (scen['goal_row'], scen['goal_col'])
 
         # --- NEW 2D WALL CHECK ---
-        start_cell = grid_map[start_pos[1]][start_pos[0]]
-        goal_cell = grid_map[goal_pos[1]][goal_pos[0]]
+        start_cell = grid_map[start_pos[0]][start_pos[1]]
+        goal_cell = grid_map[goal_pos[0]][goal_pos[1]]
 
         # Standard Moving AI unpassable characters and integer walls
         unpassable = ['@', 'O', 'T', 'W', 1]
@@ -252,14 +252,14 @@ class BenchmarkRunner:
         base_tests_dir = os.path.join(PROJECT_ROOT, "tests")
 
         if not run_name:
-            folder_name = "run_" + datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            folder_name = "run_" + datetime.datetime.now().strftime("%Y%m%d_%Hh%Mm%Ss")
         else:
             folder_name = run_name
 
         self.run_dir = os.path.join(base_tests_dir, folder_name)
 
         if os.path.exists(self.run_dir):
-            self.run_dir += "_" + datetime.datetime.now().strftime("%H%M%S")
+            self.run_dir += "_" + datetime.datetime.now().strftime("%Y%m%d_%Hh%Mm%Ss")
 
         os.makedirs(self.run_dir, exist_ok=True)
 
@@ -309,8 +309,33 @@ class BenchmarkRunner:
 
         return map_dir, scen_dir
 
+    def _print_time_estimate(self) -> None:
+        total_maps = self.maps_per_type * len(self.map_types)
+        scen_per_map = self.max_scenarios_per_map if self.max_scenarios_per_map else "?"
+        num_algos = len(self.algorithms) + 1  # +1 for the baseline A*
+
+        if isinstance(scen_per_map, int):
+            total_tasks = total_maps * scen_per_map
+            worst_per_task = self.timeout_seconds * num_algos
+            worst_total_seconds = (total_tasks / max(self.num_cores, 1)) * worst_per_task
+            worst_td = datetime.timedelta(seconds=int(worst_total_seconds))
+            eta = datetime.datetime.now() + datetime.timedelta(seconds=int(worst_total_seconds))
+
+            print(f"--- Time Estimate (worst-case, all scenarios hit timeout) ---")
+            print(f"    Map types: {len(self.map_types)} | Maps/type: {self.maps_per_type} | "
+                  f"Max scenarios/map: {scen_per_map} | Algorithms: {num_algos} (incl. baseline)")
+            print(f"    Total tasks: {total_tasks} | Timeout/algo: {self.timeout_seconds}s | Cores: {self.num_cores}")
+            print(f"    Worst-case duration: {worst_td}  (finishes by ~{eta.strftime('%H:%M:%S')})")
+        else:
+            print(f"--- Time Estimate ---")
+            print(f"    Map types: {len(self.map_types)} | Maps/type: {self.maps_per_type} | "
+                  f"max_scenarios_per_map not set — cannot estimate total duration.")
+        print()
+
     def execute(self) -> None:
         print(f"========== STARTING MULTIPROCESSING BENCHMARK (Cores: {self.num_cores}) ==========")
+        self._print_time_estimate()
+        self._bench_start_time = time.perf_counter()
 
         for map_type in self.map_types:
             map_dir, scen_dir = self._discover_directories(map_type)
@@ -429,7 +454,9 @@ class BenchmarkRunner:
                             print(f"  [Scen {instance_id:>4} Failed] Unexpected Error: {e}")
         self.generate_summary()
     def generate_summary(self) -> None:
-        print(f"\n========== GENERATING SUMMARY ==========")
+        elapsed = time.perf_counter() - self._bench_start_time
+        elapsed_td = datetime.timedelta(seconds=int(elapsed))
+        print(f"\n========== GENERATING SUMMARY (Benchmark took {elapsed_td}) ==========")
         with open(self.summary_output_file, 'w') as f:
             for map_type, scenarios_dict in self.results.items():
                 total_scenarios = len(scenarios_dict)
@@ -507,18 +534,18 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "random_map_check_mxbae_OLD_vs_NEW"
+    MY_RUN_NAME = "random_map_check_mxbae_NEW"
 
     runner = BenchmarkRunner(
-        algorithms=[NewMxbaeStar, MxbaeStar],
+        algorithms=[NewMxbaeStar],
         map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
-        maps_per_type=5,                     # int
+        maps_per_type=1,                     # int
         map_selection_mode="random",          # "sequential", "random"
         scenario_step=8,                     # int or None
         max_scenarios_per_map=4,             # int
         min_cost_threshold=150,               # int min 0
         num_cores=4,                          # int min 1
-        timeout_seconds=500,                  # int
+        timeout_seconds=300,                  # int
         run_name=MY_RUN_NAME                  # STR if "" or None will use time stmp.
     )
 

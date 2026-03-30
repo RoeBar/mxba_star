@@ -14,17 +14,17 @@ from algorithms.new_MXBAE_Star.NewMxbaeStar import NewMxbaeStar
 from algorithms.AStar import AStar
 
 
-algorithm_class = AStar
+algorithm_class = NewMxbaeStar
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
 
-# map_file = "maps/den009d.map"
+# map_file = "C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\den009d.map"
 # start_pos = (2, 5)
 # goal_pos = (2, 27)
 
-# map_file = "maps/lak304d.map"
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
 # start_pos = (68, 21)
 # goal_pos = (150, 147)
 
@@ -37,7 +37,7 @@ algorithm_class = AStar
 # start_pos = (45, 117)
 # goal_pos = (74, 143)
 
-# map_file = "maps/random512-35-6.map"
+# map_file = "C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-6.map"
 # start_pos = (166, 176)  #73_214,176_166
 # goal_pos = (214,73)
 
@@ -45,7 +45,7 @@ algorithm_class = AStar
 # goal_pos = (176,166)
 
 
-# map_file = "maps/random512-35-0.map"
+# map_file = "C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-0.map"
 # start_pos = (213,263)
 # goal_pos = (353,257)
 #
@@ -53,37 +53,46 @@ algorithm_class = AStar
 # goal_pos = (245,414)
 
 
-# map_file ="maps/8room_005.map"
+# map_file ="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\room\room_map\8room_005.map"
 # start_pos =(35,255)
 # goal_pos = (60,124)
 
 
-# map_file ="maps/random512-35-4.map" # start is wall
+# map_file ="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-4.map" # start is wall
 # start_pos =(119,457)
 # goal_pos = (169,343)
 
-# map_file = "maps/London_0_256.map"
-# start_pos =(173,148)
-# goal_pos = (57,180)
 
-# map_file ="maps/random512-15-1.map"
+# map_file =r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-15-1.map"
 # start_pos =(171,249)
 # goal_pos = (189,460)
 
+# start_pos = (368,124)
+# goal_pos = (504,171)
 # map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map"
 # start_pos =(27,	351) #416
 # goal_pos =(149,	337)
 
-map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map"
-start_pos = (268,384)
-goal_pos =(254,477)
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map"
+# start_pos = (268,384)
+# goal_pos =(254,477)
 
 # start_pos = (384,268)
 # goal_pos =(477,254)
 
+# map_file =r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map"
+# start_pos = (58,86)
+# goal_pos =(102,87)
+
+map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map"
+# 410_314,443_188
+start_pos =(410,314)
+goal_pos =(443,188)
+
+
 # --- 3D Map Setup ---
 
-# map_file = "maps/DA3.3dmap"
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\warframe\warframe_map\DA3.3dmap"
 # start_pos = (308, 212, 316)
 # goal_pos = (194, 126, 189)
 
@@ -111,7 +120,7 @@ def run_fast_single():
 
 
 def run_fast_batch():
-    scen_file = "maps/lak304d.map.scen"
+    scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
     algorithms_to_compare = [MxaStar, MxbaeStar]
@@ -124,6 +133,6 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    # run_gui_mode()
-    run_fast_single()
+    run_gui_mode()
+    # run_fast_single()
     # run_fast_batch()

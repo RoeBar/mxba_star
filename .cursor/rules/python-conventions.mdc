@@ -1,0 +1,41 @@
+---
+description: Python coding conventions and style guide for this project
+alwaysApply: true
+---
+
+# Python Coding Conventions
+
+## Naming
+
+- **Classes**: `PascalCase` — `SearchAlgorithm`, `FastRunner`, `Open_list`
+- **Methods/functions**: `snake_case` — `calc_h`, `get_next_expansion_node`
+- **Files/modules**: `snake_case` — `map_loader.py`, `fast_runner.py`
+- **Constants**: `UPPER_SNAKE_CASE`
+
+## Type Annotations
+
+Always use `typing` imports for annotations:
+
+```python
+from typing import Dict, List, Tuple, Generator, Optional, Set
+```
+
+Annotate function signatures, especially for public/override methods.
+
+## Imports
+
+- Use **absolute imports** from the repo root: `from core.map_loader import load_map_to_grid`
+- No `__init__.py` files — the project runs with repo root on `PYTHONPATH`
+- Group imports: stdlib, then project modules, separated by a blank line
+
+## Data Structures
+
+- Use `core.data_structures.Open_list` for priority queues (min-heap + dict, lazy deletion)
+- Use `core.data_structures.Node` for search nodes (position-based hashing)
+- Prefer `heapq` via the existing wrappers, not raw list sorting
+
+## General
+
+- Python 3.13+ target
+- Use generators (`yield`) for search methods that need visualization support
+- Track `sensing_counter` whenever querying grid cells for obstacle status
