@@ -1,0 +1,5 @@
+map_type,instance,algorithm,map,start,goal,time,cost,start_h,generated,expanded,expanded_forward,expanded_backward,walls_added,sensing,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,optimal_cost_expected,status,Error_Note
+random,372,NewMxbaeStar,random512-25-0.map,295_387,243_507,2.66563,174,172,427,225,119,106,130,555,82,296856,217761,8072,0,174,SUCCESS,
+random,381,NewMxbaeStar,random512-25-0.map,410_314,443_188,12.19924,169,159,939,557,211,346,348,1286,790,1223071,997911,68070,0,167,SUBOPTIMAL_ERROR,"ERROR: Expected true A* cost 167, found 169."
+random,389,NewMxbaeStar,random512-25-0.map,131_254,145_117,13.62616,171,151,1206,656,344,312,397,1601,2042,1614476,1261465,144976,0,171,SUCCESS,
+random,397,NewMxbaeStar,random512-25-0.map,470_251,346_302,17.30309,179,175,581,312,144,168,188,768,84,1591355,1434830,21506,0,179,SUCCESS,
