@@ -171,3 +171,22 @@ GUI_RUN,AStar,random512-25-0.map,410_314,443_188,167,159,0.06548,2646,2444,0,0,9
 1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,15.35327,939,557,211,346,348,790,1223071,997911,68070,0,1286
 1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,15.68174,959,569,211,358,350,790,1231429,1004519,69264,0,1303
 1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.24246,939,557,211,346,348,790,1223071,997911,68070,0,1286
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.24275,939,557,211,346,348,790,1223071,997911,68070,0,1286
+1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,0.01919,2646,2444,0,0,915,0,0,0,0,0,3561
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.53313,939,557,211,346,348,790,1223071,997911,68070,0,1286
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,13.47727,2030,1404,668,736,724,1078,1703837,1328406,129050,0,2750
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.24873,939,557,211,346,348,790,1223071,997911,68070,0,1286
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.63113,939,557,211,346,348,790,1223071,997911,68070,0,1286
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.27449,939,557,211,346,348,790,1223387,998194,68070,0,1286
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.13715,939,557,211,346,348,790,1223387,998194,68070,0,1286
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,240,224,157.09119,2082,1317,632,685,867,1005,14481834,13644707,370522,0,2948
+1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,238,224,0.03969,5237,4921,0,0,2233,0,0,0,0,0,7470
+1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,240,224,161.1926,2079,1315,632,683,864,1004,14483868,13648093,371865,0,2942
+1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,238,224,0.03932,5237,4921,0,0,2233,0,0,0,0,0,7470
+1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,0.01893,2646,2444,0,0,915,0,0,0,0,0,3561
+1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-0.map,232_253,174_400,227,205,0.02412,3640,3413,0,0,1947,0,0,0,0,0,5587
+1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-0.map,232_253,174_400,227,205,103.51649,2067,1493,703,790,1057,1300,10177199,10023411,315193,0,3116
+1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map,58_86,102_87,161,45,58.33365,930,747,372,375,641,2540,7510210,6997886,510461,0,1569
+1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map,58_86,102_87,161,45,59.10206,930,747,372,375,641,2540,7544228,7031904,529030,0,1569
+GUI_RUN,MxbaeStar,random512-40-2.map,58_86,102_87,161,45,58.65031,930,747,372,375,641,2540,7544228,7031904,529030,0,1569
+1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map,58_86,102_87,161,45,59.58575,930,747,372,375,641,2552,7513567,7000243,510210,0,1569

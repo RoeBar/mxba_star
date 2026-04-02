@@ -21,6 +21,7 @@ COLORS = {
     # Backward Search
     'OPEN_B': (135, 206, 250),  # Light Blue
     'CLOSED_B': (0, 0, 139),  # Dark Blue
+    'OPEN_FB': (255, 140, 0),  # Orange (in both forward and backward open)
 
     # Special
     'MEETING': (128, 0, 128),  # Purple
@@ -325,6 +326,10 @@ class VisualizationRunner:
             if hasattr(self.algorithm, 'open_f'):
                 self._draw_open(self.algorithm.open_f, COLORS['OPEN_F'])
                 self._draw_open(self.algorithm.open_b, COLORS['OPEN_B'])
+                # Highlight nodes that currently exist in both open lists.
+                overlap = self._get_open_positions(self.algorithm.open_f) & self._get_open_positions(self.algorithm.open_b)
+                for pos in overlap:
+                    self._draw_node(pos, COLORS['OPEN_FB'])
             elif hasattr(self.algorithm, 'open_list'):
                 self._draw_open(self.algorithm.open_list, COLORS['OPEN_F'])
 
@@ -371,6 +376,11 @@ class VisualizationRunner:
         if node_list:
             for pos in node_list._hash:
                 self._draw_node(pos, color)
+
+    def _get_open_positions(self, node_list):
+        if not node_list:
+            return set()
+        return set(node_list._hash.keys())
 
     def _draw_path(self, path, color, width=None):
         if len(path) < 2: return

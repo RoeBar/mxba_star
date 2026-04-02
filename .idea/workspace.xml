@@ -6,20 +6,22 @@
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/8room_005.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/DA3.3dmap" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/London_0_256.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/den009d.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/lak304d.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/lak304d.map.scen" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/random512-15-1.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/random512-35-0.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/random512-35-3.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/random512-35-4.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/maps/random512-35-6.map" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/random_check_123610/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/random_check_123610/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_OLD_vs_NEW/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/NewLowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/NewLowLevelMxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/debug-3eed6c.log" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/visualization_runner.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_17h55m20s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_17h55m20s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_20260330_18h06m47s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_20260330_18h06m47s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_20260330_18h07m57s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_20260330_18h07m57s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/todo+notes" beforeDir="false" afterPath="$PROJECT_DIR$/todo+notes" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -95,7 +97,7 @@
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.main">
+  <component name="RunManager" selected="Python.benchmark (1)">
     <configuration name="1111" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
       <module name="mxbae_star02" />
       <option name="ENV_FILES" value="" />
@@ -213,8 +215,8 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.main" />
         <item itemvalue="Python.benchmark (1)" />
+        <item itemvalue="Python.main" />
         <item itemvalue="Python.1111" />
         <item itemvalue="Python.benchmark" />
         <item itemvalue="Python.scen_converter" />

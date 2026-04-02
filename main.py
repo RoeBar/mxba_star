@@ -14,13 +14,13 @@ from algorithms.new_MXBAE_Star.NewMxbaeStar import NewMxbaeStar
 from algorithms.AStar import AStar
 
 
-algorithm_class = NewMxbaeStar
+algorithm_class = MxbaeStar
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
 
-# map_file = "C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\den009d.map"
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\den009d.map"
 # start_pos = (2, 5)
 # goal_pos = (2, 27)
 
@@ -43,14 +43,6 @@ algorithm_class = NewMxbaeStar
 
 # start_pos = (73,214)
 # goal_pos = (176,166)
-
-
-# map_file = "C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-0.map"
-# start_pos = (213,263)
-# goal_pos = (353,257)
-#
-# start_pos = (384,459)
-# goal_pos = (245,414)
 
 
 # map_file ="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\room\room_map\8room_005.map"
@@ -80,15 +72,27 @@ algorithm_class = NewMxbaeStar
 # start_pos = (384,268)
 # goal_pos =(477,254)
 
-# map_file =r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map"
-# start_pos = (58,86)
-# goal_pos =(102,87)
+map_file =r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map"
+start_pos = (58,86)     # optimal 161 , old failed on this one.
+goal_pos =(102,87)
 
-map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map"
-# 410_314,443_188
-start_pos =(410,314)
-goal_pos =(443,188)
+# newMxbaeStar fails on this map, but not the original MXBAE*.
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map"
+# start_pos =(410,314)    # optimal 167
+# goal_pos =(443,188)
 
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map"
+# start_pos = (136,76)  # optimal 238
+# goal_pos = (278,158)
+
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-0.map"
+# start_pos = (232,253)   # optimal 227
+# goal_pos =(174,400)
+
+# start_pos = (213,263) # this no problem
+# goal_pos = (353,257)
+# start_pos = (384,459) # this no problem
+# goal_pos = (245,414)
 
 # --- 3D Map Setup ---
 
@@ -133,6 +137,6 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    run_gui_mode()
-    # run_fast_single()
+    # run_gui_mode()
+    run_fast_single()
     # run_fast_batch()

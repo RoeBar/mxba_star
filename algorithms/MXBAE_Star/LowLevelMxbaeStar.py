@@ -75,20 +75,21 @@ class LowLevelMxbaeStar(AStar):
 
             # Case A: We hit a fully explored node.
             # Its g-value is proven optimal. We can safely record and prune.
-            if opp_node_closed:
-                heuristic_price = vn.g + opp_node_closed.g
-                if heuristic_price < best_cost:
-                    best_cost = heuristic_price
-                    best_path = self.reconstruct_path(vn)
-                continue  # SAFE TO PRUNE
+            # if opp_node_closed:
+            #     heuristic_price = vn.g + opp_node_closed.g
+            #     if heuristic_price < best_cost:
+            #         best_cost = heuristic_price
+            #         best_path = self.reconstruct_path(vn)
+            #     continue  # SAFE TO PRUNE
 
             # Case B: We hit an unexplored node sitting in the opposing queue.
             # Its g-value is a guess and might be a massive detour.
-            elif opp_node_open:
+            if opp_node_open:
                 heuristic_price = vn.g + opp_node_open.g
                 if heuristic_price < best_cost:
                     best_cost = heuristic_price
                     best_path = self.reconstruct_path(vn)
+                continue
                 # CRITICAL: DO NOT 'continue' HERE!
                 # We must allow the Oracle to expand vn's neighbors so it can
                 # physically pathfind its way to the goal and find the true shortest path.
@@ -120,10 +121,10 @@ class LowLevelMxbaeStar(AStar):
                     if neighbor.g + neighbor.h < best_cost:
                         self.add_to_open(neighbor)
 
-                elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > neighbor.g:
-                    # Should never happen with consistent heuristics in a standard grid
-                    print("Error: Reopening closed node")
-                    raise Exception("reopen")
+                # elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > neighbor.g:
+                #     # Should never happen with consistent heuristics in a standard grid
+                #     print("Error: Reopening closed node")
+                #     raise Exception("reopen")
 
         # If the queue empties but we found a collision, return it
         if best_cost < math.inf:
@@ -131,3 +132,13 @@ class LowLevelMxbaeStar(AStar):
 
         return math.inf, []
 
+    def base_h_func_min_max(self, p1: Tuple, p2: Tuple) -> Tuple[int, int, int]:
+        base_md = super().base_h_func_min_max(p1, p2)
+        opp_node = self.opp_open.get(p1)
+
+        if opp_node:
+            curr_node = self.open_list.get(p1)
+            curr_g = curr_node.g if curr_node is not None else 0
+            return opp_node.g + curr_g, base_md[1], base_md[2]
+
+        return base_md

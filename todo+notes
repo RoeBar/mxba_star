@@ -1,10 +1,8 @@
 todo:
 - add log ?
 - add dbugmode ?
-- add mxabe*
-    - i think i know why it didn't work,md was calc with same goal node... this is due to get_nighbor.
-
-- not sure by maby i don't read the scenario file right and switching the x and y of the start point same as for goal point.
+- add mxabe* old
+    maybe use  base_h_func_min_max with the g sum and this will fix my problem with unadmissible.
 
 Notes:
 - A* the gen_count  new_code = old_code +1 ; old code forget to add the start node to the gen_count.

@@ -52,11 +52,14 @@ class NewLowLevelMxbaeStar(AStar):
         self.add_to_open(vs)
         while not self.open_list.is_empty():
             vn: Node = self.open_list.pop()
+
             if vn is None:
                 return math.inf, []
+
             self.add_to_close(vn)
 
             opp_node = self.opp_open.get(vn.position)
+
             # if not opp_node:
             #     opp_node = self.opp_closed.get(vn.position)
 
@@ -87,22 +90,14 @@ class NewLowLevelMxbaeStar(AStar):
         return math.inf, []
 
     def base_h_func_min_max(self, p1: Tuple, p2: Tuple) -> Tuple[int, int, int]:
-        """
-        Calculates the base heuristic tuple (3 elements).
-        Dynamically swaps md[0] to the opposing g-value upon collision,
-        preserving md[1] and md[2] exactly as the base class generated them.
-        """
-        # 1. Get the original 3-element tuple from the base class
         base_md = super().base_h_func_min_max(p1, p2)
-
-        # 2. Check for an opposing frontier collision
-        opp_node = self.opp_open.get(p1) #or self.opp_closed.get(p1)
+        opp_node = self.opp_open.get(p1)
 
         if opp_node:
-            # 3. Swap md[0] to opp_g, strictly preserving md[1] and md[2]
-            return opp_node.g, base_md[1], base_md[2]
+            curr_node = self.open_list.get(p1)
+            curr_g = curr_node.g if curr_node is not None else 0
+            return opp_node.g + curr_g, base_md[1], base_md[2]
 
-        # 4. No collision, return the original untouched tuple
         return base_md
 
 
