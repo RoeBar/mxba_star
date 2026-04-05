@@ -19,15 +19,13 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
 
         self.latest_oracle_path = []
         self.dimensions = dimensions
+
     def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
         """
-        Checks if the generated node exists in the opposing frontier or closed list.
-        If it does, and the combined cost is better than self.UP, update self.UP.
+        Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
+        Open-list g-values are tentative and can cause premature UP <= LB termination.
         """
-        # Check Open list first, then Closed list
-        opp_node = other_open.get(node.position)
-        if not opp_node:
-            opp_node = other_closed.get(node.position)
+        opp_node = other_closed.get(node.position)
 
         if opp_node:
             cost = node.g + opp_node.g
@@ -82,13 +80,10 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         Overrides base is_wall to track when a NEW wall is discovered.
         If a new wall is found, both caches are invalidated.
         """
-        # Check if we already knew about this cell before calling super()
         was_known = position in self.sensing
 
-        # Let the base class do the actual sensing and adding to wall_list
         is_obstacle = super().is_wall(position)
 
-        # If it is a wall, and we didn't know about it before, invalidate caches!
         if is_obstacle and not was_known:
             self.last_iteration_f += 1
             self.last_iteration_b += 1
@@ -278,6 +273,9 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             self.add_to_close_dir(vn, self.direction)
             curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
 
+            # Re-check collision now that vn has a verified g-value in closed
+            self.check_collision(vn, opp_open, opp_closed)
+
             # 6. Generate Neighbors
             for neighbor in self.get_neighbors_dir(vn, self.direction):
                 # SENSOR: Early Evaluation of walls
@@ -285,8 +283,6 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                     continue
                 if neighbor.position in curr_closed:
                     continue
-                # SENSOR: Check if this new node hits the opposing frontier
-                self.check_collision(neighbor, opp_open, opp_closed)
                 # EXACT HEURISTIC (Early Evaluation)
                 target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
                 neighbor.h = self.calc_h(neighbor, target_node)

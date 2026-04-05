@@ -10,7 +10,6 @@ from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.new_MXBAE_Star.NewMxbaeStar import NewMxbaeStar
 from algorithms.AStar import AStar
 
 
@@ -24,9 +23,9 @@ algorithm_class = MxbaeStar
 # start_pos = (2, 5)
 # goal_pos = (2, 27)
 
-# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
-# start_pos = (68, 21)
-# goal_pos = (150, 147)
+map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
+start_pos = (68, 21)
+goal_pos = (150, 147)
 
 # start_pos = (185, 82)
 # goal_pos = (1, 80)
@@ -72,9 +71,9 @@ algorithm_class = MxbaeStar
 # start_pos = (384,268)
 # goal_pos =(477,254)
 
-map_file =r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map"
-start_pos = (58,86)     # optimal 161 , old failed on this one.
-goal_pos =(102,87)
+# map_file =r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map"
+# start_pos = (58,86)     # optimal 161 , old failed on this one.
+# goal_pos =(102,87)
 
 # newMxbaeStar fails on this map, but not the original MXBAE*.
 # map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map"
@@ -93,6 +92,13 @@ goal_pos =(102,87)
 # goal_pos = (353,257)
 # start_pos = (384,459) # this no problem
 # goal_pos = (245,414)
+# map_file = "maps/random/random_map/random512-25-0.map"
+# start_pos = (410,314) # optimal 167
+# goal_pos = (443,188)
+
+# map_file = "maps/random/random_map/random512-30-1.map"
+# start_pos = (4,407) # optimal 194
+# goal_pos =(140,385)
 
 # --- 3D Map Setup ---
 

@@ -1,0 +1,17 @@
+================================================================================
+Map Type: RANDOM | Total Scenarios Sampled: 320
+================================================================================
+Pair: MxbaeStar (A) vs NewMxbaeStar (B) | Shared Valid Runs: 319
+--------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Avg Margin (%) | B Avg Margin (%)
+--------------------------------------------------------------------------------
+Sensing      | 0      | 0      | 319  | -                | -               
+Generated    | 0      | 0      | 319  | -                | -               
+Expanded     | 0      | 0      | 319  | -                | -               
+
+--------------------------------------------------------------------------------
+Algorithm Status Tally (Random - 320 Total Scenarios Sampled):
+ * MxbaeStar : 319 Succeeded |  1 Timeouts |  0 Suboptimal
+ * NewMxbaeStar: 319 Succeeded |  1 Timeouts |  0 Suboptimal
+================================================================================
+
