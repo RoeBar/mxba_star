@@ -35,6 +35,28 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                 return True
 
         return False
+    # def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
+    #     """
+    #     Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
+    #     Open-list g-values are tentative and can cause premature UP <= LB termination.
+    #     """
+    #     opp_node = other_open.get(node.position) #
+    #
+    #     if opp_node:
+    #         cost = node.g + opp_node.g
+    #         if cost < self.UP:
+    #             self.UP = cost
+    #             self.meeting_node = node
+    #             return True
+    #     else:
+    #         opp_node = other_closed.get(node.position)
+    #         if opp_node:
+    #             cost = node.g + opp_node.g
+    #             if cost < self.UP:
+    #                 self.UP = cost
+    #                 self.meeting_node = node
+    #                 return True
+    #     return False
 
     def decide_direction(self) -> int:
         """
@@ -268,13 +290,14 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             # If vn is None, it means UP <= LB, and the search has optimally met in the middle.
             if vn is None:
                 break
-
+            # Re-check collision now that vn has a verified g-value in closed
+            curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
+            if self.check_collision(vn, opp_open, opp_closed):
+                if self.UP <= self.LB:
+                    # if UP updated need to recheck the termination condition before expand
+                    break
             # 5. Expand Node
             self.add_to_close_dir(vn, self.direction)
-            curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
-
-            # Re-check collision now that vn has a verified g-value in closed
-            self.check_collision(vn, opp_open, opp_closed)
 
             # 6. Generate Neighbors
             for neighbor in self.get_neighbors_dir(vn, self.direction):
@@ -283,7 +306,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                     continue
                 if neighbor.position in curr_closed:
                     continue
-                # EXACT HEURISTIC (Early Evaluation)
+                # calculate heuristic for the neighbor (depends on direction)
                 target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
                 neighbor.h = self.calc_h(neighbor, target_node)
                 # Stamp with the freshest iteration counter
@@ -291,6 +314,8 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                     neighbor.generation_iteration = self.last_iteration_f
                 else:
                     neighbor.generation_iteration = self.last_iteration_b
+                if neighbor.g + neighbor.h >= self.UP:
+                    continue
                 existing_node = curr_open.get(neighbor.position)
                 if not existing_node or neighbor.g < existing_node.g:
                     self.add_to_open_dir(neighbor, self.direction)

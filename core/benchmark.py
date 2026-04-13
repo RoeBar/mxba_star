@@ -10,6 +10,9 @@ from itertools import combinations
 from collections import defaultdict
 from typing import List, Type, Dict, Any
 
+from algorithms.MXA_Star.MxaStarLE import MxaStarLE
+from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE import MxbaeStarGC_LE
+
 # ==========================================
 # BULLETPROOF PATH RESOLUTION
 # ==========================================
@@ -24,7 +27,8 @@ from core.scen_parser import ScenParser
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-
+from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
@@ -344,15 +348,9 @@ class BenchmarkRunner:
         print()
 
     def _format_eta(self) -> str:
-        elapsed = time.perf_counter() - self._bench_start_time
         if self._completed_tasks == 0 or self._total_tasks == 0:
             return ""
-        avg_per_task = elapsed / self._completed_tasks
-        remaining_tasks = self._total_tasks - self._completed_tasks
-        remaining_seconds = (remaining_tasks / max(self.num_cores, 1)) * avg_per_task
-        eta = datetime.datetime.now() + datetime.timedelta(seconds=int(remaining_seconds))
-        remaining_td = datetime.timedelta(seconds=int(remaining_seconds))
-        return f"[{self._completed_tasks}/{self._total_tasks} | ~{remaining_td} left | ETA {eta.strftime('%H:%M:%S')}]"
+        return f"[{self._completed_tasks}/{self._total_tasks} completed]"
 
     def _parse_list_file(self) -> List[Dict[str, Any]]:
         """Reads the CSV list file and returns a list of scenario dicts."""
@@ -498,19 +496,18 @@ class BenchmarkRunner:
         self._completed_tasks = 0
         self._total_tasks = 0
         self._print_time_estimate()
-        self._bench_start_time = time.perf_counter()
 
+        # Pre-scan: collect all map work items to know the true total upfront
+        all_map_work = []
         for map_type in self.map_types:
             map_dir, scen_dir = self._discover_directories(map_type)
             if not map_dir or not scen_dir:
                 print(f"[!] Could not find directories for map_type '{map_type}'. Skipping.")
                 continue
 
-            # Supports BOTH .map and .vxl files now!
             available_maps = sorted(
                 [f for f in os.listdir(map_dir) if f.endswith('.map') or f.endswith('.vxl') or f.endswith('.3dmap')])
 
-            # --- DEBUG PRINT ---
             if not available_maps:
                 print(f"[!] WARNING: Found 0 valid map files (.map, .vxl, .3dmap) in directory:\n    -> {map_dir}")
                 continue
@@ -522,11 +519,10 @@ class BenchmarkRunner:
             for map_file in selected_maps:
                 map_path = os.path.join(map_dir, map_file)
 
-                # Check all the different ways Moving AI names their 3D scenario files!
                 possible_scen_names = [
-                    map_file + ".scen",  # e.g., FB1.3dmap.scen
-                    map_file + ".3dscen",  # e.g., FB1.3dmap.3dscen
-                    map_file.replace(".3dmap", ".3dscen")  # e.g., FB1.3dscen
+                    map_file + ".scen",
+                    map_file + ".3dscen",
+                    map_file.replace(".3dmap", ".3dscen")
                 ]
 
                 scen_path = None
@@ -536,7 +532,6 @@ class BenchmarkRunner:
                         scen_path = temp_path
                         break
 
-                # --- DEBUG PRINT ---
                 if not scen_path:
                     print(f"[!] WARNING: Skipping map '{map_file}'. Could not find scenario file in {scen_dir}")
                     print(f"    -> Looked for: {possible_scen_names}")
@@ -554,66 +549,69 @@ class BenchmarkRunner:
                         f"\n>> Map Type: {map_type} | Map: {map_file} | 0 Scenarios met threshold (min cost: {self.min_cost_threshold}).")
                     continue
 
+                all_map_work.append((map_path, map_type, map_file, sampled_scenarios))
                 self._total_tasks += len(sampled_scenarios)
-                print(f"\n>> Map Type: {map_type} | Map: {map_file} | Queued Tasks: {len(sampled_scenarios)}")
 
-                tasks = [(map_path, map_type, map_file, scen, self.algorithms, self.timeout_seconds) for scen in
-                         sampled_scenarios]
+        print(f"\n    Total scenarios across all maps: {self._total_tasks}")
+        self._bench_start_time = time.perf_counter()
 
-                # Use Pebble's ProcessPool instead of Python's default ProcessPoolExecutor
-                with ProcessPool(max_workers=self.num_cores) as pool:
-                    futures = {}
-                    for task in tasks:
-                        # Pebble enforces the timeout at the OS level!
-                        # We add a 2-second buffer so your internal timer can try to exit gracefully first.
-                        future = pool.schedule(worker_process_scenario, args=[task], timeout=self.timeout_seconds + 2)
-                        futures[future] = task
+        for map_path, map_type, map_file, sampled_scenarios in all_map_work:
+            print(f"\n>> Map Type: {map_type} | Map: {map_file} | Queued Tasks: {len(sampled_scenarios)}")
 
-                    for future in as_completed(futures):
-                        task = futures[future]
-                        scen_info = task[3]
-                        instance_id = scen_info['id']
-                        map_type = task[1]
-                        map_name = task[2]
+            tasks = [(map_path, map_type, map_file, scen, self.algorithms, self.timeout_seconds) for scen in
+                     sampled_scenarios]
 
-                        try:
-                            scenario_results = future.result()
-                            print(f"  [Scen {instance_id:>4} Done]  ", end="")
+            with ProcessPool(max_workers=self.num_cores) as pool:
+                futures = {}
+                for task in tasks:
+                    future = pool.schedule(worker_process_scenario, args=[task], timeout=self.timeout_seconds + 2)
+                    futures[future] = task
 
-                            for data in scenario_results:
-                                self._log_to_csv(data)
-                                self.results[data['map_type']][f"{data['map']}_{data['instance']}"][
-                                    data['algorithm']] = data
-                                algo_str = f"{data['algorithm']}: {data['status']}"
-                                print(f"{algo_str:<25} ({data['time']:>5.2f}s) | ", end="")
-                            self._completed_tasks += 1
-                            print(self._format_eta())
+                for future in as_completed(futures):
+                    task = futures[future]
+                    scen_info = task[3]
+                    instance_id = scen_info['id']
+                    map_type = task[1]
+                    map_name = task[2]
 
-                        except TimeoutError:
-                            print(
-                                f"  [Scen {instance_id:>4} Failed] HARD TIMEOUT TRIGGERED (OS Killed at {self.timeout_seconds}s)")
-                            scen = task[3]
-                            is_3d = scen.get('is_3d', False)
-                            if is_3d:
-                                start_str = f"{scen['start_col']}_{scen['start_row']}_{scen['start_z']}"
-                                goal_str = f"{scen['goal_col']}_{scen['goal_row']}_{scen['goal_z']}"
-                            else:
-                                start_str = f"{scen['start_col']}_{scen['start_row']}"
-                                goal_str = f"{scen['goal_col']}_{scen['goal_row']}"
-                            for AlgoClass in self.algorithms:
-                                data = {
-                                    'map_type': map_type, 'instance': instance_id, 'algorithm': AlgoClass.__name__,
-                                    'map': map_name, 'start': start_str, 'goal': goal_str,
-                                    'time': self.timeout_seconds, 'cost': -1, 'status': "TIMEOUT",
-                                    'Error_Note': "SKIPPED: Hard OS Timeout"
-                                }
-                                self._log_to_csv(data)
-                                self.results[map_type][f"{map_name}_{instance_id}"][AlgoClass.__name__] = data
-                            self._completed_tasks += 1
-                            print(f"  {self._format_eta()}")
-                        except Exception as e:
-                            self._completed_tasks += 1
-                            print(f"  [Scen {instance_id:>4} Failed] Unexpected Error: {e}")
+                    try:
+                        scenario_results = future.result()
+                        print(f"  [Scen {instance_id:>4} Done]  ", end="")
+
+                        for data in scenario_results:
+                            self._log_to_csv(data)
+                            self.results[data['map_type']][f"{data['map']}_{data['instance']}"][
+                                data['algorithm']] = data
+                            algo_str = f"{data['algorithm']}: {data['status']}"
+                            print(f"{algo_str:<25} ({data['time']:>5.2f}s) | ", end="")
+                        self._completed_tasks += 1
+                        print(self._format_eta())
+
+                    except TimeoutError:
+                        print(
+                            f"  [Scen {instance_id:>4} Failed] HARD TIMEOUT TRIGGERED (OS Killed at {self.timeout_seconds}s)")
+                        scen = task[3]
+                        is_3d = scen.get('is_3d', False)
+                        if is_3d:
+                            start_str = f"{scen['start_col']}_{scen['start_row']}_{scen['start_z']}"
+                            goal_str = f"{scen['goal_col']}_{scen['goal_row']}_{scen['goal_z']}"
+                        else:
+                            start_str = f"{scen['start_col']}_{scen['start_row']}"
+                            goal_str = f"{scen['goal_col']}_{scen['goal_row']}"
+                        for AlgoClass in self.algorithms:
+                            data = {
+                                'map_type': map_type, 'instance': instance_id, 'algorithm': AlgoClass.__name__,
+                                'map': map_name, 'start': start_str, 'goal': goal_str,
+                                'time': self.timeout_seconds, 'cost': -1, 'status': "TIMEOUT",
+                                'Error_Note': "SKIPPED: Hard OS Timeout"
+                            }
+                            self._log_to_csv(data)
+                            self.results[map_type][f"{map_name}_{instance_id}"][AlgoClass.__name__] = data
+                        self._completed_tasks += 1
+                        print(f"  {self._format_eta()}")
+                    except Exception as e:
+                        self._completed_tasks += 1
+                        print(f"  [Scen {instance_id:>4} Failed] Unexpected Error: {e}")
         self.generate_summary()
     def generate_summary(self) -> None:
         elapsed = time.perf_counter() - self._bench_start_time
@@ -696,16 +694,16 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "check_if_run_time_estimate_works"  # STR if "" or None will use time stmp.
+    MY_RUN_NAME = "test is LE optimal"  # STR if "" or None will use time stmp.
     MY_SCENARIO_LIST_FILE = r"tests\my_scenarios.csv"  # Relative to project root
     runner = BenchmarkRunner(
-        algorithms=[MxbaeStar],
+        algorithms=[MxbaeStarGC_LE],
         map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
-        maps_per_type=3,                     # int
-        map_selection_mode="random",          # "sequential", "random","list"
-        scenario_step=8,                     # int or None
+        maps_per_type=70,                     # int
+        map_selection_mode="sequential",          # "sequential", "random","list"
+        scenario_step=10,                     # int or None
         list_file=MY_SCENARIO_LIST_FILE,
-        max_scenarios_per_map=4,             # int
+        max_scenarios_per_map=8,             # int
         min_cost_threshold=150,               # int min 0
         num_cores=4,                          # int min 1
         timeout_seconds=300,                  # int

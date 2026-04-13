@@ -102,8 +102,8 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         # --- SAFEGUARD: Double Expansion Check ---
         if is_expended and vn.position in opp_closed:
             dir_name = "Forward" if direction == 0 else "Backward"
-            # raise Exception(f"ALGORITHM ERROR: Node {vn.position} was just expanded by {dir_name}, "
-            #                 f"but it was ALREADY expanded by the other side!")
+            raise Exception(f"ALGORITHM ERROR: Node {vn.position} was just expanded by {dir_name}, "
+                            f"but it was ALREADY expanded by the other side!")
         # Only increment expansion stats if it's a real node (not a sensed wall in LE)
         if is_expended:
             if vn.position not in curr_closed:
@@ -174,13 +174,16 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         meet_pos = self.meeting_node.position
 
         # 1. Retrieve the corresponding nodes from both trees
-        node_f = self.open_f.get(meet_pos)
-        if not node_f:
-            node_f = self.closed_f.get(meet_pos)
+        node_f = self.open_f.get(meet_pos) or self.closed_f.get(meet_pos)
+        node_b = self.open_b.get(meet_pos) or self.closed_b.get(meet_pos)
 
-        node_b = self.open_b.get(meet_pos)
-        if not node_b:
-            node_b = self.closed_b.get(meet_pos)
+        # meeting_node may have been popped from open but not yet added to
+        # closed when the search terminated early (UP <= LB right after
+        # collision).  Use it directly as the missing side's node.
+        if not node_f and node_b:
+            node_f = self.meeting_node
+        elif not node_b and node_f:
+            node_b = self.meeting_node
 
         if not node_f or not node_b:
             return []

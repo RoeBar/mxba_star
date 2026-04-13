@@ -12,4 +12,100 @@ Notes:
 
 - MXA* local sums not the same when i do peek i remove stale node and the original code didn't do that.
 
-- code without 3d is 3c109097e43093674e3c0fe67df23d5a884003d6
+- this update the LB after every re-insertion.
+    def get_next_expansion_node(self) -> Node | None:
+        """
+        Picks direction, pops the best node, and verifies its heuristic.
+        If the heuristic increases, it updates the node, pushes it back,
+        and restarts the selection process.
+        LB is recomputed after every re-insertion to allow earlier termination.
+        """
+
+        def _update_lb(self) -> bool:
+            """Recompute LB from both open lists. Returns True if search should halt."""
+            if not self.open_f.is_empty() and not self.open_b.is_empty():
+                self.LB = max(self.open_f.peek().f, self.open_b.peek().f)
+            return self.UP <= self.LB
+
+        # 1. Initial Bounds Check
+        if _update_lb(self):
+            return None
+
+        # 2. Pick initial direction and pop
+        self.direction = self.decide_direction()
+        self.update_direction_stats(self.direction)
+
+        curr_open, _, _, _ = self.get_lists(self.direction)
+        vn: Node = curr_open.pop()
+
+        if vn is None:
+            return None
+
+        last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
+        done = (vn.generation_iteration == last_iteration_dir)
+
+        while not done:
+            curr_h = vn.h
+
+            target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
+            new_h = self.calc_h(vn, target_node)
+
+            # Case A: Path blocked (Inf)
+            if new_h == math.inf:
+                vn.h = math.inf
+                vn.f = math.inf
+                self.generated_before.add(vn.position)
+                self.add_to_open_dir(vn, self.direction)
+
+                if self.direction == 0:
+                    self.last_iteration_f += 1
+                else:
+                    self.last_iteration_b += 1
+
+                self.lazy_switch += 1
+
+                # Recompute LB after re-insertion
+                if _update_lb(self):
+                    return None
+
+                self.direction = self.decide_direction()
+                self.update_direction_stats(self.direction)
+                curr_open, _, _, _ = self.get_lists(self.direction)
+                last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
+
+                vn = curr_open.pop()
+                if vn is None: return None
+                done = (vn.generation_iteration == last_iteration_dir)
+
+            # Case B: Heuristic Increased (found a wall/obstacle)
+            elif curr_h < new_h:
+                vn.h = new_h
+                vn.f = vn.g + vn.h
+                self.add_to_open_dir(vn, self.direction)
+
+                if self.direction == 0:
+                    self.last_iteration_f += 1
+                else:
+                    self.last_iteration_b += 1
+
+                self.lazy_switch += 1
+
+                # Recompute LB after re-insertion
+                if _update_lb(self):
+                    return None
+
+                self.direction = self.decide_direction()
+                self.update_direction_stats(self.direction)
+                curr_open, _, _, _ = self.get_lists(self.direction)
+                last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
+
+                vn = curr_open.pop()
+                if vn is None: return None
+                done = (vn.generation_iteration == last_iteration_dir)
+
+            else:
+                # Case C: Heuristic consistent
+                vn.generation_iteration = last_iteration_dir
+                done = True
+
+        return vn

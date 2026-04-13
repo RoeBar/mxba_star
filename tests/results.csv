@@ -1,234 +1,70 @@
 instance,algorithm,map,start,goal,cost,start_h,time,generated,expanded,expanded_forward,expanded_backward,walls_added,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,sensing
-GUI_RUN,MxbaeStar,8room_005.map,35_255,60_124,198,156,15.9405,2120,1169,610,559,604,5833,2370337,1773965,227821,0,2723
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,198,156,16.46965,2118,1167,610,557,604,5833,2379471,1778484,228687,0,2721
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,198,156,14.77008,2118,1167,610,557,604,5833,2379471,1778484,228687,0,2721
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.03137,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.03062,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.03126,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.03027,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.03057,4280,4073,0,0,1151,0,0,0,0,0,5431
-GUI_RUN,AStar,8room_005.map,35_255,60_124,194,156,0.10275,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.03066,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,MxaStar,maps/8room_005.map,35_255,60_124,194,156,6.66771,1618,930,0,0,497,5043,1088781,832016,168605,0,2115
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,198,156,14.45136,2118,1167,610,557,604,5833,2379471,1778484,228687,0,2721
-GUI_RUN,MxbaeStar,8room_005.map,35_255,60_124,198,156,14.19905,2118,1167,610,557,604,5833,2379471,1778484,228687,0,2721
-GUI_RUN,MxaStar,8room_005.map,35_255,60_124,194,156,6.46151,1618,930,0,0,497,5043,1088781,832016,168605,0,2115
-1,MxaStar,maps/8room_005.map,35_255,60_124,194,156,6.68848,1618,930,0,0,497,5043,1088781,832016,168605,0,2115
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,198,156,14.2622,2120,1169,610,559,604,5833,2370337,1773965,227821,0,2723
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,198,156,14.32099,2120,1169,610,559,604,5833,2370337,1773965,227821,0,2723
-GUI_RUN,MxbaeStar,8room_005.map,35_255,60_124,198,156,14.44793,2120,1169,610,559,604,5833,2370337,1773965,227821,0,2723
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.0299,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,AStar,maps/DA3.3dmap,308_212_316,194_126_189,-1,327,3e-05,1,1,0,0,0,0,0,0,0,0,0
-1,MxaStar,maps/DA3.3dmap,308_212_316,194_126_189,-1,327,4e-05,1,1,0,0,0,0,0,0,0,0,0
-1,MxaStar,maps/8room_005.map,35_255,60_124,194,156,6.58497,1618,930,0,0,497,5043,1088781,832016,168605,0,2115
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,198,156,14.14357,2120,1169,610,559,604,5833,2370337,1773965,227821,0,2723
-1,AStar,maps/DA3.3dmap,308_212_316,194_126_189,327,327,0.11168,1453,348,0,0,48,0,0,0,0,0,1501
-1,MxaStar,maps/DA3.3dmap,308_212_316,194_126_189,327,327,2.49229,1453,348,0,0,48,0,634642,151720,1738,0,1501
-1,MxbaeStar,maps/DA3.3dmap,308_212_316,194_126_189,327,327,4.61272,2767,651,332,319,48,0,1237178,295625,3390,0,2814
-1,MxbaeStar,maps/empty.3dmap,0_0_0,9_9_9,27,27,0.00088,133,45,23,22,0,0,0,0,0,0,132
-1,AStar,maps/empty.3dmap,0_0_0,9_9_9,27,27,0.00031,79,27,0,0,0,0,0,0,0,0,79
-1,AStar,maps/empty.3dmap,0_0_0,9_9_9,27,27,0.00031,79,27,0,0,0,0,0,0,0,0,79
-1,AStar,maps/wall_hole.3dmap,10_50_50,90_50_50,240,80,5.38999,457380,452800,0,0,9170,0,0,0,0,0,466550
-1,AStar,maps/DA3.3dmap,308_212_316,194_126_189,327,327,0.11455,1453,348,0,0,48,0,0,0,0,0,1501
-1,AStar,maps/random512-35-0.map,213_263,353_257,204,146,0.02251,3431,3304,0,0,1872,0,0,0,0,0,5303
-1,MxbaeStar,maps/random512-35-0.map,213_263,353_257,204,146,50.00393,1895,1367,667,700,1037,3389,5996205,5682505,510356,0,2930
-1,MxbaeStar,maps/random512-35-6.map,73_214,176_166,167,151,17.4591,1502,1024,577,447,707,1455,2251839,2086668,153674,0,2207
-1,AStar,maps/random512-35-6.map,73_214,176_166,167,151,0.01489,1999,1852,0,0,1009,0,0,0,0,0,3008
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.03035,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,194,156,41.26419,1938,1047,528,519,582,5312,5231201,4814680,415796,0,2518
-GUI_RUN,MxbaeStar,8room_005.map,35_255,60_124,194,156,40.57792,1938,1047,528,519,582,5312,5231201,4814680,415796,0,2518
-GUI_RUN,MxbaeStar,random512-35-4.map,119_457,169_343,-1,164,9e-05,2,1,1,0,4,0,0,0,0,0,4
-GUI_RUN,MxbaeStar,random512-35-4.map,119_457,169_343,-1,164,7e-05,2,1,1,0,4,0,0,0,0,0,4
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.08833,1229,563,281,282,225,1078,1225132,987772,83888,0,1451
-GUI_RUN,MxaStar,random512-15-1.map,171_249,189_460,235,229,1.98849,1001,462,0,0,181,769,381611,218613,27815,0,1181
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.21117,1229,563,281,282,225,1078,1225132,987772,83888,0,1451
-GUI_RUN,MxbaeStar,random512-15-1.map,189_460,171_249,237,229,8.31972,1229,563,282,281,225,1078,1227739,988690,83895,0,1451
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.18489,1229,563,281,282,225,1078,1225132,987772,83888,0,1451
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.29211,1229,563,281,282,225,1078,1225132,987772,83888,0,1451
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.39988,1229,563,281,282,225,1078,1225132,987772,83888,0,1451
-GUI_RUN,MxaStar,random512-15-1.map,171_249,189_460,235,229,2.00184,1001,462,0,0,181,769,381611,218613,27815,0,1181
-GUI_RUN,MxaStar,lak304d.map,185_82,1_80,256,186,22.2713,916,502,0,0,203,5421,3386051,3008532,347087,0,1119
-GUI_RUN,MxaStar,random512-15-1.map,171_249,189_460,235,229,2.04623,1001,462,0,0,181,769,381611,218613,27815,0,1181
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.32907,1229,563,281,282,225,1078,1225132,987772,83888,0,1451
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.33591,1229,563,281,282,225,1078,1227276,989799,83992,0,1451
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,237,229,8.16093,1229,563,281,282,225,1078,1225132,987772,83888,0,1451
-GUI_RUN,MxbaeStar,London_0_256.map,173_148,57_180,148,148,0.24692,751,301,161,140,65,0,60733,26051,978,0,815
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,235,229,8.19301,1325,616,334,282,236,1078,1236550,999109,88864,0,1554
-GUI_RUN,MxbaeStar,random512-35-4.map,119_457,169_343,-1,164,9e-05,2,1,1,0,4,0,0,0,0,0,4
-GUI_RUN,MxbaeStar,random512-35-4.map,119_457,169_343,-1,164,7e-05,2,1,1,0,4,0,0,0,0,0,4
-GUI_RUN,MxbaeStar,random512-35-4.map,119_457,169_343,-1,164,5e-05,2,1,1,0,4,0,0,0,0,0,4
-GUI_RUN,MxbaeStar,8room_005.map,35_255,60_124,194,156,39.75331,1938,1047,528,519,582,5312,5231201,4814680,415796,0,2518
-1,AStar,maps/8room_005.map,35_255,60_124,194,156,0.02979,4280,4073,0,0,1151,0,0,0,0,0,5431
-1,MxbaeStar,maps/8room_005.map,35_255,60_124,194,156,40.25414,1938,1047,528,519,582,5312,5231201,4814680,415796,0,2518
-1,MxaStar,maps/8room_005.map,35_255,60_124,194,156,6.45359,1618,930,0,0,497,5043,1088781,832016,168605,0,2115
-1,MxbaeStar,maps/random512-15-1.map,171_249,189_460,235,229,8.69434,1414,632,303,329,242,1042,1312232,1074153,94335,0,1598
-1,AStar,maps/random512-15-1.map,171_249,189_460,235,229,0.01678,2439,2120,0,0,436,0,0,0,0,0,2874
-GUI_RUN,MxbaeStar,random512-15-1.map,171_249,189_460,235,229,8.67217,1414,632,303,329,242,1042,1312232,1074153,94335,0,1598
-1,MxaStar,maps/random512-15-1.map,171_249,189_460,235,229,1.95609,1001,462,0,0,181,769,381611,218613,27815,0,1181
-1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,492_296,366_323,179,153,3.99644,1554,959,0,0,655,2342,628706,427288,67278,0,2209
-1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,245_45,226_157,157,131,1.9642,1274,795,0,0,528,1985,375666,220431,52008,0,1801
-1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,469_209,464_84,174,130,2.70074,1298,797,0,0,578,2563,485411,312029,60044,0,1876
-1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,194_258,259_355,166,162,0.34558,441,283,0,0,199,33,83555,38510,1764,0,639
-1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,219_237,156_134,168,166,0.51482,719,512,0,0,352,38,128574,59113,13212,0,1071
-GUI_RUN,MxbaeStar,random512-30-9.map,414_445,494_356,175,169,12.00454,380,211,108,103,135,16,1169169,1134515,9058,0,513
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,492_296,366_323,179,153,23.9884,1943,1186,598,588,813,2824,2941682,2721202,247441,0,2755
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,245_45,226_157,157,131,18.30537,1043,646,334,312,427,1304,2198635,2058273,131070,0,1468
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,469_209,464_84,174,130,20.71976,1259,797,364,433,587,2008,2645012,2437811,215053,0,1843
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,194_258,259_355,166,162,10.39364,740,493,232,261,327,109,1141785,1076447,43026,0,1065
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,219_237,156_134,168,166,1.20808,364,215,92,123,157,54,199088,148846,6551,0,519
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,414_445,494_356,175,169,12.78344,380,211,108,103,135,16,1169169,1134515,9058,0,513
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,45_375,143_293,196,180,51.0577,1107,767,389,378,448,103,5793872,5770407,99725,0,1552
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,355_23,445_109,180,176,12.84909,728,505,252,253,336,142,1415567,1353550,48206,0,1062
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,381_173,283_112,165,159,5.58339,929,600,285,315,409,430,725608,631980,40871,0,1334
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,294_359,162_347,170,144,13.73352,1077,653,351,302,440,1522,1725381,1541008,125248,0,1510
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,363_111,342_245,171,155,8.83702,965,560,258,302,381,1335,1126653,988346,96958,0,1344
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,510_335,435_441,183,181,11.10273,648,363,183,180,240,3,1365305,1321765,12699,0,886
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,17_44,20_169,176,128,29.13011,1440,883,421,462,623,2368,3631143,3465991,252653,0,2059
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,364_475,416_359,180,168,36.54419,1582,1044,539,505,684,758,3845469,3704446,150101,0,2265
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,363_23,493_7,184,146,25.35064,1286,766,362,404,527,2523,3089026,2943056,224095,0,1811
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,132_78,264_80,180,134,25.24803,1998,1215,623,592,787,3200,3270486,3038346,292361,0,2774
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,280_467,290_337,170,140,13.05758,1108,702,374,328,514,2023,1662799,1513726,158923,0,1619
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,48_175,182_152,191,157,35.05265,1604,988,560,428,662,2105,4163643,3996422,275061,0,2263
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,230_437,357_412,174,152,27.30136,1342,833,436,397,569,1450,3194029,3024096,161540,0,1908
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,65_192,147_94,182,180,11.78357,686,446,210,236,285,7,1519846,1470279,16685,0,970
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,65_192,147_94,182,180,11.57703,686,446,210,236,285,7,1519846,1470279,16685,0,970
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,256_135,368_62,-1,185,0.00342,4,2,1,1,6,0,820,371,3,0,8
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,256_135,368_62,-1,185,0.00339,4,2,1,1,6,0,820,371,3,0,8
-GUI_RUN,MxbaeStar,random512-30-9.map,256_135,368_62,-1,185,0.0041,4,2,1,1,6,0,820,371,3,0,8
-GUI_RUN,MxbaeStar,random512-30-9.map,256_135,368_62,-1,185,0.00336,4,2,1,1,6,0,820,371,3,0,8
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,346_84,418_179,169,167,5.27291,817,544,282,262,328,71,719302,634697,36236,0,1143
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,117_148,4_203,184,168,35.74706,1639,1051,502,549,706,997,3900695,3786827,179236,0,2341
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,300_125,408_205,198,188,39.42323,957,609,256,353,419,232,4125688,4073101,65859,0,1367
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,339_458,464_485,176,152,28.93706,1490,946,464,482,646,1799,3321957,3130440,199794,0,2134
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,151_337,166,138,13.32572,1056,678,377,301,447,1926,1752673,1582910,139516,0,1499
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,151_337,-1,138,1.48759,180074,180074,0,0,77168,0,0,0,0,0,257242
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,151_337,-1,138,1.41927,180074,180074,0,0,77168,0,0,0,0,0,257242
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,136,2e-05,0,0,0,0,0,0,0,0,0,0,0
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-1,MxaStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,136,2e-05,0,0,0,0,0,0,0,0,0,0,0
-1,MxaStarLE,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-9.map,27_351,149_337,-1,,2e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,AStar,NewYork_2_1024.map,170_164,189_183,38,38,0.00122,80,38,0,0,0,0,0,0,0,0,80
-GUI_RUN,MxbaeStar,NewYork_2_1024.map,170_164,189_183,38,38,0.00214,84,38,19,19,0,0,0,0,0,0,82
-GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,MxbaeStar,random512-35-6.map,74_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,AStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,AStar,random512-35-6.map,73_214,176_166,167,151,0.05643,1999,1852,0,0,1009,0,0,0,0,0,3008
-GUI_RUN,AStar,random512-35-6.map,166_176,214_73,203,151,0.1734,6083,5918,0,0,3314,0,0,0,0,0,9396
-GUI_RUN,MxbaeStar,random512-35-6.map,166_176,214_73,203,151,43.91182,897,638,252,386,495,1540,4918101,4722682,172560,0,1390
-GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-GUI_RUN,MxbaeStar,random512-35-6.map,73_214,176_166,-1,,2e-05,0,0,0,0,0,0,0,0,0,0,0
-1,MxbaeStar,maps/random512-35-6.map,73_214,176_166,-1,,1e-05,0,0,0,0,0,0,0,0,0,0,0
-1,AStar,maps/random512-35-6.map,73_214,176_166,167,151,0.01375,1999,1852,0,0,1009,0,0,0,0,0,3008
-1,AStar,maps/random512-35-6.map,73_214,176_166,167,151,0.0135,1999,1852,0,0,1009,0,0,0,0,0,3008
-1,AStar,maps/random512-35-6.map,166_176,214_73,203,151,0.04267,6083,5918,0,0,3314,0,0,0,0,0,9396
-1,MxbaeStar,maps/random512-35-6.map,166_176,214_73,203,151,76.52051,858,606,231,375,473,2346,8227404,7714096,285107,0,1329
-1,MxbaeStar,maps/random512-35-0.map,213_263,353_257,204,146,65.14136,1990,1402,719,683,1072,4906,7771095,6733072,682017,0,3061
-1,AStar,maps/random512-35-0.map,213_263,353_257,204,146,0.02309,3431,3304,0,0,1872,0,0,0,0,0,5303
-1,AStar,maps/random512-35-0.map,384_459,245_414,236,184,0.03451,4850,4650,0,0,2536,0,0,0,0,0,7386
-1,MxbaeStar,maps/random512-35-0.map,384_459,245_414,236,184,155.13978,2958,2101,1049,1052,1566,6452,16043660,14656471,1043561,0,4523
-1,NewMxbaeStar,maps/random512-35-0.map,384_459,245_414,236,184,161.2613,2958,2101,1049,1052,1566,6452,16043660,14656471,1043561,0,4523
-1,NewMxbaeStar,maps/random512-35-0.map,384_459,245_414,236,184,160.79259,2958,2101,1049,1052,1566,6452,16043660,14656471,1043561,0,4523
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,1.29331,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,268_384,254_477,173,107,0.02972,4119,4015,0,0,2179,0,0,0,0,0,6298
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,268_384,254_477,173,107,61.5239,1427,995,427,568,753,2986,7058972,6394640,460270,0,2179
-GUI_RUN,NewMxbaeStar,random512-35-3.map,384_268,477_254,141,107,12.24238,1011,712,364,348,538,1867,1582397,1322518,147922,0,1547
-GUI_RUN,AStar,random512-35-3.map,268_384,254_477,173,107,0.11813,4119,4015,0,0,2179,0,0,0,0,0,6298
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,1.30571,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,1.27419,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,268_384,254_477,173,107,0.03166,4119,4015,0,0,2179,0,0,0,0,0,6298
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,268_384,254_477,173,107,0.03008,4119,4015,0,0,2179,0,0,0,0,0,6298
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,1.24135,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,5.15943,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,5.13677,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,5.26782,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,1.3029,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,5.17287,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,1.25673,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,384_268,477_254,-1,107,1.24909,160743,160743,0,0,86703,0,0,0,0,0,247446
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,268_384,254_477,INVALID_SCENARIO,0,0.0,0,0,0,0,0,0,0,0,0,0,0
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-3.map,268_384,254_477,173,107,0.02983,4119,4015,0,0,2179,0,0,0,0,0,6298
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-15-1.map,368_124,505_171,-1,184,1.84671,222683,222683,0,0,39297,0,0,0,0,0,261980
-GUI_RUN,AStar,random512-40-2.map,58_86,102_87,161,45,0.05129,1927,1876,0,0,1316,0,0,0,0,0,3243
-GUI_RUN,MxaStar,random512-40-2.map,58_86,102_87,161,45,5.39315,1084,875,0,0,753,1769,854570,717604,88189,0,1837
-GUI_RUN,MxbaeStar,random512-40-2.map,58_86,102_87,163,45,34.47348,973,780,372,408,664,1312,4585335,4449867,326991,0,1635
-GUI_RUN,NewMxbaeStar,random512-40-2.map,58_86,102_87,161,45,59.79616,921,741,365,376,635,2554,7527627,7015202,509277,0,1554
-GUI_RUN,NewMxbaeStar,random512-25-0.map,410_314,443_188,169,159,10.3379,939,557,211,346,348,790,1223071,997911,68070,0,1286
-GUI_RUN,AStar,random512-25-0.map,410_314,443_188,167,159,0.06548,2646,2444,0,0,915,0,0,0,0,0,3561
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,0.01922,2646,2444,0,0,915,0,0,0,0,0,3561
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.19855,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,7.85418,959,569,215,354,350,631,1016961,889486,57470,0,1302
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,443_188,410_314,169,159,10.36646,939,557,346,211,348,790,1224714,998547,68077,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.14545,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.81009,939,557,211,346,348,856,1306180,1075657,134829,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,15.1078,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,15.61312,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,15.35327,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,15.68174,959,569,211,358,350,790,1231429,1004519,69264,0,1303
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.24246,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.24275,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,0.01919,2646,2444,0,0,915,0,0,0,0,0,3561
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.53313,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,13.47727,2030,1404,668,736,724,1078,1703837,1328406,129050,0,2750
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.24873,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.63113,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.27449,939,557,211,346,348,790,1223387,998194,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,169,159,10.13715,939,557,211,346,348,790,1223387,998194,68070,0,1286
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,240,224,157.09119,2082,1317,632,685,867,1005,14481834,13644707,370522,0,2948
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,238,224,0.03969,5237,4921,0,0,2233,0,0,0,0,0,7470
-1,NewMxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,240,224,161.1926,2079,1315,632,683,864,1004,14483868,13648093,371865,0,2942
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-30-6.map,136_76,278_158,238,224,0.03932,5237,4921,0,0,2233,0,0,0,0,0,7470
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-25-0.map,410_314,443_188,167,159,0.01893,2646,2444,0,0,915,0,0,0,0,0,3561
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-0.map,232_253,174_400,227,205,0.02412,3640,3413,0,0,1947,0,0,0,0,0,5587
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-35-0.map,232_253,174_400,227,205,103.51649,2067,1493,703,790,1057,1300,10177199,10023411,315193,0,3116
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map,58_86,102_87,161,45,58.33365,930,747,372,375,641,2540,7510210,6997886,510461,0,1569
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map,58_86,102_87,161,45,59.10206,930,747,372,375,641,2540,7544228,7031904,529030,0,1569
-GUI_RUN,MxbaeStar,random512-40-2.map,58_86,102_87,161,45,58.65031,930,747,372,375,641,2540,7544228,7031904,529030,0,1569
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random_map\random512-40-2.map,58_86,102_87,161,45,59.58575,930,747,372,375,641,2552,7513567,7000243,510210,0,1569
-GUI_RUN,MxbaeStar,random512-25-0.map,410_314,443_188,169,159,10.08528,939,557,211,346,348,790,1223071,997911,68070,0,1286
-GUI_RUN,MxbaeStar,random512-25-0.map,410_314,443_188,169,159,9.93147,939,557,211,346,348,790,1223071,997911,68070,0,1286
-GUI_RUN,AStar,random512-25-0.map,410_314,443_188,167,159,0.06211,2646,2444,0,0,915,0,0,0,0,0,3561
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,10.09254,939,557,211,346,348,790,1223280,998120,68179,0,1286
-1,NewMxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,10.49833,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,10.42538,939,557,211,346,348,790,1223387,998194,68070,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,167,159,3.52664,815,467,467,0,289,636,437210,340762,28003,0,1103
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,10.15813,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,NewMxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,167,159,3.7053,815,467,467,0,289,636,437210,340762,28003,0,1103
-1,NewMxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,10.20992,939,557,211,346,348,790,1223071,997911,68070,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,10.33815,939,557,211,346,348,790,1226892,999515,68212,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,10.24412,939,557,211,346,348,790,1228492,1001115,69265,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,8.40491,939,557,211,346,348,673,1020248,892160,57607,0,1286
-1,AStar,maps/random/random_map/random512-25-0.map,410_314,443_188,167,159,0.01958,2646,2444,0,0,915,0,0,0,0,0,3561
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,9.21746,939,557,211,346,348,739,1083990,952798,108965,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,13.45587,939,557,211,346,348,806,1597852,1457599,92458,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,13.45313,939,557,211,346,348,806,1603863,1463403,92983,0,1286
-1,AStar,maps/random/random_map/random512-25-0.map,410_314,443_188,167,159,0.01856,2646,2444,0,0,915,0,0,0,0,0,3561
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,13.27749,939,557,211,346,348,806,1603863,1463403,92983,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,169,159,13.48467,939,557,211,346,348,806,1603863,1463403,92983,0,1286
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,167,159,13.67294,962,570,211,359,350,806,1614045,1473473,94412,0,1305
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,167,159,11.21723,962,570,211,359,350,790,1231937,1004914,69337,0,1305
-1,MxbaeStar,maps/random/random_map/random512-25-0.map,410_314,443_188,167,159,9.75452,962,570,211,359,350,790,1231937,1004914,69337,0,1305
-GUI_RUN,NewMxbaeStar,random512-25-0.map,410_314,443_188,167,159,10.2487,962,570,211,359,350,790,1231937,1004914,69337,0,1305
-GUI_RUN,NewMxbaeStar,random512-25-0.map,410_314,443_188,167,159,10.71604,962,570,211,359,350,790,1231937,1004914,69337,0,1305
-GUI_RUN,NewMxbaeStar,random512-25-0.map,410_314,443_188,167,159,10.19748,962,570,211,359,350,790,1231937,1004914,69337,0,1305
-GUI_RUN,NewMxbaeStar,random512-25-0.map,410_314,443_188,167,159,10.23475,962,570,211,359,350,790,1231937,1004914,69337,0,1305
-GUI_RUN,MxbaeStar,random512-25-0.map,410_314,443_188,167,159,10.0715,962,570,211,359,350,790,1231937,1004914,69337,0,1305
-GUI_RUN,MxaStar,random512-25-0.map,410_314,443_188,167,159,3.16074,814,467,0,0,289,636,427462,336865,27687,0,1103
-GUI_RUN,MxbaeStar,random512-25-0.map,410_314,443_188,167,159,10.10956,951,561,195,366,344,707,1263803,1018910,70873,0,1292
-1,AStar,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,0.02336,3518,3347,0,0,1543,0,0,0,0,0,5061
-1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,196,158,57.37205,1935,1208,662,546,829,3765,7018411,6181576,409706,0,2762
-1,AStar,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,0.02522,3518,3347,0,0,1543,0,0,0,0,0,5061
-1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,196,158,61.28471,1935,1208,662,546,829,3765,7018411,6181576,409706,0,2762
-1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,58.9319,1954,1216,662,554,830,3765,7019032,6182016,409852,0,2768
-1,NewMxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,58.68578,1954,1216,662,554,830,3765,7019032,6182016,409852,0,2768
-1,AStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map,68_21,150_147,220,208,0.03411,4173,4005,0,0,580,0,0,0,0,0,4753
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map,68_21,150_147,220,208,54.50371,1295,880,268,612,229,1162,5590749,5082921,164497,0,1519
-GUI_RUN,MxbaeStar,lak304d.map,68_21,150_147,220,208,54.95777,1295,880,268,612,229,1162,5590749,5082921,164497,0,1519
-GUI_RUN,MxbaeStar,lak304d.map,68_21,150_147,220,208,54.90518,1295,880,268,612,229,1162,5590749,5082921,164497,0,1519
-GUI_RUN,MxbaeStar,lak304d.map,68_21,150_147,220,208,54.46843,1295,880,268,612,229,1162,5590749,5082921,164497,0,1519
-1,MxbaeStar,C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map,68_21,150_147,220,208,57.50273,1295,880,268,612,229,1162,5590749,5082921,164497,0,1519
+GUI_RUN,MxbaeStar,lak304d.map,68_21,150_147,220,208,54.07511,1295,880,268,612,229,1162,5590749,5082921,164497,0,1519
+GUI_RUN,MxbaeStarLE,lak304d.map,68_21,150_147,220,208,52.55461,1458,853,219,634,197,1152,5483557,4958206,156085,0,1049
+GUI_RUN,MxaStar,lak304d.map,68_21,150_147,220,208,9.28236,2080,1544,0,0,312,1846,1282396,976809,139609,0,2392
+GUI_RUN,MxaStarLE,lak304d.map,68_21,150_147,220,208,9.91968,2392,1735,0,0,288,1741,1420332,1035407,150715,0,2024
+1,MxaStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,2.17321,1355,566,0,0,196,1340,444361,247273,39484,0,763
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,19.70251,1632,680,333,347,214,1960,2437161,1990774,132333,0,893
+1,MxbaeStar,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,13.68798,1095,594,300,294,336,1217,1701745,1392489,88801,0,1426
+GUI_RUN,MxbaeStarLE,random512-25-8.map,257_147,240_285,173,155,19.91934,1632,680,333,347,214,1960,2437161,1990774,132333,0,893
+GUI_RUN,MxbaeStarLE,random512-25-8.map,257_147,240_285,173,155,20.17321,1632,680,333,347,214,1960,2437161,1990774,132333,0,893
+GUI_RUN,MxbaeStarLE,random512-25-8.map,257_147,240_285,173,155,19.35469,1632,680,333,347,214,1960,2437161,1990774,132333,0,893
+GUI_RUN,MxbaeStarLE,random512-25-8.map,257_147,240_285,173,155,19.55039,1632,680,333,347,214,1960,2437161,1990774,132333,0,893
+GUI_RUN,MxbaeStar,random512-25-8.map,257_147,240_285,171,155,13.67526,1095,594,300,294,336,1217,1701745,1392489,88801,0,1426
+GUI_RUN,MxbaeStar,random512-25-8.map,257_147,240_285,171,155,13.69035,1095,594,300,294,336,1217,1701745,1392489,88801,0,1426
+1,MxbaeStar,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,13.60211,1093,593,300,293,336,1217,1701620,1392431,88772,0,1426
+GUI_RUN,MxbaeStar,random512-25-8.map,257_147,240_285,171,155,13.33076,1093,593,300,293,336,1217,1701620,1392431,88772,0,1426
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,19.12794,1632,680,333,347,214,1960,2437161,1990774,132333,0,893
+1,MxbaeStar,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,14.36131,1093,593,300,293,336,1217,1701620,1392431,88772,0,1426
+1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,196,158,61.28218,1935,1208,662,546,829,3765,7018411,6181576,409706,0,2762
+1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,196,158,59.92401,1935,1208,662,546,829,3765,7018411,6181576,409706,0,2762
+1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,196,158,59.96552,1935,1208,662,546,829,3765,7018411,6181576,409706,0,2762
+1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,196,158,59.71646,1935,1208,662,546,829,3765,7018411,6181576,409706,0,2762
+1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,196,158,60.17193,1933,1207,662,545,829,3765,7018270,6181483,409645,0,2761
+1,MxbaeStar,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,61.35559,1953,1215,662,553,830,3765,7019010,6182004,409844,0,2768
+1,AStar,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,0.014,2122,1919,0,0,708,0,0,0,0,0,2830
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,19.26814,1630,679,333,346,214,1960,2437014,1990715,132320,0,893
+GUI_RUN,MxbaeStarLE,random512-25-8.map,257_147,240_285,173,155,19.27197,1630,679,333,346,214,1960,2437014,1990715,132320,0,893
+GUI_RUN,MxbaeStarLE,random512-25-8.map,257_147,240_285,173,155,19.06834,1630,679,333,346,214,1960,2437014,1990715,132320,0,893
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,19.15635,1630,679,333,346,214,1960,2437014,1990715,132320,0,893
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,18.96487,1630,679,333,346,214,1960,2437014,1990715,132320,0,893
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,19.31128,1630,679,333,346,214,1960,2437014,1990715,132320,0,893
+1,MxbaeStarGC,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,57.90758,1859,1161,630,531,800,3246,6619312,5834125,371298,0,2671
+1,MxbaeStarGC,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,15.41606,1136,633,309,324,365,1429,1905725,1568157,114365,0,1520
+1,MxbaeStarGC,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,14.01222,1090,593,300,293,336,1218,1701406,1392436,90192,0,1426
+1,MxbaeStarGC,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,13.32756,1090,593,300,293,336,1218,1700942,1391972,88708,0,1426
+1,MxbaeStarGC,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,59.93145,1866,1167,629,538,806,3302,6697447,5904867,373734,0,2682
+1,MxbaeStarLE,maps/random/random_map/random512-30-1.map,4_407,140_385,194,158,74.9735,2795,1252,721,531,525,5093,8561577,7438023,487555,0,1777
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,173,155,19.132,1630,679,333,346,214,1960,2437014,1990715,132320,0,893
+1,MxbaeStarLE,maps/random/random_map/random512-25-8.map,257_147,240_285,171,155,17.34488,1462,617,310,307,197,1604,2171087,1766207,106385,0,814
+GUI_RUN,MxbaeStarLE,random512-35-4.map,374_72,297_23,166,126,112.37391,2247,1133,565,568,596,1903,12046310,11169305,446635,0,1729
+1,MxbaeStarLE,maps/random/random_map/random512-35-4.map,374_72,297_23,166,126,129.08281,2247,1133,565,568,596,1903,12046310,11169305,446635,0,1729
+1,MxbaeStarLE,maps/random/random_map/random512-35-4.map,374_72,297_23,174,126,137.01739,2630,1319,624,695,704,2563,13284624,12292079,535083,0,2023
+1,AStar,maps/random/random_map/random512-35-4.map,374_72,297_23,174,126,0.02998,4167,4031,0,0,2179,0,0,0,0,0,6346
+1,MxbaeStar,maps/random/random_map/random512-35-4.map,374_72,297_23,174,126,88.10177,1546,1151,567,584,851,1644,9188933,8550505,423888,0,2417
+1,MxbaeStarGC,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,30.34146,1138,795,379,416,591,2110,3751240,3272556,256938,0,1742
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,170,124,48.47227,2062,1000,512,488,522,3692,6088627,5245452,411539,0,1522
+GUI_RUN,MxbaeStarLE,random512-35-9.map,114_35,124_149,170,124,48.18715,2062,1000,512,488,522,3692,6088627,5245452,411539,0,1522
+1,AStar,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,0.01189,1836,1750,0,0,938,0,0,0,0,0,2774
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,170,124,49.36225,2062,1000,512,488,522,3692,6088627,5245452,411539,0,1522
+1,MxbaeStar,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,30.79061,1139,795,379,416,591,2110,3751421,3272681,257020,0,1742
+1,MxbaeStarGC,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,30.34417,1138,795,379,416,591,2110,3751240,3272556,256938,0,1742
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,170,124,53.28175,2062,1000,512,488,522,3692,6088627,5245452,411539,0,1522
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,50.3723,2065,1001,512,489,524,3692,6089486,5246002,411804,0,1525
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,170,124,50.1017,2062,1000,512,488,523,3692,6088628,5245453,411539,0,1524
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,52.4837,2062,1011,512,499,525,3793,6281727,5418077,428525,0,1536
+1,MxbaeStarLE,maps/random/random_map/random512-35-4.map,374_72,297_23,174,126,126.9815,2631,1322,624,698,705,2587,13290288,12296874,536110,0,2027
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,51.52243,2062,1011,512,499,525,3793,6281727,5418077,428525,0,1536
+1,MxbaeStarLE,maps/random/random_map/random512-35-9.map,114_35,124_149,168,124,50.04913,2062,1011,512,499,525,3793,6281727,5418077,428525,0,1536
+GUI_RUN,MxbaeStarGC_LE,random512-15-6.map,324_57,485_56,178,162,4.26005,1261,507,238,269,79,1566,757118,453243,66217,0,586
+GUI_RUN,MxbaeStarGC_LE,random512-15-6.map,324_57,485_56,178,162,4.18264,1261,507,238,269,79,1566,757118,453243,66217,0,586
+GUI_RUN,MxbaeStarGC_LE,random512-15-6.map,324_57,485_56,178,162,5.01425,1260,527,258,269,81,1782,794975,479906,72503,0,608
+GUI_RUN,MxbaeStarGC_LE,random512-15-6.map,324_57,485_56,178,162,4.37457,1260,527,258,269,81,1782,794975,479906,72503,0,608
+GUI_RUN,MxbaeStarGC_LE,den009d.map,2_5,2_27,94,22,5.53427,373,143,79,64,119,1707,772230,708347,153600,0,262
+GUI_RUN,MxbaeStarGC_LE,den009d.map,2_5,2_27,94,22,5.52673,373,143,79,64,119,1707,772230,708347,153600,0,262
+GUI_RUN,AStar,den009d.map,2_5,2_27,94,22,0.01886,726,685,0,0,157,0,0,0,0,0,883
+GUI_RUN,MxbaeStarGC_LE,den009d.map,2_5,2_27,94,22,5.42525,373,143,79,64,119,1707,772230,708347,153600,0,262
+GUI_RUN,MxbaeStarGC_LE,lak304d.map,68_21,150_147,220,208,58.75871,1452,887,254,633,197,1210,6112533,5542804,174514,0,1084
+GUI_RUN,MxbaeStarGC_LE,random512-15-6.map,324_57,485_56,178,162,4.44972,1260,527,258,269,81,1782,794975,479906,72503,0,608
+GUI_RUN,MxbaeStarGC_LE,random512-15-6.map,324_57,485_56,178,162,4.47679,1260,527,258,269,81,1782,794975,479906,72503,0,608
+GUI_RUN,MxbaeStarGC,random512-15-6.map,324_57,485_56,176,162,4.06944,1014,457,215,242,152,903,712664,442618,41590,0,1164

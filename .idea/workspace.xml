@@ -5,17 +5,32 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/PROJECT_DOCUMENTATION.md" beforeDir="false" afterPath="$PROJECT_DIR$/PROJECT_DOCUMENTATION.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/NewLowLevelMxbaeStar.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/NewMxbaeStar.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/new_MXBAE_Star/__init__.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/check_if_run_time_estimate_works/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/check_if_run_time_estimate_works/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/check_if_run_time_estimate_works_20260405_19h01m25s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/check_if_run_time_estimate_works_20260405_19h01m25s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/my_scenarios.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/random_map_MXBAE_old_with_base_h_calc/benchmark_raw.csv" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/random_map_MXBAE_old_with_base_h_calc/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_MXBAE_old_with_base_h_calc_20260405_03h02m31s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_MXBAE_old_with_base_h_calc_20260405_03h02m31s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_20260331_12h27m21s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_20260331_12h27m21s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_vs_old/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/random_map_check_mxbae_NEW_vs_old/benchmark_summary.txt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_0/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_0/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_0_20260405_15h59m11s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/test_0_20260405_15h59m11s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/todo+notes" beforeDir="false" afterPath="$PROJECT_DIR$/todo+notes" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

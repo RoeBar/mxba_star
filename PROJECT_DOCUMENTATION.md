@@ -23,8 +23,6 @@
    - 5.6 [LowLevelSearch (MXA* Oracle)](#56-lowlevelsearch-mxa-oracle)
    - 5.7 [MXBAE*](#57-mxbae)
    - 5.8 [LowLevelMxbaeStar (MXBAE* Oracle)](#58-lowlevelmxbaestar-mxbae-oracle)
-   - 5.9 [NewMxbaeStar (Improved MXBAE*)](#59-newmxbaestar-improved-mxbae)
-   - 5.10 [NewLowLevelMxbaeStar (Improved MXBAE* Oracle)](#510-newlowlevelmxbaestar-improved-mxbae-oracle)
 6. [GUI Visualization](#6-gui-visualization)
 7. [Entry Point (main.py)](#7-entry-point-mainpy)
 8. [Class Hierarchy Diagram](#8-class-hierarchy-diagram)
@@ -51,8 +49,7 @@ The project supports both **2D grid maps** (Moving AI Lab `.map` format) and **3
 | **A\*** | Unidirectional | No | Standard baseline with Manhattan distance heuristic |
 | **MXA\*** | Unidirectional | Yes | Lazy evaluation with exact heuristic via internal A\* sub-search |
 | **MXA\* LE** | Unidirectional | Yes | MXA\* variant that defers wall sensing to expansion time (Late Evaluation) |
-| **MXBAE\*** | Bidirectional | Yes | Bidirectional MXA\* with forward/backward frontiers and collision detection |
-| **NewMxbaeStar** | Bidirectional | Yes | Improved MXBAE\* variant with an optimized Oracle that leverages opposing-frontier information in its heuristic |
+| **MXBAE\*** | Bidirectional | Yes | Bidirectional MXA\* with forward/backward frontiers, collision detection, and a frontier-aware Oracle heuristic |
 
 ---
 
@@ -72,13 +69,9 @@ mxbae_star02/
 │   │   ├── MxaStarLE.py             # MXA* LE — Late Evaluation variant
 │   │   └── LowLevelSearch.py        # Oracle (low-level A*) for MXA*
 │   │
-│   ├── MXBAE_Star/
-│   │   ├── MxbaeStar.py             # MXBAE* — Bidirectional MXA* with Early Evaluation
-│   │   └── LowLevelMxbaeStar.py     # Oracle for MXBAE* with opposing-frontier collision
-│   │
-│   └── new_MXBAE_Star/
-│       ├── NewMxbaeStar.py           # Improved MXBAE* (same high-level logic)
-│       └── NewLowLevelMxbaeStar.py   # Improved Oracle with frontier-aware heuristic swap
+│   └── MXBAE_Star/
+│       ├── MxbaeStar.py             # MXBAE* — Bidirectional MXA* with Early Evaluation
+│       └── LowLevelMxbaeStar.py     # Oracle for MXBAE* with frontier-aware heuristic
 │
 ├── core/
 │   ├── data_structures/
@@ -272,7 +265,8 @@ The `BenchmarkRunner` class orchestrates large-scale parallel benchmarks using `
 | `algorithms` | `List[Type]` | Algorithm classes to benchmark |
 | `map_types` | `List[str]` | Map category names (e.g., `"random"`, `"dao"`, `"City"`) |
 | `maps_per_type` | `int` | Number of maps to sample per category |
-| `map_selection_mode` | `str` | `"sequential"` or `"random"` |
+| `map_selection_mode` | `str` | `"sequential"`, `"random"`, or `"list"` |
+| `list_file` | `str` | Path to a CSV file listing specific scenarios (required when `map_selection_mode="list"`) |
 | `scenario_step` | `int` | Sample every N-th scenario from each map's `.scen` file |
 | `max_scenarios_per_map` | `int` or `None` | Cap on scenarios per map |
 | `min_cost_threshold` | `float` | Skip scenarios with optimal cost below this value |
@@ -534,7 +528,7 @@ Uses a priority cascade:
 
 #### Collision Detection: `check_collision(node, other_open, other_closed) -> bool`
 
-When a node is generated, it is checked against the opposing frontier's open and closed lists. If a match is found, the combined cost `node.g + opp_node.g` is compared against `self.UP`. If better, `UP` is updated and `meeting_node` is recorded.
+When a node is expanded, it is checked against the opposing frontier's **closed list only** (not the open list). Open-list `g`-values are tentative and could cause premature `UP <= LB` termination, so only proven-optimal closed-list `g`-values are used. If a match is found, the combined cost `node.g + opp_node.g` is compared against `self.UP`. If better, `UP` is updated and `meeting_node` is recorded.
 
 #### Wall Sensing: `is_wall(position)`
 
@@ -558,7 +552,7 @@ The most complex method — combines termination checking, direction selection, 
    - **Case B (Increased):** Push back with updated `f`, re-pick direction.
    - **Case C (Consistent):** Stamp the node with the fresh iteration and return it.
 
-#### Main Search Loop: `search(vs, vg) -> Generator`
+#### Main Search Loop: `search(vs, vg, start_g=0) -> Generator`
 
 1. Initialize both start nodes (forward from `vs`, backward from `vg`) with Manhattan distance heuristics
 2. While both open lists are non-empty:
@@ -574,7 +568,7 @@ The most complex method — combines termination checking, direction selection, 
 
 **File:** `algorithms/MXBAE_Star/LowLevelMxbaeStar.py`
 
-The Oracle for MXBAE\*, extending the base MXA\* Oracle with opposing-frontier awareness.
+The Oracle for MXBAE\*, extending the base MXA\* Oracle with opposing-frontier awareness. It combines eager collision detection with a frontier-aware heuristic override.
 
 #### Additional Constructor Parameters
 
@@ -589,39 +583,16 @@ Same logic as `LowLevelSearch.is_wall`: checks `known_obstacles` and applies dom
 
 #### `search(vs, vg, start_g, min_f) -> Tuple[float, List]`
 
-Extended A\* with frontier collision detection:
+Extended A\* with eager frontier collision detection:
 
-1. After expanding a node, checks for collision against the opposing frontier:
-   - **Case A (Opposing Closed):** The opposing node's `g`-value is proven optimal. Records `vn.g + opp.g` as `best_cost` if better. **Prunes** (continues to next node).
-   - **Case B (Opposing Open):** The opposing node's `g`-value is a guess. Records `best_cost` but does **not** prune — continues expanding to find potentially better paths.
-2. **Optimality Guarantee:** If the current node's `f >= best_cost`, terminates — the best collision found is provably optimal.
-3. Only adds neighbors to the open list if their `g + h < best_cost` (cost-based pruning).
-
----
-
-### 5.9 NewMxbaeStar (Improved MXBAE*)
-
-**File:** `algorithms/new_MXBAE_Star/NewMxbaeStar.py`
-
-The improved variant of MXBAE\*. The high-level search logic is identical to `MxbaeStar` — the improvement is entirely in the Oracle (`NewLowLevelMxbaeStar`).
-
----
-
-### 5.10 NewLowLevelMxbaeStar (Improved MXBAE* Oracle)
-
-**File:** `algorithms/new_MXBAE_Star/NewLowLevelMxbaeStar.py`
-
-The key innovation of the improved variant. The differences from `LowLevelMxbaeStar`:
-
-#### Simplified Collision Handling
-
-When the Oracle encounters a node that exists in the opposing **open** list, it immediately returns the combined cost `vn.g + opp_node.g` along with the path — no best-cost tracking loop. This makes the Oracle **eager** rather than exhaustive at collision points.
-
-The opposing closed list collision check is commented out, meaning the Oracle only looks at the opposing open list.
+1. After expanding a node, checks if it exists in the opposing **open** list via `opp_open.get(vn.position)`.
+2. If a collision is found, **immediately returns** the combined cost `vn.g + opp_node.g` along with the reconstructed path. This eager approach avoids exhaustive best-cost tracking — the first collision found terminates the Oracle.
+3. If no collision, applies the standard pruning bound check (`vn.f + start_g > min_f` → returns negative cutoff).
+4. Neighbor expansion follows the same logic as `LowLevelSearch` (wall check, open/closed membership, reopen guard).
 
 #### `base_h_func_min_max(p1, p2) -> Tuple[int, int, int]`
 
-This is the central innovation. The method overrides the base class to inject opposing-frontier information directly into the heuristic:
+Overrides the base class to inject opposing-frontier information directly into the heuristic:
 
 1. Computes the standard `(Manhattan, min_delta, max_delta)` tuple from the base class
 2. Checks if position `p1` exists in the opposing open list
@@ -645,7 +616,7 @@ An interactive Pygame-based visualization tool for watching search algorithms ex
 | **Execution Control** | Space to play/pause; Right Arrow to step one iteration; R to reset |
 | **Speed Control** | Up/Down arrows adjust FPS (1–1000) |
 | **Viewport Culling** | Only draws cells visible in the current viewport for performance |
-| **Bidirectional Support** | Renders forward frontier (green/red) and backward frontier (blue) separately |
+| **Bidirectional Support** | Renders forward frontier (green/red) and backward frontier (blue) separately; highlights cells in both open lists with orange |
 | **Oracle Path** | Renders the Oracle's latest internal path as an orange "ghost" overlay |
 | **Side Panel** | Real-time statistics: expanded/generated counts, bidirectional bounds (UP/LB), direction flips, Oracle stats, final cost, and compute time |
 
@@ -662,9 +633,9 @@ An interactive Pygame-based visualization tool for watching search algorithms ex
 | Forward Closed | Red |
 | Backward Open | Light Blue |
 | Backward Closed | Dark Blue |
-| Meeting Point | Purple |
+| Both Open (Overlap) | Orange (255, 140, 0) |
 | Final Path | White |
-| Oracle Ghost Path | Orange |
+| Oracle Ghost Path | Orange (255, 165, 0) |
 
 ---
 
@@ -691,7 +662,7 @@ Reads a `.scen` file and runs a list of algorithms on every scenario in sequence
 The algorithm and map are selected at the top of the file:
 
 ```python
-algorithm_class = AStar       # Change to MxaStar, MxbaeStar, NewMxbaeStar, etc.
+algorithm_class = MxbaeStar   # Change to AStar, MxaStar, MxaStarLE, MxbaeStar
 map_file = "path/to/map"
 start_pos = (row, col)        # 2D, or (x, y, z) for 3D
 goal_pos = (row, col)
@@ -707,15 +678,13 @@ SearchAlgorithm                          (Abstract base — grid, walls, sensing
 │   ├── MxaStar                          (MXA* — Oracle + Lazy Evaluation)
 │   │   └── MxaStarLE                    (MXA* Late Evaluation variant)
 │   ├── LowLevelSearch                   (Oracle for MXA*)
-│   ├── LowLevelMxbaeStar               (Oracle for MXBAE*)
-│   └── NewLowLevelMxbaeStar            (Improved Oracle for MXBAE*)
+│   └── LowLevelMxbaeStar               (Oracle for MXBAE*)
 │
 └── BidirectionalSearchAlgorithm         (Abstract base — dual frontiers, UP/LB, collision)
-    ├── MxbaeStar                        (MXBAE* — Bidirectional + Oracle)
-    └── NewMxbaeStar                     (Improved MXBAE*)
+    └── MxbaeStar                        (MXBAE* — Bidirectional + Oracle)
 ```
 
-Note: All Oracle classes (`LowLevelSearch`, `LowLevelMxbaeStar`, `NewLowLevelMxbaeStar`) inherit from `AStar` because they are themselves A\* searches operating within the context of the high-level algorithm.
+Note: Both Oracle classes (`LowLevelSearch`, `LowLevelMxbaeStar`) inherit from `AStar` because they are themselves A\* searches operating within the context of the high-level algorithm.
 
 ---
 
