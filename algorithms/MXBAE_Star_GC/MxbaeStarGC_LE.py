@@ -21,8 +21,7 @@ class MxbaeStarGC_LE(MxbaeStarGC):
         if not self.open_f.is_empty() and not self.open_b.is_empty():
             self.LB = max(self.open_f.peek().f, self.open_b.peek().f)
 
-        self.direction = self.decide_direction()
-        self.update_direction_stats(self.direction)
+        self.update_direction_stats(self.decide_direction())
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         vn: Node = curr_open.pop()
@@ -38,7 +37,7 @@ class MxbaeStarGC_LE(MxbaeStarGC):
 
             target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
             new_h = self.calc_h(vn, target_node)
-
+            # Case A: Path blocked (Inf)
             if new_h == math.inf:
                 vn.h = math.inf
                 vn.f = math.inf
@@ -52,8 +51,7 @@ class MxbaeStarGC_LE(MxbaeStarGC):
 
                 self.lazy_switch += 1
 
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 
@@ -61,6 +59,7 @@ class MxbaeStarGC_LE(MxbaeStarGC):
                 if vn is None: return None
                 done = (vn.generation_iteration == last_iteration_dir)
 
+            # Case B: Heuristic Increased (found a wall/obstacle)
             elif curr_h < new_h:
                 vn.h = new_h
                 vn.f = vn.g + vn.h
@@ -73,8 +72,7 @@ class MxbaeStarGC_LE(MxbaeStarGC):
 
                 self.lazy_switch += 1
 
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 
@@ -108,6 +106,7 @@ class MxbaeStarGC_LE(MxbaeStarGC):
                 else:
                     self.add_to_close_dir(node,self.direction,is_expended=False)
         return False
+
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
         # 1. Initialize stats and bidirectional structures

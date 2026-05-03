@@ -25,8 +25,7 @@ class MxbaeStarLE(MxbaeStar):
             b_min_f = self.open_b.peek().f
             self.LB = max(f_min_f, b_min_f)
 
-        self.direction = self.decide_direction()
-        self.update_direction_stats(self.direction)
+        self.update_direction_stats(self.decide_direction())
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         vn: Node = curr_open.pop()
@@ -56,8 +55,7 @@ class MxbaeStarLE(MxbaeStar):
 
                 self.lazy_switch += 1
 
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 
@@ -77,8 +75,7 @@ class MxbaeStarLE(MxbaeStar):
 
                 self.lazy_switch += 1
 
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 

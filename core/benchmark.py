@@ -694,16 +694,16 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "test is LE optimal"  # STR if "" or None will use time stmp.
+    MY_RUN_NAME = "MxbaeStarGC_vs_MxaStar"  # STR if "" or None will use time stmp.
     MY_SCENARIO_LIST_FILE = r"tests\my_scenarios.csv"  # Relative to project root
     runner = BenchmarkRunner(
-        algorithms=[MxbaeStarGC_LE],
+        algorithms=[MxbaeStarGC],
         map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
-        maps_per_type=70,                     # int
-        map_selection_mode="sequential",          # "sequential", "random","list"
+        maps_per_type=1,                     # int
+        map_selection_mode="list",          # "sequential", "random","list"
         scenario_step=10,                     # int or None
         list_file=MY_SCENARIO_LIST_FILE,
-        max_scenarios_per_map=8,             # int
+        max_scenarios_per_map=4,             # int
         min_cost_threshold=150,               # int min 0
         num_cores=4,                          # int min 1
         timeout_seconds=300,                  # int

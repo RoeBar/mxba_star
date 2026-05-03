@@ -26,8 +26,8 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
         Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
         Open-list g-values are tentative and can cause premature UP <= LB termination.
         """
-        opp_node = other_closed.get(node.position)
-        # opp_node = other_open.get(node.position)
+        # opp_node = other_closed.get(node.position)
+        opp_node = other_open.get(node.position)
         if opp_node:
             cost = node.g + opp_node.g
             if cost < self.UP:
@@ -66,7 +66,6 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
 
     def add_to_open_dir(self, vn: Node, direction: int) -> None:
         super().add_to_open_dir(vn, direction)
-
 
     def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True):
         super().add_to_close_dir(vn, direction, is_expended)
@@ -155,8 +154,7 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
             return None
 
         # 2. Pick initial direction and pop
-        self.direction = self.decide_direction()
-        self.update_direction_stats(self.direction)
+        self.update_direction_stats(self.decide_direction())
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         vn: Node = curr_open.pop()
@@ -190,8 +188,7 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
                 self.lazy_switch += 1
 
                 # Re-pick direction and pop again
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 
@@ -214,8 +211,7 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
                 self.lazy_switch += 1
 
                 # Re-pick direction and pop again
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 

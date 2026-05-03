@@ -176,8 +176,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             return None
 
         # 2. Pick initial direction and pop
-        self.direction = self.decide_direction()
-        self.update_direction_stats(self.direction)
+        self.update_direction_stats(self.decide_direction())
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         vn: Node = curr_open.pop()
@@ -211,8 +210,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                 self.lazy_switch += 1
 
                 # Re-pick direction and pop again
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 
@@ -235,8 +233,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                 self.lazy_switch += 1
 
                 # Re-pick direction and pop again
-                self.direction = self.decide_direction()
-                self.update_direction_stats(self.direction)
+                self.update_direction_stats(self.decide_direction())
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 

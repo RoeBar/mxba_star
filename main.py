@@ -15,7 +15,7 @@ from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
 from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE import MxbaeStarGC_LE
 from algorithms.AStar import AStar
 
-algorithm_class = MxbaeStarGC
+algorithm_class = MxbaeStarGC_LE
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -95,6 +95,6 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    run_gui_mode()
-    # run_fast_single()
+    # run_gui_mode()
+    run_fast_single()
     # run_fast_batch()

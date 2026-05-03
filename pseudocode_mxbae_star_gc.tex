@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[ruled,lined,linesnumbered]{algorithm2e}
+\usepackage{amsmath,amssymb}
+
+\SetKwInput{KwInput}{Input}
+\SetKwInput{KwOutput}{Output}
+\SetKwComment{Comment}{$\triangleright$~}{}
+
+\begin{document}
+
+\section*{MXBAE*-GC: Pseudocode}
+
+%% ============================================================
+%% 1. CheckCollision
+%% ============================================================
+\begin{algorithm}[H]
+\caption{\textsc{CheckCollision} --- Update upper bound via opposing closed list}\label{alg:check-collision}
+\KwInput{node $n$, opposing closed list $\mathit{Closed}_{\mathrm{opp}}$}
+\KwOutput{\textbf{true} if $UP$ was improved, \textbf{false} otherwise}
+\BlankLine
+$n' \gets \mathit{Closed}_{\mathrm{opp}}[n.\mathit{pos}]$\;
+\If{$n'$ exists}{
+    $\mathit{cost} \gets n.g + n'.g$\;
+    \If{$\mathit{cost} < UP$}{
+        $UP \gets \mathit{cost}$\;
+        $\mathit{meetingNode} \gets n$\;
+        \Return \textbf{true}\;
+    }
+}
+\Return \textbf{false}\;
+\end{algorithm}
+
+\bigskip
+
+%% ============================================================
+%% 2. DecideDirection
+%% ============================================================
+\begin{algorithm}[H]
+\caption{\textsc{DecideDirection} --- Choose forward or backward frontier}\label{alg:decide-direction}
+\KwOutput{$d \in \{F,\, B\}$}
+\BlankLine
+\tcp{Tier 1 -- Handle empty lists}
+\lIf{$\mathit{Open}_F$ is empty}{\Return $B$}
+\lIf{$\mathit{Open}_B$ is empty}{\Return $F$}
+\BlankLine
+\tcp{Tier 2 -- Lowest minimum $f$-value}
+$f_F \gets \min f(\mathit{Open}_F)$\;
+$f_B \gets \min f(\mathit{Open}_B)$\;
+\lIf{$f_F < f_B$}{\Return $F$}
+\lIf{$f_B < f_F$}{\Return $B$}
+\BlankLine
+\tcp{Tier 3 -- Smallest open-list cardinality}
+\lIf{$|\mathit{Open}_F| < |\mathit{Open}_B|$}{\Return $F$}
+\lIf{$|\mathit{Open}_B| < |\mathit{Open}_F|$}{\Return $B$}
+\BlankLine
+\tcp{Tier 4 -- Momentum (keep current direction)}
+\lIf{$d_{\mathrm{prev}} = \bot$}{\Return $F$}
+\Return $d_{\mathrm{prev}}$\;
+\end{algorithm}
+
+\bigskip
+
+%% ============================================================
+%% 3. GetNextExpansionNode
+%% ============================================================
+\begin{algorithm}[H]
+\caption{\textsc{GetNextExpansionNode} --- Pop, verify heuristic, re-evaluate if stale}\label{alg:get-next}
+\KwOutput{Node $n$ ready for expansion, or $\mathit{nil}$ if search should terminate}
+\BlankLine
+\tcp{Update lower bound}
+\If{$\mathit{Open}_F \neq \varnothing$ \textbf{and} $\mathit{Open}_B \neq \varnothing$}{
+    $LB \gets \max\!\bigl(\min f(\mathit{Open}_F),\;\min f(\mathit{Open}_B)\bigr)$\;
+}
+\lIf{$UP \le LB$}{\Return $\mathit{nil}$}
+\BlankLine
+$d \gets \textsc{DecideDirection}()$\;
+$n \gets \mathit{Open}_d.\textsc{Pop}()$\;
+\lIf{$n = \mathit{nil}$}{\Return $\mathit{nil}$}
+$\mathit{done} \gets (n.\mathit{genIter} = \mathit{lastIter}_d)$\;
+\BlankLine
+\While{$\neg\, \mathit{done}$}{
+    $h_{\mathrm{old}} \gets n.h$\;
+    $h_{\mathrm{new}} \gets \textsc{CalcH}(n,\;\mathit{target}_d)$\;
+    \BlankLine
+    \uIf(\Comment*[f]{Case A: path blocked}){$h_{\mathrm{new}} = \infty$}{
+        $n.h \gets \infty;\quad n.f \gets \infty$\;
+        $\mathit{Open}_d.\textsc{Insert}(n)$\;
+        $\mathit{lastIter}_d \gets \mathit{lastIter}_d + 1$\;
+        $d \gets \textsc{DecideDirection}()$\;
+        $n \gets \mathit{Open}_d.\textsc{Pop}()$\;
+        \lIf{$n = \mathit{nil}$}{\Return $\mathit{nil}$}
+        $\mathit{done} \gets (n.\mathit{genIter} = \mathit{lastIter}_d)$\;
+    }
+    \uElseIf(\Comment*[f]{Case B: heuristic increased}){$h_{\mathrm{old}} < h_{\mathrm{new}}$}{
+        $n.h \gets h_{\mathrm{new}};\quad n.f \gets n.g + h_{\mathrm{new}}$\;
+        $\mathit{Open}_d.\textsc{Insert}(n)$\;
+        $\mathit{lastIter}_d \gets \mathit{lastIter}_d + 1$\;
+        $d \gets \textsc{DecideDirection}()$\;
+        $n \gets \mathit{Open}_d.\textsc{Pop}()$\;
+        \lIf{$n = \mathit{nil}$}{\Return $\mathit{nil}$}
+        $\mathit{done} \gets (n.\mathit{genIter} = \mathit{lastIter}_d)$\;
+    }
+    \Else(\Comment*[f]{Case C: heuristic consistent}){
+        $n.\mathit{genIter} \gets \mathit{lastIter}_d$\;
+        $\mathit{done} \gets \mathbf{true}$\;
+    }
+}
+\Return $n$\;
+\end{algorithm}
+
+\bigskip
+
+%% ============================================================
+%% 4. Search (main MXBAE*-GC loop)
+%% ============================================================
+\begin{algorithm}[H]
+\caption{\textsc{MXBAE*-GC Search} --- Bidirectional A* with generation-time collision}\label{alg:search}
+\KwInput{Start node $v_s$, goal node $v_g$}
+\KwOutput{Optimal path and cost, or failure}
+\BlankLine
+\tcp{Initialise forward frontier}
+$v_s.g \gets 0;\quad v_s.h \gets h(v_s, v_g);\quad v_s.f \gets v_s.h$\;
+$v_s.\mathit{genIter} \gets \mathit{lastIter}_F$\;
+$\mathit{Open}_F.\textsc{Insert}(v_s)$\;
+\BlankLine
+\tcp{Initialise backward frontier}
+$v_g.g \gets 0;\quad v_g.h \gets h(v_g, v_s);\quad v_g.f \gets v_g.h$\;
+$v_g.\mathit{genIter} \gets \mathit{lastIter}_B$\;
+$\mathit{Open}_B.\textsc{Insert}(v_g)$\;
+\BlankLine
+$UP \gets \infty;\quad LB \gets 0$\;
+\BlankLine
+\While{$\mathit{Open}_F \neq \varnothing$ \textbf{and} $\mathit{Open}_B \neq \varnothing$}{
+    $n \gets \textsc{GetNextExpansionNode}()$\;
+    \lIf{$n = \mathit{nil}$}{\textbf{break}}
+    \BlankLine
+    \tcp{Expand: move $n$ from open to closed in direction $d$}
+    $\mathit{Closed}_d[n.\mathit{pos}] \gets n$\;
+    $\mathit{lastIter}_d \gets \mathit{lastIter}_d + 1$\;
+    \BlankLine
+    \tcp{Generate neighbours (collision check at generation time)}
+    \ForEach{neighbour $n'$ of $n$}{
+        \lIf{$\textsc{IsWall}(n'.\mathit{pos})$}{\textbf{continue}}
+        \lIf{$n'.\mathit{pos} \in \mathit{Closed}_d$}{\textbf{continue}}
+        \BlankLine
+        $\textsc{CheckCollision}(n',\; \mathit{Closed}_{\mathrm{opp}})$\;
+        $n'.h \gets \textsc{CalcH}(n',\; \mathit{target}_d)$\;
+        $n'.\mathit{genIter} \gets \mathit{lastIter}_d$\;
+        \BlankLine
+        \lIf{$n'.g + n'.h \ge UP$}{\textbf{continue}\Comment*[f]{prune by upper bound}}
+        \If{$\exists\, n'' \in \mathit{Open}_d$ with $n''.\mathit{pos} = n'.\mathit{pos}$ and $n''.g \le n'.g$}{
+            \textbf{continue}\Comment*[f]{duplicate with shorter path}
+        }
+        $\mathit{Open}_d.\textsc{Insert}(n')$\;
+    }
+}
+\BlankLine
+\eIf{$UP < \infty$}{
+    \Return $\textsc{MergePaths}(),\; UP$\;
+}{
+    \Return $\varnothing,\; {-1}$\Comment*[f]{no path exists}
+}
+\end{algorithm}
+
+\newpage
+
+\section*{Low-Level Oracle: Pseudocode}
+
+%% ============================================================
+%% 5. LowLevel Search
+%% ============================================================
+\begin{algorithm}[H]
+\caption{\textsc{LowLevel-Search} --- Oracle A* with opposing-frontier early stop}\label{alg:ll-search}
+\KwInput{Source $v_s$, target $v_g$, high-level $g$-offset $g_0$, pruning bound $f_{\min}$}
+\KwOutput{$(h^*,\; \pi)$ --- exact heuristic value and witness path, or $(\infty,\;\varnothing)$}
+\BlankLine
+$v_s.g \gets 0;\quad v_s.h \gets \textsc{LLHeuristic}(v_s.\mathit{pos},\; v_g.\mathit{pos})$\;
+$\mathit{Open}.\textsc{Insert}(v_s)$\;
+\BlankLine
+\While{$\mathit{Open} \neq \varnothing$}{
+    $n \gets \mathit{Open}.\textsc{Pop}()$\;
+    \lIf{$n = \mathit{nil}$}{\Return $(\infty,\;\varnothing)$}
+    $\mathit{Closed}[n.\mathit{pos}] \gets n$\;
+    \BlankLine
+    \tcp{Exit 1 -- Opposing frontier intersection}
+    $n' \gets \mathit{Open}_{\mathrm{opp}}[n.\mathit{pos}]$\;
+    \If{$n'$ exists}{
+        \Return $\bigl(n.g + n'.g,\;\textsc{ReconstructPath}(n)\bigr)$\;
+    }
+    \BlankLine
+    \tcp{Exit 2 -- Pruning bound exceeded}
+    \If{$f_{\min} \neq \infty$ \textbf{and} $n.f + g_0 > f_{\min}$}{
+        \Return $(-n.f,\;\varnothing)$\Comment*[f]{negative signals ``pruned''}
+    }
+    \BlankLine
+    \tcp{Expand neighbours}
+    \ForEach{neighbour $n'$ of $n$}{
+        $n'.g \gets n.g + 1;\quad n'.\mathit{parent} \gets n$\;
+        \lIf{$\textsc{LLIsWall}(n')$}{\textbf{continue}}
+        \uIf{$n'.\mathit{pos} \notin \mathit{Open}$ \textbf{and} $n'.\mathit{pos} \notin \mathit{Closed}$}{
+            $n'.h \gets \textsc{LLHeuristic}(n'.\mathit{pos},\; v_g.\mathit{pos})$\;
+            $\mathit{Open}.\textsc{Insert}(n')$\;
+        }
+        \ElseIf{$n'.\mathit{pos} \in \mathit{Open}$ \textbf{and} $\mathit{Open}[n'.\mathit{pos}].g > n.g + 1$}{
+            $n'.h \gets \textsc{LLHeuristic}(n'.\mathit{pos},\; v_g.\mathit{pos})$\;
+            $\mathit{Open}.\textsc{Insert}(n')$\Comment*[f]{update with shorter path}
+        }
+    }
+}
+\Return $(\infty,\;\varnothing)$\Comment*[f]{open list exhausted, no path}
+\end{algorithm}
+
+\bigskip
+
+%% ============================================================
+%% 6. LowLevel Heuristic
+%% ============================================================
+\begin{algorithm}[H]
+\caption{\textsc{LLHeuristic} --- Manhattan heuristic with opposing-frontier enhancement}\label{alg:ll-heuristic}
+\KwInput{Positions $p_1$, $p_2$}
+\KwOutput{Heuristic estimate $h$}
+\BlankLine
+$h_{\mathrm{md}} \gets \textsc{Manhattan}(p_1,\; p_2)$\;
+$n' \gets \mathit{Open}_{\mathrm{opp}}[p_1]$\;
+\eIf{$n'$ exists}{
+    \Return $n'.g$\Comment*[f]{exact remaining cost from opposing frontier}
+}{
+    \Return $h_{\mathrm{md}}$\;
+}
+\end{algorithm}
+
+\end{document}
