@@ -623,16 +623,26 @@ class BenchmarkRunner:
                 algo_names = [A.__name__ for A in self.algorithms]
                 if total_scenarios == 0: continue
 
-                f.write(f"================================================================================\n")
+                f.write(f"{'=' * 100}\n")
                 f.write(f"Map Type: {map_type.upper()} | Total Scenarios Sampled: {total_scenarios}\n")
-                f.write(f"================================================================================\n")
+                f.write(f"{'=' * 100}\n")
 
                 pairs = list(combinations(algo_names, 2))
                 for algo_a, algo_b in pairs:
                     valid_runs, a_sense_wins, b_sense_wins, sense_ties = 0, 0, 0, 0
                     metrics = ['sensing', 'generated', 'expanded']
-                    stats = {m: {'a_wins': 0, 'b_wins': 0, 'ties': 0, 'a_margins': [], 'b_margins': []} for m in
-                             metrics}
+                    stats = {
+                        m: {
+                            'a_wins': 0,
+                            'b_wins': 0,
+                            'ties': 0,
+                            'a_margins': [],
+                            'b_margins': [],
+                            'a_vals': [],
+                            'b_vals': [],
+                        }
+                        for m in metrics
+                    }
 
                     for scen_data in scenarios_dict.values():
                         data_a = scen_data.get(algo_a)
@@ -643,6 +653,8 @@ class BenchmarkRunner:
                             for m in metrics:
                                 val_a = data_a[m]
                                 val_b = data_b[m]
+                                stats[m]['a_vals'].append(val_a)
+                                stats[m]['b_vals'].append(val_b)
                                 if val_a < val_b:
                                     stats[m]['a_wins'] += 1
                                     if val_b > 0: stats[m]['a_margins'].append(((val_b - val_a) / val_b) * 100)
@@ -653,10 +665,12 @@ class BenchmarkRunner:
                                     stats[m]['ties'] += 1
 
                     f.write(f"Pair: {algo_a} (A) vs {algo_b} (B) | Shared Valid Runs: {valid_runs}\n")
-                    f.write(f"--------------------------------------------------------------------------------\n")
+                    f.write(f"{'-' * 100}\n")
                     f.write(
-                        f"{'Metric':<12} | {'A Wins':<6} | {'B Wins':<6} | {'Ties':<4} | {'A Avg Margin (%)':<16} | {'B Avg Margin (%)':<16}\n")
-                    f.write(f"--------------------------------------------------------------------------------\n")
+                        f"{'Metric':<12} | {'A Wins':<6} | {'B Wins':<6} | {'Ties':<4} | "
+                        f"{'A Mean':<9} | {'B Mean':<9} | {'A Avg Margin (%)':<16} | {'B Avg Margin (%)':<16}\n"
+                    )
+                    f.write(f"{'-' * 100}\n")
 
                     if valid_runs > 0:
                         for m in metrics:
@@ -668,13 +682,19 @@ class BenchmarkRunner:
 
                             a_margin_str = f"saved {a_margin_avg:>4.1f}%" if a_wins > 0 else "-"
                             b_margin_str = f"saved {b_margin_avg:>4.1f}%" if b_wins > 0 else "-"
+                            av = stats[m]['a_vals']
+                            bv = stats[m]['b_vals']
+                            a_mean = sum(av) / len(av) if av else 0.0
+                            b_mean = sum(bv) / len(bv) if bv else 0.0
                             f.write(
-                                f"{m.capitalize():<12} | {a_wins:<6} | {b_wins:<6} | {ties:<4} | {a_margin_str:<16} | {b_margin_str:<16}\n")
+                                f"{m.capitalize():<12} | {a_wins:<6} | {b_wins:<6} | {ties:<4} | "
+                                f"{a_mean:>9.2f} | {b_mean:>9.2f} | {a_margin_str:<16} | {b_margin_str:<16}\n"
+                            )
                     else:
                         f.write(f"(No common successful runs to compare)\n")
                     f.write("\n")
 
-                f.write(f"--------------------------------------------------------------------------------\n")
+                f.write(f"{'-' * 100}\n")
                 f.write(
                     f"Algorithm Status Tally ({map_type.capitalize()} - {total_scenarios} Total Scenarios Sampled):\n")
 
@@ -687,25 +707,25 @@ class BenchmarkRunner:
                         1 for scen in scenarios_dict.values() if scen.get(name, {}).get('status') == 'SUBOPTIMAL_ERROR')
                     f.write(
                         f" * {name:<10}: {succeeded:>3} Succeeded | {timeouts:>2} Timeouts | {subopts:>2} Suboptimal\n")
-                f.write(f"================================================================================\n\n")
+                f.write(f"{'=' * 100}\n\n")
 
         print(f"Summary generated successfully at: {self.summary_output_file}")
         print(f"Files saved to: {self.run_dir}/")
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "MxbaeStarGC_vs_MxaStar"  # STR if "" or None will use time stmp.
+    MY_RUN_NAME = "MxbaeStarGC_LE"  # STR if "" or None will use time stmp.
     MY_SCENARIO_LIST_FILE = r"tests\my_scenarios.csv"  # Relative to project root
     runner = BenchmarkRunner(
-        algorithms=[MxbaeStarGC],
+        algorithms=[MxbaeStarGC_LE],
         map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
-        maps_per_type=1,                     # int
+        maps_per_type=2,                     # int
         map_selection_mode="list",          # "sequential", "random","list"
         scenario_step=10,                     # int or None
         list_file=MY_SCENARIO_LIST_FILE,
-        max_scenarios_per_map=4,             # int
+        max_scenarios_per_map=2,             # int
         min_cost_threshold=150,               # int min 0
-        num_cores=4,                          # int min 1
+        num_cores=2,                          # int min 1
         timeout_seconds=300,                  # int
         run_name=MY_RUN_NAME                  # STR if "" or None will use time stmp.
     )
