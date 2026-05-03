@@ -1,25 +1,91 @@
+import heapq
 import math
 from typing import Generator, Tuple
+
 from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
 from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
 
+
 class MxbaeStarGC_LE(MxbaeStarGC):
     """
-    MXBAE* GC with Late Evaluation (LE).
-    Defers wall sensing to expansion time instead of neighbor generation.
-    Keeps collision checking at generation time (GC pattern).
+    MXBAE* GC with Late Evaluation (LE) — no f-pruning in the GEN loop.
+
+    Late Evaluation defers all is_wall sensing out of the neighbor-generation
+    loop. is_wall is only invoked when:
+      1. A node is popped for expansion (main loop).
+      2. The min-cost candidate at the top of UP_Queue is verified just-in-time
+         when its cost falls below the lower bound.
+
+    The scalar self.UP from MxbaeStarGC is replaced by a Min-Heap (UP_Queue)
+    of (cost, meeting_node) tuples. self.UP is kept in sync with the heap top
+    so that inherited code that reads it still observes the effective bound.
+    self.meeting_node is set ONLY after just-in-time verification confirms the
+    candidate is not a wall, so a path through an unsensed (potentially wall)
+    meeting point can never be reconstructed.
+
+    The GEN loop omits the `if neighbor.g + neighbor.h >= self.UP: continue`
+    pruning entirely — when an unverified UP later turns out to point at a
+    wall, no node that might lie on the true optimal path has been pruned.
     """
+
+    def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
+        super().__init__(grid, start_pos, goal_pos, dimensions)
+        self.UP_Queue: list = []
+
+    def init_stats(self) -> None:
+        super().init_stats()
+        self.UP_Queue = []
+
+    def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
+        """
+        LE collision check: pushes (cost, meeting_node) into UP_Queue.
+        Uses opp_open (matching the original MxbaeStarGC GC variant).
+        Filters known walls for free so they never become meeting candidates.
+        """
+        if node.position in self.wall_list:
+            return False
+
+        opp_node = other_open.get(node.position)
+        if opp_node is None:
+            return False
+
+        cost = node.g + opp_node.g
+        if cost < self.UP:
+            heapq.heappush(self.UP_Queue, (cost, node))
+            self.UP = cost
+            return True
+
+        return False
 
     def get_next_expansion_node(self) -> Node | None:
         """
-        Override: defers UP <= LB termination to the search loop so that
-        generation-time collisions cannot cause premature termination.
-        The search loop checks UP <= LB only after the expansion-time
-        collision has had a chance to improve UP.
+        Just-in-Time Verification + lazy heuristic update.
+
+        Replaces the parent's `if self.UP <= self.LB: return None` early-exit
+        with a verification loop that drains wall entries from the top of
+        UP_Queue. If the top is verified as not-a-wall, the search terminates
+        with that meeting_node. Otherwise the wall is recorded and the next
+        best candidate is examined.
         """
         if not self.open_f.is_empty() and not self.open_b.is_empty():
             self.LB = max(self.open_f.peek().f, self.open_b.peek().f)
+
+        while self.UP_Queue and self.UP_Queue[0][0] <= self.LB:
+            cost, mn = heapq.heappop(self.UP_Queue)
+
+            if mn.position in self.wall_list:
+                self.UP = self.UP_Queue[0][0] if self.UP_Queue else math.inf
+                continue
+
+            if not self.is_wall(mn.position):
+                self.meeting_node = mn
+                self.UP = cost
+                return None
+
+            self.add_to_close_dir(mn, 0, is_expended=False)
+            self.add_to_close_dir(mn, 1, is_expended=False)
+            self.UP = self.UP_Queue[0][0] if self.UP_Queue else math.inf
 
         self.update_direction_stats(self.decide_direction())
 
@@ -37,7 +103,7 @@ class MxbaeStarGC_LE(MxbaeStarGC):
 
             target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
             new_h = self.calc_h(vn, target_node)
-            # Case A: Path blocked (Inf)
+
             if new_h == math.inf:
                 vn.h = math.inf
                 vn.f = math.inf
@@ -56,10 +122,10 @@ class MxbaeStarGC_LE(MxbaeStarGC):
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 
                 vn = curr_open.pop()
-                if vn is None: return None
+                if vn is None:
+                    return None
                 done = (vn.generation_iteration == last_iteration_dir)
 
-            # Case B: Heuristic Increased (found a wall/obstacle)
             elif curr_h < new_h:
                 vn.h = new_h
                 vn.f = vn.g + vn.h
@@ -77,7 +143,8 @@ class MxbaeStarGC_LE(MxbaeStarGC):
                 last_iteration_dir = self.last_iteration_f if self.direction == 0 else self.last_iteration_b
 
                 vn = curr_open.pop()
-                if vn is None: return None
+                if vn is None:
+                    return None
                 done = (vn.generation_iteration == last_iteration_dir)
 
             else:
@@ -86,36 +153,12 @@ class MxbaeStarGC_LE(MxbaeStarGC):
 
         return vn
 
-    def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
-        """
-        Only updates UP using closed-list g-values.
-        Rejects wall positions — they are in closed (for GUI) but not valid meeting points.
-        """
-        if node.position in self.wall_list:
-            return False
-
-        opp_node = other_closed.get(node.position)
-
-        if opp_node and opp_node.position not in self.wall_list:
-            cost = node.g + opp_node.g
-            if cost < self.UP:
-                if not self.is_wall(node.position):
-                    self.UP = cost
-                    self.meeting_node = node
-                    return True
-                else:
-                    self.add_to_close_dir(node,self.direction,is_expended=False)
-        return False
-
-
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
-        # 1. Initialize stats and bidirectional structures
         self.init_stats()
         self.start_g = start_g
         self.vs = Node(vs.position)
         self.vg = Node(vg.position)
 
-        # 2. Setup Forward Start Node
         self.vs.g = 0
         self.vs.md = self.base_h_func_min_max(self.vs.position, self.vg.position)
         self.vs.h = self.vs.md[0]
@@ -123,14 +166,12 @@ class MxbaeStarGC_LE(MxbaeStarGC):
         self.add_to_open_dir(self.vs, direction=0)
         self.start_h = self.vs.h
 
-        # 3. Setup Backward Start Node
         self.vg.g = 0
         self.vg.md = self.base_h_func_min_max(self.vg.position, self.vs.position)
         self.vg.h = self.vg.md[0]
         self.vg.generation_iteration = self.last_iteration_b
         self.add_to_open_dir(self.vg, direction=1)
 
-        # 4. Main Bidirectional Loop
         while not self.open_f.is_empty() and not self.open_b.is_empty():
 
             vn = self.get_next_expansion_node()
@@ -144,47 +185,39 @@ class MxbaeStarGC_LE(MxbaeStarGC):
             if vn is None:
                 break
 
-            # LATE EVALUATION: sense walls only at expansion time
             if self.is_wall(vn.position):
                 self.add_to_close_dir(vn, self.direction, is_expended=False)
                 continue
 
             curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
 
-            # Expansion-time collision: may improve UP set by earlier gen-time collisions
-            # self.check_collision(vn, opp_open, opp_closed)
-            vn_in_opp = vn.position in opp_closed and vn.position not in self.wall_list
-            if vn_in_opp:
-                if self.UP <= self.LB:
-                    break
+            if vn.position in opp_closed:
                 continue
 
-            # 5. Expand Node
             self.add_to_close_dir(vn, self.direction)
 
-            # 6. Generate Neighbors — NO is_wall check here (LE defers to expansion)
             for neighbor in self.get_neighbors_dir(vn, self.direction):
+                if neighbor.position in self.wall_list:
+                    continue
                 if neighbor.position in curr_closed:
                     continue
-                # COLLISION CHECK AT GENERATION TIME (GC pattern)
-                self.check_collision(neighbor, opp_open, opp_closed)
-                # calculate heuristic for the neighbor (depends on direction)
+
                 target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
                 neighbor.h = self.calc_h(neighbor, target_node)
-                # Stamp with the freshest iteration counter
+
                 if self.direction == 0:
                     neighbor.generation_iteration = self.last_iteration_f
                 else:
                     neighbor.generation_iteration = self.last_iteration_b
-                if neighbor.g + neighbor.h >= self.UP:
-                    continue
+
                 existing_in_open = curr_open.get(neighbor.position)
                 if existing_in_open and neighbor.g >= existing_in_open.g:
                     continue
+
+                self.check_collision(neighbor, opp_open, opp_closed)
                 self.add_to_open_dir(neighbor, self.direction)
 
-        # 7. Search Complete - Format Output
-        if self.UP < math.inf:
+        if self.meeting_node is not None:
             final_path = self.merge_paths()
             final_state = {
                 'path': final_path,
@@ -200,4 +233,3 @@ class MxbaeStarGC_LE(MxbaeStarGC):
             yield final_state
 
         return final_state
-

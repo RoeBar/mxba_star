@@ -1,0 +1,5 @@
+map_type,instance,algorithm,map,start,goal,time,cost,start_h,generated,expanded,expanded_forward,expanded_backward,walls_added,sensing,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,optimal_cost_expected,status,Error_Note
+random,1,MxbaeStarGC_LE_V2,random512-35-9.map,35_114,149_124,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+random,2,MxbaeStarGC_LE_V2,random512-15-6.map,57_324,56_485,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+random,3,MxbaeStarGC_LE_V2,random512-15-8.map,170_308,186_150,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout
+random,4,MxbaeStarGC_LE_V2,random512-25-8.map,147_257,285_240,300,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,TIMEOUT,SKIPPED: Hard OS Timeout

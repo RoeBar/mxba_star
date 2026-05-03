@@ -278,8 +278,8 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
                     continue
                 if neighbor.position in curr_closed:
                     continue
-                # COLLISION CHECK AT GENERATION TIME
-                self.check_collision(neighbor, opp_open, opp_closed)
+                # # COLLISION CHECK AT GENERATION TIME
+                # self.check_collision(neighbor, opp_open, opp_closed)
                 # calculate heuristic for the neighbor (depends on direction)
                 target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
                 neighbor.h = self.calc_h(neighbor, target_node)
@@ -293,6 +293,8 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
                 existing_in_open = curr_open.get(neighbor.position)
                 if existing_in_open and neighbor.g >= existing_in_open.g:
                     continue # neighbor was already found by shorter path, skip
+                # COLLISION CHECK AT GENERATION TIME
+                self.check_collision(neighbor, opp_open, opp_closed)
                 self.add_to_open_dir(neighbor, self.direction)
 
         # 7. Search Complete - Format Output

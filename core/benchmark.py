@@ -29,6 +29,7 @@ from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
+from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE_V2 import MxbaeStarGC_LE_V2
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
@@ -714,10 +715,10 @@ class BenchmarkRunner:
 
 
 if __name__ == "__main__":
-    MY_RUN_NAME = "MxbaeStarGC_LE"  # STR if "" or None will use time stmp.
+    MY_RUN_NAME = "MxbaeStarGC_LE_V2"  # STR if "" or None will use time stmp.
     MY_SCENARIO_LIST_FILE = r"tests\my_scenarios.csv"  # Relative to project root
     runner = BenchmarkRunner(
-        algorithms=[MxbaeStarGC_LE],
+        algorithms=[MxbaeStarGC_LE_V2],
         map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
         maps_per_type=2,                     # int
         map_selection_mode="list",          # "sequential", "random","list"

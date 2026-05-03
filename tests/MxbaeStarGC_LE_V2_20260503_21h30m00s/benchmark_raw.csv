@@ -1,0 +1,5 @@
+map_type,instance,algorithm,map,start,goal,time,cost,start_h,generated,expanded,expanded_forward,expanded_backward,walls_added,sensing,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,optimal_cost_expected,status,Error_Note
+random,1,MxbaeStarGC_LE_V2,random512-35-9.map,114_35,124_149,54.69104,168,124,2071,1000,525,475,522,1523,3651,6321786,5467615,406466,257,168,SUCCESS,
+random,2,MxbaeStarGC_LE_V2,random512-15-6.map,324_57,485_56,4.07612,176,162,1229,491,238,253,75,568,1458,717412,425647,61845,238,176,SUCCESS,
+random,3,MxbaeStarGC_LE_V2,random512-15-8.map,308_170,150_186,12.08124,184,174,1955,853,450,403,139,993,2414,1619682,1204185,164452,406,184,SUCCESS,
+random,4,MxbaeStarGC_LE_V2,random512-25-8.map,257_147,240_285,19.90337,171,155,1631,684,334,350,213,898,1972,2437413,1990917,132136,309,171,SUCCESS,
