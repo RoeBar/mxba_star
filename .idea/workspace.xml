@@ -6,19 +6,6 @@
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStarLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStarLE.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/my_scenarios.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test is LE optimal/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test is LE optimal_20260411_18h41m17s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test is LE optimal_20260411_18h46m31s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test is LE optimal_20260411_18h50m38s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/test is LE optimal_20260411_18h57m22s/benchmark_raw.csv" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
