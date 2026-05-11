@@ -188,16 +188,17 @@ class MxbaeStarGC_LE_V2(MxbaeStarGC):
         self.vg.generation_iteration = self.last_iteration_b
         self.add_to_open_dir(self.vg, direction=1)
 
+        # Initial state yield: shows vs/vg in their open lists before any EXP
+        if self.visualize:
+            yield {
+                'current_node': None,
+                'path': None
+            }
+
         # 4. Main Bidirectional Loop
         while not self.open_f.is_empty() and not self.open_b.is_empty():
 
             vn = self.get_next_expansion_node()
-
-            if self.visualize:
-                yield {
-                    'current_node': vn,
-                    'path': None
-                }
 
             if vn is None:
                 break
@@ -205,6 +206,11 @@ class MxbaeStarGC_LE_V2(MxbaeStarGC):
             # LATE EVALUATION: sense walls only at expansion time
             if self.is_wall(vn.position):
                 self.add_to_close_dir(vn, self.direction, is_expended=False)
+                if self.visualize:
+                    yield {
+                        'current_node': vn,
+                        'path': None
+                    }
                 continue
 
             curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
@@ -212,6 +218,11 @@ class MxbaeStarGC_LE_V2(MxbaeStarGC):
             # Defensive guard: LE may pop a position already closed by the
             # opposite direction; skip to avoid the double-expansion error.
             if vn.position in opp_closed:
+                if self.visualize:
+                    yield {
+                        'current_node': vn,
+                        'path': None
+                    }
                 continue
 
             # 5. Expand Node
@@ -263,6 +274,13 @@ class MxbaeStarGC_LE_V2(MxbaeStarGC):
                 # COLLISION CHECK AT GENERATION TIME (with eager is_wall)
                 self.check_collision(neighbor, opp_open, opp_closed)
                 self.add_to_open_dir(neighbor, self.direction)
+
+            # Yield AFTER full expansion: pop + all neighbors visible in one step
+            if self.visualize:
+                yield {
+                    'current_node': vn,
+                    'path': None
+                }
 
         # 7. Search Complete - Format Output
         if self.UP < math.inf:

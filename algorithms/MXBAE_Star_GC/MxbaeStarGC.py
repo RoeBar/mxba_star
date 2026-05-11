@@ -4,6 +4,8 @@ from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
 from algorithms.MXBAE_Star_GC.LowLevelMxbaeStar import LowLevelMxbaeStar
 from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
+
+
 class MxbaeStarGC(BidirectionalSearchAlgorithm):
     """
     MXBAE* GC (Generation Collision Variant)
@@ -28,6 +30,7 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
         """
         # opp_node = other_closed.get(node.position)
         opp_node = other_open.get(node.position)
+
         if opp_node:
             cost = node.g + opp_node.g
             if cost < self.UP:
@@ -65,6 +68,8 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
         return 0 if self.direction == -1 else self.direction
 
     def add_to_open_dir(self, vn: Node, direction: int) -> None:
+        # curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
+        # self.check_collision(vn, opp_open, opp_closed)
         super().add_to_open_dir(vn, direction)
 
     def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True):
@@ -128,7 +133,12 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
 
         # Cache the result
         cache[v1.position] = (len(self.wall_list), path_len)
-        self.latest_oracle_path = path
+        # Oracle may return [] when pruned (min_f) or unreachable; do not wipe a
+        # drawable ghost from an earlier calc_h in the same expand_d neighbor loop.
+        if len(path) >= 2:
+            self.latest_oracle_path = path
+        elif path_len == math.inf:
+            self.latest_oracle_path = []
 
         # Handle pruning/infinity results
         if path_len < 0:
@@ -144,14 +154,14 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
         If the heuristic increases, it updates the node, pushes it back,
         and restarts the selection process.
         """
-        # 1. Update Bounds & Halt Check (CRITICAL for Bidirectional)
-        if not self.open_f.is_empty() and not self.open_b.is_empty():
-            f_min_f = self.open_f.peek().f
-            b_min_f = self.open_b.peek().f
-            self.LB = max(f_min_f, b_min_f)
-
-        if self.UP <= self.LB:
-            return None
+        # # 1. Update Bounds & Halt Check (CRITICAL for Bidirectional)
+        # if not self.open_f.is_empty() and not self.open_b.is_empty():
+        #     f_min_f = self.open_f.peek().f
+        #     b_min_f = self.open_b.peek().f
+        #     self.LB = max(f_min_f, b_min_f)
+        #
+        # if self.UP <= self.LB:
+        #     return None
 
         # 2. Pick initial direction and pop
         self.update_direction_stats(self.decide_direction())
@@ -227,6 +237,45 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
 
         return vn
 
+    def expand_d(self, vn: Node, direction: int) -> None:
+        """
+        Expand `vn` in the given direction (0 = forward, 1 = backward).
+        Generates neighbors, performs early sensor + collision checks,
+        computes heuristics, and pushes valid neighbors onto the
+        corresponding open list. The Generation-Collision variant calls
+        `check_collision` at neighbor-generation time.
+        """
+        curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)
+        target_pos = self.goal_pos if direction == 0 else self.start_pos
+
+        for neighbor in self.get_neighbors_dir(vn, direction):
+            if self.is_wall(neighbor.position):
+                continue
+            if neighbor.position in curr_closed:
+                continue
+            target_node = Node(target_pos)
+            neighbor.h = self.calc_h(neighbor, target_node)
+            #stamp neighbor with open iteration.
+            if direction == 0:
+                neighbor.generation_iteration = self.last_iteration_f
+            else:
+                neighbor.generation_iteration = self.last_iteration_b
+
+            #prune neighbors that cannot possibly improve the UP bound
+            if neighbor.position not in opp_open:
+                if neighbor.g + neighbor.h >= self.UP:
+                    continue
+
+            # if neighbor in open/closed with better g, skip.
+            existing_in_open = curr_open.get(neighbor.position)
+            if existing_in_open and neighbor.g >= existing_in_open.g:
+                continue
+            existing_in_closed = curr_closed.get(neighbor.position)
+            if existing_in_closed and neighbor.g >= existing_in_closed.g:
+                continue
+
+            self.check_collision(neighbor, opp_open, opp_closed)
+            self.add_to_open_dir(neighbor, direction)
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
         # 1. Initialize stats and bidirectional structures
@@ -250,52 +299,38 @@ class MxbaeStarGC(BidirectionalSearchAlgorithm):
         self.vg.generation_iteration = self.last_iteration_b
         self.add_to_open_dir(self.vg, direction=1)
 
+        # Initial state yield: shows vs/vg in their open lists before any EXP
+        if self.visualize:
+            yield {
+                'current_node': None,
+                'path': None
+            }
+        self.UP = math.inf
+        self.LB = 0
         # 4. Main Bidirectional Loop
         while not self.open_f.is_empty() and not self.open_b.is_empty():
-
-            # This handles LB/UP checks, direction picking, and Lazy Evaluation!
+            if self.UP <= self.LB:
+                break
             vn = self.get_next_expansion_node()
+            # If vn is None, it means
+            if vn is None:
+                break
+            # 5. Expand Node
+            self.add_to_close_dir(vn, self.direction)
+            self.expand_d(vn, self.direction)
 
-            # Yield State for GUI Visualization
+            #  Update Bound LB & Halt Check
+            if not self.open_f.is_empty() and not self.open_b.is_empty():
+                f_min_f = self.open_f.peek().f
+                b_min_f = self.open_b.peek().f
+                self.LB = max(f_min_f, b_min_f)
+
+            # Yield AFTER full expansion: pop + all neighbors visible in one step
             if self.visualize:
                 yield {
                     'current_node': vn,
                     'path': None
                 }
-
-            # If vn is None, it means UP <= LB, and the search has optimally met in the middle.
-            if vn is None:
-                break
-
-            # 5. Expand Node (NO check_collision here — moved to neighbor generation)
-            curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
-            self.add_to_close_dir(vn, self.direction)
-
-            # 6. Generate Neighbors
-            for neighbor in self.get_neighbors_dir(vn, self.direction):
-                # SENSOR: Early Evaluation of walls
-                if self.is_wall(neighbor.position):
-                    continue
-                if neighbor.position in curr_closed:
-                    continue
-                # # COLLISION CHECK AT GENERATION TIME
-                # self.check_collision(neighbor, opp_open, opp_closed)
-                # calculate heuristic for the neighbor (depends on direction)
-                target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
-                neighbor.h = self.calc_h(neighbor, target_node)
-                # Stamp with the freshest iteration counter
-                if self.direction == 0:
-                    neighbor.generation_iteration = self.last_iteration_f
-                else:
-                    neighbor.generation_iteration = self.last_iteration_b
-                if neighbor.g + neighbor.h >= self.UP:
-                    continue
-                existing_in_open = curr_open.get(neighbor.position)
-                if existing_in_open and neighbor.g >= existing_in_open.g:
-                    continue # neighbor was already found by shorter path, skip
-                # COLLISION CHECK AT GENERATION TIME
-                self.check_collision(neighbor, opp_open, opp_closed)
-                self.add_to_open_dir(neighbor, self.direction)
 
         # 7. Search Complete - Format Output
         if self.UP < math.inf:

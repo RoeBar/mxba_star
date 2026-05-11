@@ -1,7 +1,9 @@
 import os
 
+from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE_V2 import MxbaeStarGC_LE_V2
 # Runners
 from gui.visualization_runner import VisualizationRunner
+from gui.debug_visualization_runner import DebuggerVisualizationRunner
 from core.fast_runner import FastRunner
 # 1. Import BOTH loaders
 from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
@@ -12,10 +14,11 @@ from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
+from algorithms.MXBAE_Star_GC.MxbaeStarGC_V2 import MxbaeStarGC_V2
 from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE import MxbaeStarGC_LE
 from algorithms.AStar import AStar
 
-algorithm_class = MxbaeStarGC_LE
+algorithm_class = MxbaeStarGC
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -42,10 +45,6 @@ algorithm_class = MxbaeStarGC_LE
 # start_pos = (257,147) # optimal 171
 # goal_pos = (240,285)
 
-# map_file = r"maps/random/random_map/random512-30-1.map"
-# start_pos =(4,407) # optimal 194
-# goal_pos =(140,385)
-
 # map_file =r"maps/random/random_map/random512-35-4.map"
 # start_pos = (374, 72) # optimal 297
 # goal_pos = (297, 23)
@@ -54,12 +53,36 @@ algorithm_class = MxbaeStarGC_LE
 # start_pos = (114, 35) # optimal 168
 # goal_pos = (124, 149)
 
-map_file = r"maps/random/random_map/random512-15-6.map"
-start_pos = (324,57) # optimal 176
-goal_pos = (485,56)
+# map_file = r"maps/random/random_map/random512-15-6.map"
+# start_pos = (324,57) # optimal 176
+# goal_pos = (485,56)
+
+# map_file ="maps/random/random_map/random512-40-6.map"
+# start_pos =(475, 352) # optimal
+# goal_pos = (475, 352)
+
+# map_file = r"maps/random/random_map/random512-25-0.map"
+# start_pos = (410,314) # optimal 167
+# goal_pos = (443,188)
+
+# map_file = r"maps/random/random_map/random512-30-1.map"
+# start_pos =(4,407) # optimal 194
+# goal_pos =(140,385)
+
+map_file = r"maps/random/random_map/random512-20-8.map" # optimal 197
+start_pos = (416, 507) # open return (401,457) but need (405,460) # when (405, 461) expand , (405, 460) not go to open.
+goal_pos = (377, 353)  # in close see (401, 457) but return (405, 463)
+
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
+    runner.load_map(map_file)
+    runner.set_start_goal(start_pos, goal_pos)
+    runner.run(algorithm_class)
+
+
+def run_debug_mode():
+    runner = DebuggerVisualizationRunner(width=1200, height=800, cell_size=4)
     runner.load_map(map_file)
     runner.set_start_goal(start_pos, goal_pos)
     runner.run(algorithm_class)
@@ -95,6 +118,7 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
+    run_debug_mode()
     # run_gui_mode()
-    run_fast_single()
+    # run_fast_single()
     # run_fast_batch()

@@ -5,13 +5,35 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE_not_working.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/UML_MxbaeStarGC.md" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE_V2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE_V2.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE_not_working.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_V2.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h06m58s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h06m58s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h20m17s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h20m17s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h34m21s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h34m21s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h07m00s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h07m00s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h12m55s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h12m55s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h20m17s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h20m17s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h30m00s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h30m00s/benchmark_summary.txt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/my_scenarios.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record_results/MxbaeStarGC_vs_MxaStar/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record_results/MxbaeStarGC_vs_MxaStar/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record_results/test if LE and GC is optimal/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record_results/test if LE and GC is optimal/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -57,11 +79,14 @@
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;Python.  benchmark_list.executor&quot;: &quot;Run&quot;,
     &quot;Python.1111.executor&quot;: &quot;Run&quot;,
     &quot;Python.MxbaeStar.executor&quot;: &quot;Run&quot;,
     &quot;Python.Open_list.executor&quot;: &quot;Run&quot;,
     &quot;Python.benchmark (1).executor&quot;: &quot;Run&quot;,
     &quot;Python.benchmark.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark_random_big.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark_random_small.executor&quot;: &quot;Run&quot;,
     &quot;Python.main.executor&quot;: &quot;Run&quot;,
     &quot;Python.scen_converter.executor&quot;: &quot;Run&quot;,
     &quot;Python.visualization_runner.executor&quot;: &quot;Run&quot;,
@@ -89,8 +114,8 @@
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.benchmark">
-    <configuration name="benchmark" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
+  <component name="RunManager" selected="Python.main">
+    <configuration name="  benchmark_list" type="PythonConfigurationType" factoryName="Python">
       <module name="mxbae_star02" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
@@ -99,13 +124,110 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$/core" />
-      <option name="IS_MODULE_SDK" value="true" />
+      <option name="SDK_NAME" value="Python 3.13" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
-      <option name="PARAMETERS" value="" />
+      <option name="PARAMETERS" value="list --list-file tests\my_scenarios.csv --algorithms MxbaeStarGC_V2 --cores 4 --run-name benchmark_list" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="benchmark_general_big" type="PythonConfigurationType" factoryName="Python">
+      <module name="mxbae_star02" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.13" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
+      <option name="PARAMETERS" value="discover --map-types random dao maze room --maps-per-type 20 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_general_big" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="benchmark_general_small" type="PythonConfigurationType" factoryName="Python">
+      <module name="mxbae_star02" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.13" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
+      <option name="PARAMETERS" value="discover --map-types random dao maze room --maps-per-type 4 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_general_small" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="benchmark_random_big" type="PythonConfigurationType" factoryName="Python">
+      <module name="mxbae_star02" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.13" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
+      <option name="PARAMETERS" value="discover --map-types random --maps-per-type 70 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_random_big" />
+      <option name="SHOW_COMMAND_LINE" value="false" />
+      <option name="EMULATE_TERMINAL" value="false" />
+      <option name="MODULE_MODE" value="false" />
+      <option name="REDIRECT_INPUT" value="false" />
+      <option name="INPUT_FILE" value="" />
+      <method v="2" />
+    </configuration>
+    <configuration name="benchmark_random_small" type="PythonConfigurationType" factoryName="Python">
+      <module name="mxbae_star02" />
+      <option name="ENV_FILES" value="" />
+      <option name="INTERPRETER_OPTIONS" value="" />
+      <option name="PARENT_ENVS" value="true" />
+      <envs>
+        <env name="PYTHONUNBUFFERED" value="1" />
+      </envs>
+      <option name="SDK_HOME" value="" />
+      <option name="SDK_NAME" value="Python 3.13" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="IS_MODULE_SDK" value="false" />
+      <option name="ADD_CONTENT_ROOTS" value="true" />
+      <option name="ADD_SOURCE_ROOTS" value="true" />
+      <option name="RUN_TOOL" value="" />
+      <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
+      <option name="PARAMETERS" value="discover --map-types random --maps-per-type 4 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_random_small" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -136,9 +258,16 @@
       <option name="INPUT_FILE" value="" />
       <method v="2" />
     </configuration>
+    <list>
+      <item itemvalue="Python.  benchmark_list" />
+      <item itemvalue="Python.benchmark_random_small" />
+      <item itemvalue="Python.benchmark_random_big" />
+      <item itemvalue="Python.benchmark_general_small" />
+      <item itemvalue="Python.benchmark_general_big" />
+      <item itemvalue="Python.main" />
+    </list>
     <recent_temporary>
       <list>
-        <item itemvalue="Python.benchmark" />
         <item itemvalue="Python.main" />
       </list>
     </recent_temporary>

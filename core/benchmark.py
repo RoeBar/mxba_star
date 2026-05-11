@@ -1,3 +1,4 @@
+import argparse
 import os
 import sys
 import csv
@@ -8,16 +9,17 @@ from concurrent.futures import TimeoutError
 from concurrent.futures import ProcessPoolExecutor, as_completed
 from itertools import combinations
 from collections import defaultdict
-from typing import List, Type, Dict, Any
+from typing import List, Type, Dict, Any, Optional
+
+# ==========================================
+# BULLETPROOF PATH RESOLUTION (before any repo-root imports)
+# ==========================================
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
 
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE import MxbaeStarGC_LE
-
-# ==========================================
-# BULLETPROOF PATH RESOLUTION
-# ==========================================
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-sys.path.append(PROJECT_ROOT)
 
 from core.data_structures.Node import Node
 from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
@@ -30,9 +32,39 @@ from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
 from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE_V2 import MxbaeStarGC_LE_V2
+from algorithms.MXBAE_Star_GC.MxbaeStarGC_V2 import MxbaeStarGC_V2
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
+
+# CLI: name -> class (used by --algorithms)
+ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
+    "AStar": AStar,
+    "MxaStar": MxaStar,
+    "MxaStarLE": MxaStarLE,
+    "MxbaeStar": MxbaeStar,
+    "MxbaeStarLE": MxbaeStarLE,
+    "MxbaeStarGC": MxbaeStarGC,
+    "MxbaeStarGC_LE": MxbaeStarGC_LE,
+    "MxbaeStarGC_LE_V2": MxbaeStarGC_LE_V2,
+    "MxbaeStarGC_V2": MxbaeStarGC_V2,
+}
+
+
+def resolve_algorithm_names(names_csv: str) -> List[Type[Any]]:
+    """Comma-separated registry keys (e.g. MxaStar,MxbaeStarGC_LE_V2)."""
+    parts = [p.strip() for p in names_csv.split(",") if p.strip()]
+    if not parts:
+        raise ValueError("--algorithms must list at least one name.")
+    out: List[Type[Any]] = []
+    valid = ", ".join(sorted(ALGORITHM_REGISTRY))
+    for name in parts:
+        cls = ALGORITHM_REGISTRY.get(name)
+        if cls is None:
+            raise ValueError(f"Unknown algorithm {name!r}. Valid: {valid}")
+        out.append(cls)
+    return out
+
 
 # ==========================================
 # MULTIPROCESSING WORKER LOGIC
@@ -714,21 +746,178 @@ class BenchmarkRunner:
         print(f"Files saved to: {self.run_dir}/")
 
 
-if __name__ == "__main__":
-    MY_RUN_NAME = "MxbaeStarGC_LE_V2"  # STR if "" or None will use time stmp.
-    MY_SCENARIO_LIST_FILE = r"tests\my_scenarios.csv"  # Relative to project root
-    runner = BenchmarkRunner(
-        algorithms=[MxbaeStarGC_LE_V2],
-        map_types=["random"],                 # "City","dao","maze","random","room","starcraft","warframe"
-        maps_per_type=2,                     # int
-        map_selection_mode="list",          # "sequential", "random","list"
-        scenario_step=10,                     # int or None
-        list_file=MY_SCENARIO_LIST_FILE,
-        max_scenarios_per_map=2,             # int
-        min_cost_threshold=150,               # int min 0
-        num_cores=2,                          # int min 1
-        timeout_seconds=300,                  # int
-        run_name=MY_RUN_NAME                  # STR if "" or None will use time stmp.
+def build_parser() -> argparse.ArgumentParser:
+    epilog = (
+        "Run with the shell working directory set to the repository root so imports "
+        "and relative paths (e.g. tests/...) resolve correctly.\n\n"
+        "Examples:\n"
+        "  python core/benchmark.py list --list-file tests/my_scenarios.csv --algorithms MxbaeStarGC_LE_V2\n"
+        "  python core/benchmark.py discover --map-types random --maps-per-type 2 --order random "
+        "--algorithms MxbaeStarGC_LE_V2,MxaStar --scenario-step 10 --max-scenarios-per-map 5"
+    )
+    parser = argparse.ArgumentParser(
+        description="Multiprocess pathfinding benchmarks (BenchmarkRunner).",
+        epilog=epilog,
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
+    common = argparse.ArgumentParser(add_help=False)
+    algo_help = "Comma-separated names: " + ", ".join(sorted(ALGORITHM_REGISTRY))
+    common.add_argument(
+        "--algorithms",
+        default="MxbaeStarGC_LE_V2",
+        metavar="NAMES",
+        help=f"{algo_help} (default: %(default)s)",
+    )
+    common.add_argument(
+        "--cores",
+        type=int,
+        default=2,
+        dest="num_cores",
+        metavar="N",
+        help="Worker processes (default: %(default)s)",
+    )
+    common.add_argument(
+        "--timeout",
+        type=int,
+        default=300,
+        dest="timeout_seconds",
+        metavar="SEC",
+        help="Per-algorithm wall-clock cap in seconds (default: %(default)s)",
+    )
+    common.add_argument(
+        "--run-name",
+        default="",
+        dest="run_name",
+        help="Output folder under tests/; omit or empty for timestamp-based name (default: empty)",
     )
 
-    runner.execute()
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    p_list = sub.add_parser(
+        "list",
+        parents=[common],
+        help="Run scenarios from a CSV (map_file, start, goal columns).",
+    )
+    p_list.add_argument(
+        "--list-file",
+        required=True,
+        help="CSV path relative to repo root or absolute.",
+    )
+
+    p_disc = sub.add_parser(
+        "discover",
+        parents=[common],
+        help="Scan maps/<type>/ for .map/.3dmap and matching .scen files.",
+    )
+    p_disc.add_argument(
+        "--map-types",
+        nargs="+",
+        required=True,
+        metavar="TYPE",
+        help="Subfolders under maps/, e.g. random dao maze room",
+    )
+    p_disc.add_argument(
+        "--maps-per-type",
+        type=int,
+        required=True,
+        metavar="N",
+        help="Number of map files to use per map type.",
+    )
+    p_disc.add_argument(
+        "--order",
+        choices=("sequential", "random"),
+        required=True,
+        help="Order for selecting map files within each type.",
+    )
+    p_disc.add_argument(
+        "--scenario-step",
+        type=int,
+        default=50,
+        help="Use every Nth scenario from each scenario file (default: %(default)s)",
+    )
+    p_disc.add_argument(
+        "--max-scenarios-per-map",
+        type=int,
+        default=None,
+        metavar="N",
+        help="Optional cap after stepping (default: no cap)",
+    )
+    p_disc.add_argument(
+        "--min-cost-threshold",
+        type=float,
+        default=0.0,
+        metavar="COST",
+        help="Skip scenarios with optimal cost below this (default: %(default)s)",
+    )
+
+    return parser
+
+
+def main(argv: Optional[List[str]] = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+
+    try:
+        algorithms = resolve_algorithm_names(args.algorithms)
+    except ValueError as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 2
+
+    if args.num_cores < 1:
+        print("error: --cores must be >= 1", file=sys.stderr)
+        return 2
+    if args.timeout_seconds < 1:
+        print("error: --timeout must be >= 1", file=sys.stderr)
+        return 2
+
+    try:
+        if args.command == "list":
+            runner = BenchmarkRunner(
+                algorithms=algorithms,
+                map_types=[],
+                maps_per_type=0,
+                map_selection_mode="list",
+                list_file=args.list_file,
+                scenario_step=50,
+                max_scenarios_per_map=None,
+                min_cost_threshold=0.0,
+                num_cores=args.num_cores,
+                timeout_seconds=args.timeout_seconds,
+                run_name=args.run_name,
+            )
+        elif args.command == "discover":
+            if args.maps_per_type < 1:
+                print("error: --maps-per-type must be >= 1", file=sys.stderr)
+                return 2
+            runner = BenchmarkRunner(
+                algorithms=algorithms,
+                map_types=args.map_types,
+                maps_per_type=args.maps_per_type,
+                map_selection_mode=args.order,
+                list_file="",
+                scenario_step=args.scenario_step,
+                max_scenarios_per_map=args.max_scenarios_per_map,
+                min_cost_threshold=args.min_cost_threshold,
+                num_cores=args.num_cores,
+                timeout_seconds=args.timeout_seconds,
+                run_name=args.run_name,
+            )
+        else:
+            print(f"error: unknown command {args.command!r}", file=sys.stderr)
+            return 2
+
+        runner.execute()
+    except (ValueError, FileNotFoundError) as e:
+        print(f"error: {e}", file=sys.stderr)
+        return 1
+    except KeyboardInterrupt:
+        print("\nInterrupted.", file=sys.stderr)
+        return 130
+
+    return 0
+
+
+# Examples (programmatic):
+#   BenchmarkRunner(algorithms=[MxbaeStarGC_LE_V2], map_selection_mode="list", list_file="tests/my_scenarios.csv", ...)
+if __name__ == "__main__":
+    raise SystemExit(main())

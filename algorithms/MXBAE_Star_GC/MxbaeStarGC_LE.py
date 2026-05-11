@@ -172,26 +172,37 @@ class MxbaeStarGC_LE(MxbaeStarGC):
         self.vg.generation_iteration = self.last_iteration_b
         self.add_to_open_dir(self.vg, direction=1)
 
+        # Initial state yield: shows vs/vg in their open lists before any EXP
+        if self.visualize:
+            yield {
+                'current_node': None,
+                'path': None
+            }
+
         while not self.open_f.is_empty() and not self.open_b.is_empty():
 
             vn = self.get_next_expansion_node()
-
-            if self.visualize:
-                yield {
-                    'current_node': vn,
-                    'path': None
-                }
 
             if vn is None:
                 break
 
             if self.is_wall(vn.position):
                 self.add_to_close_dir(vn, self.direction, is_expended=False)
+                if self.visualize:
+                    yield {
+                        'current_node': vn,
+                        'path': None
+                    }
                 continue
 
             curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
 
             if vn.position in opp_closed:
+                if self.visualize:
+                    yield {
+                        'current_node': vn,
+                        'path': None
+                    }
                 continue
 
             self.add_to_close_dir(vn, self.direction)
@@ -216,6 +227,13 @@ class MxbaeStarGC_LE(MxbaeStarGC):
 
                 self.check_collision(neighbor, opp_open, opp_closed)
                 self.add_to_open_dir(neighbor, self.direction)
+
+            # Yield AFTER full expansion: pop + all neighbors visible in one step
+            if self.visualize:
+                yield {
+                    'current_node': vn,
+                    'path': None
+                }
 
         if self.meeting_node is not None:
             final_path = self.merge_paths()

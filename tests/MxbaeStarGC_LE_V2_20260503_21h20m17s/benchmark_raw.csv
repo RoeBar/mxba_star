@@ -1,5 +1,0 @@
-map_type,instance,algorithm,map,start,goal,time,cost,start_h,generated,expanded,expanded_forward,expanded_backward,walls_added,sensing,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,optimal_cost_expected,status,Error_Note
-random,1,MxbaeStarGC_LE_V2,random512-35-9.map,114_35,124_149,52.10822,168,124,2071,1000,525,475,522,1523,3651,6321786,5467615,406466,257,168,SUCCESS,
-random,2,MxbaeStarGC_LE_V2,random512-15-6.map,324_57,485_56,3.91713,176,162,1229,491,238,253,75,568,1458,717412,425647,61845,238,176,SUCCESS,
-random,3,MxbaeStarGC_LE_V2,random512-15-8.map,308_170,150_186,13.6448,186,174,2572,1376,914,462,210,1587,2809,1968309,1392808,216601,407,184,SUBOPTIMAL_ERROR,"ERROR: Expected true A* cost 184, found 186."
-random,4,MxbaeStarGC_LE_V2,random512-25-8.map,257_147,240_285,21.77033,173,155,1722,728,356,372,228,957,2431,2765432,2263735,161425,316,171,SUBOPTIMAL_ERROR,"ERROR: Expected true A* cost 171, found 173."
