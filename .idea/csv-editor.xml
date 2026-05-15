@@ -10,6 +10,13 @@
             </Attribute>
           </value>
         </entry>
+        <entry key="\tests\run_20260509_15h11m29s\benchmark_raw.csv">
+          <value>
+            <Attribute>
+              <option name="separator" value="," />
+            </Attribute>
+          </value>
+        </entry>
       </map>
     </option>
   </component>

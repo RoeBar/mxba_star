@@ -5,34 +5,10 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/csv-editor.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/csv-editor.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/mxbae_star02.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mxbae_star02.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE_V2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE_V2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_LE_not_working.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star_GC/MxbaeStarGC_V2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h06m58s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h06m58s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h20m17s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h20m17s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h34m21s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_20h34m21s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h07m00s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h07m00s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h12m55s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h12m55s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h20m17s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h20m17s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h30m00s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/MxbaeStarGC_LE_V2_20260503_21h30m00s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/my_scenarios.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record_results/MxbaeStarGC_vs_MxaStar/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record_results/MxbaeStarGC_vs_MxaStar/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record_results/test if LE and GC is optimal/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record_results/test if LE and GC is optimal/benchmark_summary.txt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -59,7 +35,7 @@
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/RoeBar/mxbae_star02.git&quot;,
-    &quot;accountId&quot;: &quot;b14ddd88-ac7a-4d83-9fe3-cd4040ea6374&quot;
+    &quot;accountId&quot;: &quot;0ee9a55e-527d-48aa-8180-09efe348bac5&quot;
   }
 }</component>
   <component name="McpProjectServerCommands">
@@ -77,30 +53,30 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Python.  benchmark_list.executor&quot;: &quot;Run&quot;,
-    &quot;Python.1111.executor&quot;: &quot;Run&quot;,
-    &quot;Python.MxbaeStar.executor&quot;: &quot;Run&quot;,
-    &quot;Python.Open_list.executor&quot;: &quot;Run&quot;,
-    &quot;Python.benchmark (1).executor&quot;: &quot;Run&quot;,
-    &quot;Python.benchmark.executor&quot;: &quot;Run&quot;,
-    &quot;Python.benchmark_random_big.executor&quot;: &quot;Run&quot;,
-    &quot;Python.benchmark_random_small.executor&quot;: &quot;Run&quot;,
-    &quot;Python.main.executor&quot;: &quot;Run&quot;,
-    &quot;Python.scen_converter.executor&quot;: &quot;Run&quot;,
-    &quot;Python.visualization_runner.executor&quot;: &quot;Run&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;datagrid.heatmap.switchedByDefault&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Roe/OneDrive/Desktop/Final degree project/mxbae_star02&quot;,
-    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Python.  benchmark_list.executor": "Run",
+    "Python.1111.executor": "Run",
+    "Python.MxbaeStar.executor": "Run",
+    "Python.Open_list.executor": "Run",
+    "Python.benchmark (1).executor": "Run",
+    "Python.benchmark.executor": "Run",
+    "Python.benchmark_random_big.executor": "Run",
+    "Python.benchmark_random_small.executor": "Run",
+    "Python.main.executor": "Run",
+    "Python.scen_converter.executor": "Run",
+    "Python.visualization_runner.executor": "Run",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "datagrid.heatmap.switchedByDefault": "false",
+    "git-widget-placeholder": "main",
+    "last_opened_file_path": "C:/Users/roe23/Desktop/song sorting agent",
+    "run.code.analysis.last.selected.profile": "pProject Default",
+    "settings.editor.selected.configurable": "com.intellij.pycharm.community.ide.impl.configuration.PythonContentEntriesConfigurable"
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms\new_MXBAE_Star" />
@@ -114,7 +90,7 @@
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.main">
+  <component name="RunManager" selected="Python.  benchmark_list">
     <configuration name="  benchmark_list" type="PythonConfigurationType" factoryName="Python">
       <module name="mxbae_star02" />
       <option name="ENV_FILES" value="" />
@@ -124,14 +100,13 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="SDK_NAME" value="Python 3.10 (pythonProject)" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\roe23\Desktop\mxbae_star02\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
-      <option name="PARAMETERS" value="list --list-file tests\my_scenarios.csv --algorithms MxbaeStarGC_V2 --cores 4 --run-name benchmark_list" />
+      <option name="PARAMETERS" value="list --list-file tests\my_scenarios.csv --algorithms MxbaeStarGC --cores 4 --run-name benchmark_list" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -148,12 +123,10 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
       <option name="PARAMETERS" value="discover --map-types random dao maze room --maps-per-type 20 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_general_big" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -172,12 +145,10 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
       <option name="PARAMETERS" value="discover --map-types random dao maze room --maps-per-type 4 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_general_small" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -196,12 +167,10 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
       <option name="PARAMETERS" value="discover --map-types random --maps-per-type 70 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_random_big" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -220,12 +189,10 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
       <option name="PARAMETERS" value="discover --map-types random --maps-per-type 4 --order random --algorithms MxaStar --scenario-step 8 --max-scenarios-per-map 8 --min-cost-threshold 150 --cores 4 --timeout 300 --run-name benchmark_random_small" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -248,7 +215,6 @@
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
-      <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/main.py" />
       <option name="PARAMETERS" value="" />
       <option name="SHOW_COMMAND_LINE" value="false" />
@@ -271,13 +237,6 @@
         <item itemvalue="Python.main" />
       </list>
     </recent_temporary>
-  </component>
-  <component name="SharedIndexes">
-    <attachedChunks>
-      <set>
-        <option value="bundled-python-sdk-f2b7a9f6281b-6e1f45a539f7-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-253.29346.142" />
-      </set>
-    </attachedChunks>
   </component>
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
