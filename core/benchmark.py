@@ -19,7 +19,6 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
-from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE import MxbaeStarGC_LE
 
 from core.data_structures.Node import Node
 from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
@@ -30,9 +29,7 @@ from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
-from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE_V2 import MxbaeStarGC_LE_V2
-from algorithms.MXBAE_Star_GC.MxbaeStarGC_V2 import MxbaeStarGC_V2
+from algorithms.MXBAE_Star.MxbaeMG import MxbaeMG
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
@@ -44,15 +41,12 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
     "MxbaeStarLE": MxbaeStarLE,
-    "MxbaeStarGC": MxbaeStarGC,
-    "MxbaeStarGC_LE": MxbaeStarGC_LE,
-    "MxbaeStarGC_LE_V2": MxbaeStarGC_LE_V2,
-    "MxbaeStarGC_V2": MxbaeStarGC_V2,
+    "MxbaeMG": MxbaeMG,
 }
 
 
 def resolve_algorithm_names(names_csv: str) -> List[Type[Any]]:
-    """Comma-separated registry keys (e.g. MxaStar,MxbaeStarGC_LE_V2)."""
+    """Comma-separated registry keys (e.g. MxaStar,MxbaeStarLE)."""
     parts = [p.strip() for p in names_csv.split(",") if p.strip()]
     if not parts:
         raise ValueError("--algorithms must list at least one name.")
@@ -751,9 +745,9 @@ def build_parser() -> argparse.ArgumentParser:
         "Run with the shell working directory set to the repository root so imports "
         "and relative paths (e.g. tests/...) resolve correctly.\n\n"
         "Examples:\n"
-        "  python core/benchmark.py list --list-file tests/my_scenarios.csv --algorithms MxbaeStarGC_LE_V2\n"
+        "  python core/benchmark.py list --list-file tests/my_scenarios.csv --algorithms MxbaeStarLE\n"
         "  python core/benchmark.py discover --map-types random --maps-per-type 2 --order random "
-        "--algorithms MxbaeStarGC_LE_V2,MxaStar --scenario-step 10 --max-scenarios-per-map 5"
+        "--algorithms MxbaeStarLE,MxaStar --scenario-step 10 --max-scenarios-per-map 5"
     )
     parser = argparse.ArgumentParser(
         description="Multiprocess pathfinding benchmarks (BenchmarkRunner).",
@@ -764,7 +758,7 @@ def build_parser() -> argparse.ArgumentParser:
     algo_help = "Comma-separated names: " + ", ".join(sorted(ALGORITHM_REGISTRY))
     common.add_argument(
         "--algorithms",
-        default="MxbaeStarGC_LE_V2",
+        default="MxbaeStarLE",
         metavar="NAMES",
         help=f"{algo_help} (default: %(default)s)",
     )
@@ -918,6 +912,6 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 # Examples (programmatic):
-#   BenchmarkRunner(algorithms=[MxbaeStarGC_LE_V2], map_selection_mode="list", list_file="tests/my_scenarios.csv", ...)
+#   BenchmarkRunner(algorithms=[MxbaeStarLE], map_selection_mode="list", list_file="tests/my_scenarios.csv", ...)
 if __name__ == "__main__":
     raise SystemExit(main())

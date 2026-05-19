@@ -14,7 +14,7 @@ class Node:
         self.f = None  # f = g + h (Total estimated cost)
         self.g = None  # g = Cost from start node to this node
         self.h = None  # h = Heuristic cost estimate from this node to goal
-
+        self.frontier_gap = None # min distance
         self.md = None          # md = (Manhattan Distance, Min(dx, dy,dz), Max(dx, dy,dz))
         self.generation_iteration = generation_iteration
 
@@ -29,6 +29,10 @@ class Node:
 
         if self.h != other.h:
             return self.h < other.h
+
+        if self.frontier_gap is not None and other.frontier_gap is not None:
+            if self.frontier_gap != other.frontier_gap:
+                return self.frontier_gap < other.frontier_gap
 
         if self.md[2] != other.md[2]:
             return self.md[2] < other.md[2]

@@ -1,6 +1,6 @@
+import importlib
 import os
 
-from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE_V2 import MxbaeStarGC_LE_V2
 # Runners
 from gui.visualization_runner import VisualizationRunner
 from gui.debug_visualization_runner import DebuggerVisualizationRunner
@@ -13,12 +13,15 @@ from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star_GC.MxbaeStarGC import MxbaeStarGC
-from algorithms.MXBAE_Star_GC.MxbaeStarGC_V2 import MxbaeStarGC_V2
-from algorithms.MXBAE_Star_GC.MxbaeStarGC_LE import MxbaeStarGC_LE
+from algorithms.MXBAE_Star.MxbaeMG import MxbaeMG
+from algorithms.MXBAE_Star.MxbaeMG import MxbaeMGFullOpen
 from algorithms.AStar import AStar
 
-algorithm_class = MxbaeStarGC
+_mxbae_est_mod = importlib.import_module("algorithms.MXBAE_Star.MXBAE-Est")
+MXBAE_Est = _mxbae_est_mod.MXBAE_Est
+MXBAE_EstFullOpen = _mxbae_est_mod.MXBAE_EstFullOpen
+
+algorithm_class = MxbaeMG
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -69,10 +72,13 @@ algorithm_class = MxbaeStarGC
 # start_pos =(4,407) # optimal 194
 # goal_pos =(140,385)
 
-map_file = r"maps/random/random_map/random512-20-8.map" # optimal 197
-start_pos = (416, 507) # open return (401,457) but need (405,460) # when (405, 461) expand , (405, 460) not go to open.
-goal_pos = (377, 353)  # in close see (401, 457) but return (405, 463)
+# map_file = r"maps/random/random_map/random512-20-8.map" # optimal 197
+# start_pos = (416, 507) # open return (401,457) but need (405,460) # when (405, 461) expand , (405, 460) not go to open.
+# goal_pos = (377, 353)  # in close see (401, 457) but return (405, 463)
 
+map_file= r"maps/random/random_map/random512-35-3.map"
+start_pos= (386,281)
+goal_pos=(397,397)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
@@ -108,7 +114,7 @@ def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStarLE]
+    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStarLE, MxbaeMG, MXBAE_Est]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)

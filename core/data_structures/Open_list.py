@@ -1,6 +1,7 @@
 from core.data_structures import Node
 from core.data_structures.my_heap import MinHeap
-from typing import Dict,Tuple,Optional
+from typing import Dict, List, Tuple, Optional
+import copy
 class Open_list:
     def __init__(self,name:str="Open_List"):
         self.name = name
@@ -65,3 +66,27 @@ class Open_list:
     def get(self,position:Tuple[int,int])->Node:
         """Returns the Node object if it exists, O(1)."""
         return self._hash.get(position)
+
+    def get_min_f_nodes(self):
+        """
+        Returns a list of shallow copies of all nodes possessing the minimum f-value
+        currently present in the open list.
+        """
+        if self.is_empty():
+            return []
+
+        min_f = self.peek().f
+        min_nodes = []
+
+        for node in self._hash.values():
+            if node.f == min_f:
+                min_nodes.append(copy.copy(node))
+
+        return min_nodes
+
+    def get_all_nodes(self) -> List[Node]:
+        """Return shallow copies of every live node in the open list."""
+        if self.is_empty():
+            return []
+
+        return [copy.copy(node) for node in self._hash.values()]
