@@ -288,7 +288,7 @@ class BenchmarkRunner:
         if self.map_selection_mode == "list" and not self.list_file:
             raise ValueError("list_file is required when map_selection_mode='list'")
 
-        base_tests_dir = os.path.join(PROJECT_ROOT, "tests")
+        base_tests_dir = os.path.join(PROJECT_ROOT, "tests", "benchmark_runs")
 
         if not run_name:
             folder_name = "run_" + datetime.datetime.now().strftime("%Y%m%d_%Hh%Mm%Ss")
@@ -782,7 +782,7 @@ def build_parser() -> argparse.ArgumentParser:
         "--run-name",
         default="",
         dest="run_name",
-        help="Output folder under tests/; omit or empty for timestamp-based name (default: empty)",
+        help="Output folder under tests/benchmark_runs/; omit or empty for timestamp-based name (default: empty)",
     )
 
     sub = parser.add_subparsers(dest="command", required=True)
