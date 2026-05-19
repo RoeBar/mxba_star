@@ -1,0 +1,10 @@
+# Virtual environments
+.venv/
+.venv-pypy/
+
+# Bytecode
+__pycache__/
+*.py[cod]
+
+# IDE
+.idea/workspace.xml

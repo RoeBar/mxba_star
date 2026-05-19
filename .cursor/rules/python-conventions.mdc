@@ -36,6 +36,6 @@ Annotate function signatures, especially for public/override methods.
 
 ## General
 
-- Python 3.13+ target
+- Python 3.11+ target (CPython default; PyPy 3.11 for headless benchmarks)
 - Use generators (`yield`) for search methods that need visualization support
 - Track `sensing_counter` whenever querying grid cells for obstacle status
