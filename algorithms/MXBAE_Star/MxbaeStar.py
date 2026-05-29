@@ -23,7 +23,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         self.latest_oracle_path = []
         self.dimensions = dimensions
 
-    def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
+    def check_collision(self, node: Node, other_closed: dict) -> bool:
         """
         Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
         Open-list g-values are tentative and can cause premature UP <= LB termination.
@@ -102,16 +102,16 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         if len(self.wall_list) == 0:
             return self.base_h_func_min_max(v1.position, v2.position)[0]
 
-        # if self.direction == 0:
-        #     target_pos, cache = self.goal_pos, self.cache_f
-        # else:
-        #     target_pos, cache = self.start_pos, self.cache_b
-        #
-        # if v1.position in cache and \
-        #         cache[v1.position][0] == len(self.wall_list) and \
-        #         cache[v1.position][1] > 0 and \
-        #         cache[v1.position][1] != math.inf:
-        #     return cache[v1.position][1]
+        if self.direction == 0:
+            target_pos, cache = self.goal_pos, self.cache_f
+        else:
+            target_pos, cache = self.start_pos, self.cache_b
+
+        if v1.position in cache and \
+                cache[v1.position][0] == len(self.wall_list) and \
+                cache[v1.position][1] > 0 and \
+                cache[v1.position][1] != math.inf:
+            return cache[v1.position][1]
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         next_best_node = curr_open.peek()
@@ -261,7 +261,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             if existing_in_closed and neighbor.g >= existing_in_closed.g:
                 continue
 
-            self.check_collision(neighbor, opp_open, opp_closed)
+            self.check_collision(neighbor, opp_closed)
             self.add_to_open_dir(neighbor, direction)
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
@@ -299,7 +299,6 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             if self.UP <= self.LB:
                 break
             vn = self.get_next_expansion_node()
-            # If vn is None, it means
             if vn is None:
                 break
             # 5. Expand Node

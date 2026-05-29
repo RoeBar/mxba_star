@@ -1,4 +1,3 @@
-import importlib
 import os
 
 # Runners
@@ -9,17 +8,16 @@ from core.fast_runner import FastRunner
 from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
 
 # Algorithms
+# A*
+from algorithms.AStar import AStar
+#MXA
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
+#MXBAE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MxbaeMG import MxbaeMG
-from algorithms.MXBAE_Star.MxbaeMG import MxbaeMGFullOpen
-from algorithms.AStar import AStar
-
-_mxbae_est_mod = importlib.import_module("algorithms.MXBAE_Star.MXBAE-Est")
-MXBAE_Est = _mxbae_est_mod.MXBAE_Est
-MXBAE_EstFullOpen = _mxbae_est_mod.MXBAE_EstFullOpen
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
+from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 
 algorithm_class = MxbaeMG
 
@@ -44,10 +42,6 @@ algorithm_class = MxbaeMG
 # start_pos = (45, 117)
 # goal_pos = (74, 143)
 
-# map_file = r"maps/random/random_map/random512-25-8.map"
-# start_pos = (257,147) # optimal 171
-# goal_pos = (240,285)
-
 # map_file =r"maps/random/random_map/random512-35-4.map"
 # start_pos = (374, 72) # optimal 297
 # goal_pos = (297, 23)
@@ -68,17 +62,25 @@ algorithm_class = MxbaeMG
 # start_pos = (410,314) # optimal 167
 # goal_pos = (443,188)
 
-# map_file = r"maps/random/random_map/random512-30-1.map"
-# start_pos =(4,407) # optimal 194
-# goal_pos =(140,385)
+# map_file= r"maps/random/random_map/random512-35-3.map"
+# start_pos= (386,281) # optimal 171
+# goal_pos=(397,397)
+
 
 # map_file = r"maps/random/random_map/random512-20-8.map" # optimal 197
 # start_pos = (416, 507) # open return (401,457) but need (405,460) # when (405, 461) expand , (405, 460) not go to open.
 # goal_pos = (377, 353)  # in close see (401, 457) but return (405, 463)
 
-map_file= r"maps/random/random_map/random512-35-3.map"
-start_pos= (386,281)
-goal_pos=(397,397)
+# MxbaeMG not optimal.
+map_file = r"maps/random/random_map/random512-30-1.map"
+start_pos =(4,407) # optimal 194
+goal_pos =(140,385)
+
+# MxbaeMgLE not optimal.
+# map_file = r"maps/random/random_map/random512-25-8.map"
+# start_pos = (257,147) # optimal 171
+# goal_pos = (240,285)
+
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
@@ -114,7 +116,7 @@ def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStarLE, MxbaeMG, MXBAE_Est]
+    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeMG, MxbaeMgLE, MxbaeLL2]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
@@ -124,7 +126,7 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    run_debug_mode()
+    # run_debug_mode()
     # run_gui_mode()
-    # run_fast_single()
+    run_fast_single()
     # run_fast_batch()

@@ -1,22 +1,12 @@
 import math
-from typing import List, Optional, Tuple
+from typing import Optional, Tuple
 
+from algorithms.MXBAE_Star.MXBAE_MG.manhattan_gap import get_min_manhattan_gap
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from core.data_structures.Node import Node
 
 
-def _min_l1_to_nodes(v1: Node, opp_nodes: List[Node]) -> Optional[int]:
-    """Minimum L1 distance from ``v1`` to any node in ``opp_nodes`` (empty → ``None``)."""
-    if not opp_nodes:
-        return None
-    p0 = v1.position
-    return min(
-        sum(abs(a - b) for a, b in zip(p0, n.position))
-        for n in opp_nodes
-    )
-
-
-class MXBAE_Est(MxbaeStar):
+class MxbaeMG(MxbaeStar):
     def __init__(
         self,
         grid,
@@ -32,6 +22,17 @@ class MXBAE_Est(MxbaeStar):
         if len(self.wall_list) == 0:
             h_val = self.base_h_func_min_max(v1.position, v2.position)[0]
         else:
+            # if self.direction == 0:
+            #     target_pos, cache = self.goal_pos, self.cache_f
+            # else:
+            #     target_pos, cache = self.start_pos, self.cache_b
+            #
+            # if v1.position in cache and \
+            #         cache[v1.position][0] == len(self.wall_list) and \
+            #         cache[v1.position][1] > 0 and \
+            #         cache[v1.position][1] != math.inf:
+            #     return cache[v1.position][1]
+
             curr_open, _, _, _ = self.get_lists(self.direction)
             next_best_node = curr_open.peek()
             pruning_bound = next_best_node.f if next_best_node is not None else math.inf
@@ -43,6 +44,8 @@ class MXBAE_Est(MxbaeStar):
             self.local_expanded += oracle.nodes_expanded
             self.local_walls += len(oracle.wall_list)
 
+            # # Cache the result
+            # cache[v1.position] = (len(self.wall_list), path_len)
             if len(path) >= 2:
                 self.latest_oracle_path = path
             elif path_len == math.inf:
@@ -57,31 +60,8 @@ class MXBAE_Est(MxbaeStar):
             opp_gap_nodes = opp_open.get_all_nodes()
         else:
             opp_gap_nodes = opp_open.get_min_f_nodes()
-
-        if not opp_gap_nodes:
-            return h_val, None
-
-        if len(self.wall_list) == 0:
-            min_exact_gap = _min_l1_to_nodes(v1, opp_gap_nodes)
-            return h_val, min_exact_gap
-
-        min_exact_gap = math.inf
-        for target in opp_gap_nodes:
-            if target.position == v1.position:
-                cand = 0.0
-            else:
-                gap_oracle = self.get_low_level()
-                cand, _ = gap_oracle.search_point_to_point(v1, target, v1.g)
-                self.local_generated += gap_oracle.nodes_generated
-                self.local_expanded += gap_oracle.nodes_expanded
-                self.local_walls += len(gap_oracle.wall_list)
-
-            if cand < math.inf and cand < min_exact_gap:
-                min_exact_gap = cand
-
-        if min_exact_gap == math.inf:
-            return h_val, None
-        return h_val, int(min_exact_gap)
+        manhattan_gap = get_min_manhattan_gap(v1, opp_gap_nodes)
+        return h_val, manhattan_gap
 
     def get_next_expansion_node(self) -> Node | None:
         """
@@ -193,10 +173,10 @@ class MXBAE_Est(MxbaeStar):
             if existing_in_closed and neighbor.g >= existing_in_closed.g:
                 continue
 
-            self.check_collision(neighbor, opp_open, opp_closed)
+            self.check_collision(neighbor, opp_closed)
             self.add_to_open_dir(neighbor, direction)
 
 
-class MXBAE_EstFullOpen(MXBAE_Est):
+class MxbaeMGFullOpen(MxbaeMG):
     def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
         super().__init__(grid, start_pos, goal_pos, dimensions, opposing_gap_use_full_open=True)

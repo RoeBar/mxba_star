@@ -28,8 +28,9 @@ from core.scen_parser import ScenParser
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MxbaeMG import MxbaeMG
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
+from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
@@ -40,13 +41,15 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStar": MxaStar,
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
-    "MxbaeStarLE": MxbaeStarLE,
     "MxbaeMG": MxbaeMG,
+    "MxbaeMgLE": MxbaeMgLE,
+    "MxbaeMGFullOpenLE": MxbaeMGFullOpenLE,
+    "MxbaeLL2": MxbaeLL2,
 }
 
 
 def resolve_algorithm_names(names_csv: str) -> List[Type[Any]]:
-    """Comma-separated registry keys (e.g. MxaStar,MxbaeStarLE)."""
+    """Comma-separated registry keys (e.g. MxaStar,MxbaeMG)."""
     parts = [p.strip() for p in names_csv.split(",") if p.strip()]
     if not parts:
         raise ValueError("--algorithms must list at least one name.")
@@ -745,9 +748,9 @@ def build_parser() -> argparse.ArgumentParser:
         "Run with the shell working directory set to the repository root so imports "
         "and relative paths (e.g. tests/...) resolve correctly.\n\n"
         "Examples:\n"
-        "  python core/benchmark.py list --list-file tests/my_scenarios.csv --algorithms MxbaeStarLE\n"
+        "  python core/benchmark.py list --list-file tests/my_scenarios.csv --algorithms MxbaeMG\n"
         "  python core/benchmark.py discover --map-types random --maps-per-type 2 --order random "
-        "--algorithms MxbaeStarLE,MxaStar --scenario-step 10 --max-scenarios-per-map 5"
+        "--algorithms MxbaeMG,MxaStar --scenario-step 10 --max-scenarios-per-map 5"
     )
     parser = argparse.ArgumentParser(
         description="Multiprocess pathfinding benchmarks (BenchmarkRunner).",
@@ -758,7 +761,7 @@ def build_parser() -> argparse.ArgumentParser:
     algo_help = "Comma-separated names: " + ", ".join(sorted(ALGORITHM_REGISTRY))
     common.add_argument(
         "--algorithms",
-        default="MxbaeStarLE",
+        default="MxbaeMG",
         metavar="NAMES",
         help=f"{algo_help} (default: %(default)s)",
     )
@@ -912,6 +915,6 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 # Examples (programmatic):
-#   BenchmarkRunner(algorithms=[MxbaeStarLE], map_selection_mode="list", list_file="tests/my_scenarios.csv", ...)
+#   BenchmarkRunner(algorithms=[MxbaeMG], map_selection_mode="list", list_file="tests/my_scenarios.csv", ...)
 if __name__ == "__main__":
     raise SystemExit(main())

@@ -208,7 +208,7 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         # 4. Combine
         return path_f + path_b
 
-    def check_collision(self, node: Node, other_open: Open_list, other_closed: Dict[tuple, Node]) -> bool:
+    def check_collision(self, node: Node, other_closed: Dict[tuple, Node]) -> bool:
         raise NotImplementedError("Subclasses must implement check_collision.")
 
     def decide_direction(self) -> int:

@@ -56,7 +56,7 @@ class LowLevelMxbaeStar(AStar):
             self.add_to_close(vn)
 
             opp_node = self.opp_open.get(vn.position)
-
+            # opp_node = self.opp_closed.get(vn.position)
             if opp_node:
                 heuristic_price = vn.g + opp_node.g
                 return float(heuristic_price), self.reconstruct_path(vn)
@@ -76,9 +76,9 @@ class LowLevelMxbaeStar(AStar):
                     elif self.open_list.is_open(neighbor) and self.open_list.get(neighbor.position).g > vn.g + 1:
                         neighbor.h = self.base_h_func_min_max(neighbor.position, vg.position)[0]
                         self.add_to_open(neighbor)
-                    elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g + 1:
-                        print("Error: Reopening closed node")
-                        raise Exception("reopen")
+                    # elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g + 1:
+                    #     print("Error: Reopening closed node")
+                    #     raise Exception("reopen")
         return math.inf, []
 
     def base_h_func_min_max(self, p1: Tuple, p2: Tuple) -> Tuple[int, int, int]:

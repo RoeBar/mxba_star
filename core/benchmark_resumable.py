@@ -1,7 +1,6 @@
 import argparse
 import csv
 import datetime
-import importlib
 import os
 import sys
 import time
@@ -28,13 +27,10 @@ from core.scen_parser import ScenParser
 
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
-from algorithms.MXBAE_Star.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-
-_mxbae_est_mod = importlib.import_module("algorithms.MXBAE_Star.MXBAE-Est")
-MXBAE_Est = _mxbae_est_mod.MXBAE_Est
-MXBAE_EstFullOpen = _mxbae_est_mod.MXBAE_EstFullOpen
+from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 
 # CLI: name -> class (used by --algorithms)
 ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
@@ -42,11 +38,11 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStar": MxaStar,
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
-    "MxbaeStarLE": MxbaeStarLE,
     "MxbaeMG": MxbaeMG,
     "MxbaeMGFullOpen": MxbaeMGFullOpen,
-    "MXBAE_Est": MXBAE_Est,
-    "MXBAE_EstFullOpen": MXBAE_EstFullOpen,
+    "MxbaeMgLE": MxbaeMgLE,
+    "MxbaeMGFullOpenLE": MxbaeMGFullOpenLE,
+    "MxbaeLL2": MxbaeLL2,
 }
 
 CSV_HEADERS = [
@@ -67,7 +63,7 @@ _FLOAT_CSV_FIELDS = {'time'}
 
 
 def resolve_algorithm_names(names_csv: str) -> List[Type[Any]]:
-    """Comma-separated registry keys (e.g. MxaStar,MxbaeStarLE)."""
+    """Comma-separated registry keys (e.g. MxaStar,MxbaeMG)."""
     parts = [p.strip() for p in names_csv.split(",") if p.strip()]
     if not parts:
         raise ValueError("--algorithms must list at least one name.")
@@ -800,7 +796,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--algorithms",
-        default="MxbaeStarLE",
+        default="MxbaeMG",
         metavar="NAMES",
         help=f"{algo_help} (default: %(default)s)",
     )
