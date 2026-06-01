@@ -5,23 +5,13 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/mxbae_star02.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mxbae_star02.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE-Est.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeMG.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStarLE.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/manhattan_gap.py" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark_resumable.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark_resumable.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/high_level_node_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/high_level_node_ll2.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_mxbae_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_mxbae_ll2.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_node_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_node_ll2.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/mxbae_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/mxbae_ll2.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/run_benchmark.ps1" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_benchmark.ps1" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/run_benchmark_resumable_pypy.ps1" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_benchmark_resumable_pypy.ps1" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/scenarios_room_min100_max220_5m_30s.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/scenarios_room_min100_max220_5m_30s.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

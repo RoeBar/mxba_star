@@ -19,7 +19,7 @@ from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 
-algorithm_class = MxbaeMG
+algorithm_class = MxbaeLL2
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -126,7 +126,7 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    # run_debug_mode()
+    run_debug_mode()
     # run_gui_mode()
-    run_fast_single()
+    # run_fast_single()
     # run_fast_batch()

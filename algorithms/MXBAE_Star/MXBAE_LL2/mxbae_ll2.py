@@ -54,12 +54,13 @@ class MxbaeLL2(MxbaeStar):
         return neighbors
 
     def get_low_level(self):
-        curr_open, curr_closed, _, opp_closed = self.get_lists(self.direction)
+        curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list
         return LowLevelMxbaeLL2(
             self.grid,
             obstacles,
             curr_open,
+            opp_open,
             opp_closed,
             self.dimensions,
         )

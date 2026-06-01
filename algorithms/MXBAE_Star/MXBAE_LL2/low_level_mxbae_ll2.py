@@ -18,6 +18,7 @@ class LowLevelMxbaeLL2(SearchAlgorithm):
         grid,
         known_obstacles: Set[Tuple[int, ...]],
         high_level_open_list,
+        opp_open,
         opp_closed: Dict[Tuple[int, ...], Node],
         dimensions: Tuple = None,
     ):
@@ -26,6 +27,7 @@ class LowLevelMxbaeLL2(SearchAlgorithm):
 
         self.known_obstacles = known_obstacles
         self.high_level_open_list = high_level_open_list
+        self.opp_open = opp_open
         self.opp_closed = opp_closed
         self.visualize = False
         self.open_list = OpenListLL2("Open_LL2")
@@ -72,6 +74,13 @@ class LowLevelMxbaeLL2(SearchAlgorithm):
 
     def calc_h(self, v1: LowLevelNodeLL2, v2: LowLevelNodeLL2) -> int:
         return self.base_h_func_min_max(v1.position, v2.position)[0]
+
+    def base_h_func_min_max(self, p1: Tuple, p2: Tuple) -> Tuple[int, int, int]:
+        base_md = super().base_h_func_min_max(p1, p2)
+        opp_node = self.opp_open.get(p1)
+        if opp_node:
+            return opp_node.g, base_md[1], base_md[2]
+        return base_md
 
     @staticmethod
     def reconstruct_path(current_node: LowLevelNodeLL2) -> List[Tuple[int, ...]]:
