@@ -3,6 +3,7 @@ from typing import Optional, Tuple
 
 from algorithms.MXBAE_Star.MXBAE_MG.manhattan_gap import get_min_manhattan_gap
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from core.admissibility_verifier import AdmissibilityVerifier
 from core.data_structures.Node import Node
 
 
@@ -20,18 +21,19 @@ class MxbaeMG(MxbaeStar):
 
     def calc_h(self, v1: Node, v2: Node) -> Tuple[float, Optional[int]]:
         if len(self.wall_list) == 0:
+            self._watch_calc_context(v1, source="manhattan")
             h_val = self.base_h_func_min_max(v1.position, v2.position)[0]
         else:
-            # if self.direction == 0:
-            #     target_pos, cache = self.goal_pos, self.cache_f
-            # else:
-            #     target_pos, cache = self.start_pos, self.cache_b
-            #
-            # if v1.position in cache and \
-            #         cache[v1.position][0] == len(self.wall_list) and \
-            #         cache[v1.position][1] > 0 and \
-            #         cache[v1.position][1] != math.inf:
-            #     return cache[v1.position][1]
+            if self.direction == 0:
+                target_pos, cache = self.goal_pos, self.cache_f
+            else:
+                target_pos, cache = self.start_pos, self.cache_b
+
+            if v1.position in cache and \
+                    cache[v1.position][0] == len(self.wall_list) and \
+                    cache[v1.position][1] > 0 and \
+                    cache[v1.position][1] != math.inf:
+                return cache[v1.position][1]
 
             curr_open, _, _, _ = self.get_lists(self.direction)
             next_best_node = curr_open.peek()
@@ -39,6 +41,7 @@ class MxbaeMG(MxbaeStar):
 
             oracle = self.get_low_level()
             path_len, path = oracle.search(v1, v2, v1.g, pruning_bound)
+            self._watch_calc_context(v1, source="oracle", oracle=oracle, oracle_result=path_len)
 
             self.local_generated += oracle.nodes_generated
             self.local_expanded += oracle.nodes_expanded
@@ -54,6 +57,16 @@ class MxbaeMG(MxbaeStar):
             if path_len < 0:
                 path_len = path_len * -1
             h_val = path_len
+
+            AdmissibilityVerifier.verify(
+                position=v1.position,
+                reported_h=h_val,
+                target_pos=v2.position,
+                direction=self.direction,
+                wall_count=len(self.wall_list),
+                source="oracle",
+                oracle=oracle,
+            )
 
         _, _, opp_open, _ = self.get_lists(self.direction)
         if self.opposing_gap_use_full_open:
@@ -87,7 +100,7 @@ class MxbaeMG(MxbaeStar):
             new_h, m_gap = self.calc_h(vn, target_node)
 
             if new_h == math.inf:
-                vn.h = math.inf
+                self._assign_h(vn, math.inf, reason="lazy_reeval")
                 vn.frontier_gap = m_gap
                 vn.f = math.inf
                 self.generated_before.add(vn.position)
@@ -110,7 +123,7 @@ class MxbaeMG(MxbaeStar):
                 done = (vn.generation_iteration == last_iteration_dir)
 
             elif curr_h < new_h:
-                vn.h = new_h
+                self._assign_h(vn, new_h, reason="lazy_reeval")
                 vn.frontier_gap = m_gap
                 vn.f = vn.g + vn.h
                 self.add_to_open_dir(vn, self.direction)
@@ -152,11 +165,11 @@ class MxbaeMG(MxbaeStar):
         for neighbor in self.get_neighbors_dir(vn, direction):
             if self.is_wall(neighbor.position):
                 continue
-            if neighbor.position in curr_closed:
+            if self.assert_no_closed_reopen(curr_closed, neighbor, direction):
                 continue
             target_node = Node(target_pos)
             neighbor_h, m_gap = self.calc_h(neighbor, target_node)
-            neighbor.h = neighbor_h
+            self._assign_h(neighbor, neighbor_h, reason="neighbor_gen")
             neighbor.frontier_gap = m_gap
             if direction == 0:
                 neighbor.generation_iteration = self.last_iteration_f
@@ -169,11 +182,8 @@ class MxbaeMG(MxbaeStar):
             existing_in_open = curr_open.get(neighbor.position)
             if existing_in_open and neighbor.g >= existing_in_open.g:
                 continue
-            existing_in_closed = curr_closed.get(neighbor.position)
-            if existing_in_closed and neighbor.g >= existing_in_closed.g:
-                continue
 
-            self.check_collision(neighbor, opp_closed)
+            self.check_collision(neighbor,opp_open, opp_closed)
             self.add_to_open_dir(neighbor, direction)
 
 

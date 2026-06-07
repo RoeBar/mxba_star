@@ -6,11 +6,27 @@
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/high_level_node_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/high_level_node_ll2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_mxbae_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_mxbae_ll2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_node_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_node_ll2.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/mxbae_ll2.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/mxbae_ll2.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMgLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMgLE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/benchmark_resumable.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark_resumable.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h44m46s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h44m46s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h45m53s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h45m53s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_12h58m57s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_12h58m57s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_13h55m19s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_random/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_random_20260525_13h56m45s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_random_20260525_13h57m33s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/benchmark_MXBAE/benchmark_raw.csv" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -137,7 +153,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_random_min120_max250_5m_50s.csv --map-type random --algorithms MxaStar,MxbaeMG --cores 6 --timeout 300 --max-cost 250 --run-name MxbaeMG_Mxa_5m_50S_random" />
+      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_warframe-room-random-maze-dao-City_min80_max220_5m_30s.csv --algorithms MxbaeStar_CustomTie --cores 6 --timeout 500 --max-cost 250 --run-name MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -185,7 +201,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/generate_scenario_list.py" />
-      <option name="PARAMETERS" value="--map-types warframe,room,random,maze,dao,City --maps-per-type 5 --scenarios-per-map 20 --min-cost 100 --max-cost 220" />
+      <option name="PARAMETERS" value="--map-types warframe room random maze dao City --maps-per-type 5 --scenarios-per-map 30 --min-cost 80 --max-cost 220" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />

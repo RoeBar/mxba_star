@@ -115,6 +115,23 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
 
         curr_closed[vn.position] = vn
 
+    def assert_no_closed_reopen(self, curr_closed: dict, neighbor: Node, direction: int) -> bool:
+        """
+        If neighbor is in curr_closed with same/worse g -> return True (caller should skip).
+        If neighbor would strictly improve closed g -> raise.
+        If not in closed -> return False.
+        """
+        existing = curr_closed.get(neighbor.position)
+        if existing is None:
+            return False
+        if neighbor.g < existing.g:
+            dir_name = "Forward" if direction == 0 else "Backward"
+            raise Exception(
+                f"ALGORITHM ERROR: {dir_name} would reopen closed node {neighbor.position}: "
+                f"closed g={existing.g}, new g={neighbor.g}"
+            )
+        return True
+
     # 2. Upgraded to Dimension-Agnostic Neighbor Generation
     def get_neighbors_dir(self, vn: Node, direction: int) -> List[Node]:
         """

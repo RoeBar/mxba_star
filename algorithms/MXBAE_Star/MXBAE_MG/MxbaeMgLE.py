@@ -46,7 +46,7 @@ class MxbaeMgLE(MxbaeMG):
         for neighbor in self.get_neighbors_dir(vn, direction):
             if neighbor.position in self.wall_list:
                 continue
-            if neighbor.position in curr_closed:
+            if self.assert_no_closed_reopen(curr_closed, neighbor, direction):
                 continue
             target_node = Node(target_pos)
             neighbor_h, m_gap = self.calc_h(neighbor, target_node)
@@ -62,9 +62,6 @@ class MxbaeMgLE(MxbaeMG):
 
             existing_in_open = curr_open.get(neighbor.position)
             if existing_in_open and neighbor.g >= existing_in_open.g:
-                continue
-            existing_in_closed = curr_closed.get(neighbor.position)
-            if existing_in_closed and neighbor.g >= existing_in_closed.g:
                 continue
 
             self.check_collision(neighbor, opp_closed)

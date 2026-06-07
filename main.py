@@ -15,11 +15,20 @@ from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 #MXBAE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 
-algorithm_class = MxbaeLL2
+# Temporary debug tool: watch high-level h changes for a single (row, col).
+# Set to None to disable.
+from core.data_structures.Node import Node
+from core.heuristic_watch import HeuristicWatch
+from core.admissibility_verifier import AdmissibilityVerifier
+
+WATCH_NODE = (41, 415)
+
+algorithm_class = MxbaeMG
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -112,11 +121,62 @@ def run_fast_single():
     runner.run_single(1, map_file, grid_map, start_pos, goal_pos, algorithm_class, dimensions=dimensions)
 
 
+def run_watch_mode():
+    """Run a single search and print the heuristic-change history for WATCH_NODE."""
+    is_3d = len(start_pos) == 3
+    if is_3d:
+        grid_map, dimensions = load_3d_vxl_to_1d_array(map_file)
+    else:
+        grid_map = load_map_to_grid(map_file)
+        dimensions = (len(grid_map[0]) if grid_map else 0, len(grid_map))
+
+    algo = algorithm_class(grid_map, start_pos, goal_pos, dimensions)
+    algo.visualize = False
+
+    HeuristicWatch.enable(WATCH_NODE)
+    try:
+        for _ in algo.search(Node(start_pos), Node(goal_pos)):
+            pass
+        HeuristicWatch.dump()
+    finally:
+        HeuristicWatch.disable()
+
+
+def run_admissibility_mode():
+    """Run a single search with the AdmissibilityVerifier enabled.
+
+    Flags every node whose Oracle heuristic exceeds the real-map shortest-path
+    cost, then prints a summary and writes the violations to CSV.
+    """
+    is_3d = len(start_pos) == 3
+    if is_3d:
+        grid_map, dimensions = load_3d_vxl_to_1d_array(map_file)
+        cols, rows, depth = dimensions
+    else:
+        grid_map = load_map_to_grid(map_file)
+        rows = len(grid_map)
+        cols = len(grid_map[0]) if grid_map else 0
+        depth = 0
+        dimensions = (cols, rows)
+
+    algo = algorithm_class(grid_map, start_pos, goal_pos, dimensions)
+    algo.visualize = False
+
+    AdmissibilityVerifier.enable(grid_map, rows, cols, depth, is_3d)
+    try:
+        for _ in algo.search(Node(start_pos), Node(goal_pos)):
+            pass
+        AdmissibilityVerifier.dump()
+        AdmissibilityVerifier.to_csv("tests/admissibility_violations.csv")
+    finally:
+        AdmissibilityVerifier.disable()
+
+
 def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeMG, MxbaeMgLE, MxbaeLL2]
+    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG, MxbaeMgLE, MxbaeLL2]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
@@ -126,7 +186,9 @@ if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
-    run_debug_mode()
+    # run_watch_mode()
+    run_admissibility_mode()
+    # run_debug_mode()
     # run_gui_mode()
     # run_fast_single()
     # run_fast_batch()

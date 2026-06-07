@@ -30,6 +30,7 @@ from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
 from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 
 # CLI: name -> class (used by --algorithms)
@@ -38,6 +39,7 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStar": MxaStar,
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
+    "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
     "MxbaeMG": MxbaeMG,
     "MxbaeMGFullOpen": MxbaeMGFullOpen,
     "MxbaeMgLE": MxbaeMgLE,
@@ -75,6 +77,16 @@ def resolve_algorithm_names(names_csv: str) -> List[Type[Any]]:
             raise ValueError(f"Unknown algorithm {name!r}. Valid: {valid}")
         out.append(cls)
     return out
+
+
+def resolve_map_types(argv_values: Optional[List[str]]) -> Optional[frozenset[str]]:
+    """None = no filter (all types). Non-empty = case-insensitive allowed set."""
+    if not argv_values:
+        return None
+    normalized = {t.strip().lower() for t in argv_values if t.strip()}
+    if not normalized:
+        return None
+    return frozenset(normalized)
 
 
 def _scen_coords_match(parsed: Dict[str, Any], scen: Dict[str, Any]) -> bool:
@@ -133,6 +145,165 @@ def _row_to_result_dict(row: Dict[str, str]) -> Dict[str, Any]:
         else:
             data[key] = val
     return data
+
+
+def load_results_from_raw_csv(path: str) -> Dict[str, Dict[str, Dict[str, Any]]]:
+    """Load benchmark_raw.csv into the nested results structure used by the runner."""
+    results: Dict[str, Dict[str, Dict[str, Any]]] = defaultdict(lambda: defaultdict(dict))
+    with open(path, newline='') as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            instance_id = int(float(row['instance']))
+            algo_name = row['algorithm']
+            map_type = row['map_type']
+            map_name = row['map']
+            key = f"{map_name}_{instance_id}"
+            results[map_type][key][algo_name] = _row_to_result_dict(row)
+    return results
+
+
+def merge_results(
+    base: Dict[str, Dict[str, Dict[str, Any]]],
+    extra: Dict[str, Dict[str, Dict[str, Any]]],
+) -> List[str]:
+    """Merge extra results into base. On duplicate (map_type, scenario, algorithm), keep base."""
+    warnings: List[str] = []
+    for map_type, scenarios in extra.items():
+        for key, algos in scenarios.items():
+            for algo_name, data in algos.items():
+                if algo_name in base[map_type][key]:
+                    warnings.append(
+                        f"Duplicate skipped: map_type={map_type!r}, scenario={key!r}, "
+                        f"algorithm={algo_name!r}"
+                    )
+                    continue
+                base[map_type][key][algo_name] = data
+    return warnings
+
+
+def discover_algorithm_names(results: Dict[str, Dict[str, Dict[str, Any]]]) -> List[str]:
+    names: Set[str] = set()
+    for scenarios in results.values():
+        for scen_data in scenarios.values():
+            names.update(scen_data.keys())
+    return sorted(names)
+
+
+def write_benchmark_summary(
+    results: Dict[str, Dict[str, Dict[str, Any]]],
+    algo_names: List[str],
+    output_path: str,
+) -> None:
+    with open(output_path, 'w') as f:
+        for map_type, scenarios_dict in results.items():
+            total_scenarios = len(scenarios_dict)
+            if total_scenarios == 0:
+                continue
+
+            f.write(f"{'=' * 100}\n")
+            f.write(f"Map Type: {map_type.upper()} | Total Scenarios Sampled: {total_scenarios}\n")
+            f.write(f"{'=' * 100}\n")
+
+            pairs = list(combinations(algo_names, 2))
+            for algo_a, algo_b in pairs:
+                valid_runs = 0
+                metrics = ['sensing', 'generated', 'expanded']
+                stats = {
+                    m: {
+                        'a_wins': 0,
+                        'b_wins': 0,
+                        'ties': 0,
+                        'a_margins': [],
+                        'b_margins': [],
+                        'a_vals': [],
+                        'b_vals': [],
+                    }
+                    for m in metrics
+                }
+
+                for scen_data in scenarios_dict.values():
+                    data_a = scen_data.get(algo_a)
+                    data_b = scen_data.get(algo_b)
+
+                    if data_a and data_b and data_a['status'] == 'SUCCESS' and data_b['status'] == 'SUCCESS':
+                        valid_runs += 1
+                        for m in metrics:
+                            val_a = data_a[m]
+                            val_b = data_b[m]
+                            stats[m]['a_vals'].append(val_a)
+                            stats[m]['b_vals'].append(val_b)
+                            if val_a < val_b:
+                                stats[m]['a_wins'] += 1
+                                if val_b > 0:
+                                    stats[m]['a_margins'].append(((val_b - val_a) / val_b) * 100)
+                            elif val_b < val_a:
+                                stats[m]['b_wins'] += 1
+                                if val_a > 0:
+                                    stats[m]['b_margins'].append(((val_a - val_b) / val_a) * 100)
+                            else:
+                                stats[m]['ties'] += 1
+
+                f.write(f"Pair: {algo_a} (A) vs {algo_b} (B) | Shared Valid Runs: {valid_runs}\n")
+                f.write(f"{'-' * 100}\n")
+                f.write(
+                    f"{'Metric':<12} | {'A Wins':<6} | {'B Wins':<6} | {'Ties':<4} | "
+                    f"{'A Mean':<9} | {'B Mean':<9} | {'A Avg Margin (%)':<16} | {'B Avg Margin (%)':<16}\n"
+                )
+                f.write(f"{'-' * 100}\n")
+
+                if valid_runs > 0:
+                    for m in metrics:
+                        a_wins, b_wins, ties = stats[m]['a_wins'], stats[m]['b_wins'], stats[m]['ties']
+                        a_margin_avg = (
+                            sum(stats[m]['a_margins']) / len(stats[m]['a_margins'])
+                            if stats[m]['a_margins'] else 0
+                        )
+                        b_margin_avg = (
+                            sum(stats[m]['b_margins']) / len(stats[m]['b_margins'])
+                            if stats[m]['b_margins'] else 0
+                        )
+                        a_margin_str = f"saved {a_margin_avg:>4.1f}%" if a_wins > 0 else "-"
+                        b_margin_str = f"saved {b_margin_avg:>4.1f}%" if b_wins > 0 else "-"
+                        av = stats[m]['a_vals']
+                        bv = stats[m]['b_vals']
+                        a_mean = sum(av) / len(av) if av else 0.0
+                        b_mean = sum(bv) / len(bv) if bv else 0.0
+                        f.write(
+                            f"{m.capitalize():<12} | {a_wins:<6} | {b_wins:<6} | {ties:<4} | "
+                            f"{a_mean:>9.2f} | {b_mean:>9.2f} | {a_margin_str:<16} | {b_margin_str:<16}\n"
+                        )
+                else:
+                    f.write("(No common successful runs to compare)\n")
+                f.write("\n")
+
+            f.write(f"{'-' * 100}\n")
+            f.write(
+                f"Algorithm Status Tally ({map_type.capitalize()} - "
+                f"{total_scenarios} Total Scenarios Sampled):\n"
+            )
+
+            for name in algo_names:
+                succeeded = sum(
+                    1 for scen in scenarios_dict.values()
+                    if scen.get(name, {}).get('status') == 'SUCCESS'
+                )
+                timeouts = sum(
+                    1 for scen in scenarios_dict.values()
+                    if scen.get(name, {}).get('status') == 'TIMEOUT'
+                )
+                subopts = sum(
+                    1 for scen in scenarios_dict.values()
+                    if scen.get(name, {}).get('status') == 'SUBOPTIMAL_ERROR'
+                )
+                errors = sum(
+                    1 for scen in scenarios_dict.values()
+                    if scen.get(name, {}).get('status') == 'ERROR'
+                )
+                f.write(
+                    f" * {name:<10}: {succeeded:>3} Succeeded | {timeouts:>2} Timeouts | "
+                    f"{subopts:>2} Suboptimal | {errors:>2} Errors\n"
+                )
+            f.write(f"{'=' * 100}\n\n")
 
 
 # ==========================================
@@ -333,7 +504,7 @@ class ResumableListBenchmarkRunner:
         self,
         algorithms: List[Type],
         list_file: str,
-        map_type: str,
+        map_types: Optional[List[str]] = None,
         num_cores: int = 2,
         timeout_seconds: int = 300,
         run_name: str = "",
@@ -342,7 +513,9 @@ class ResumableListBenchmarkRunner:
     ):
         self.algorithms = algorithms
         self.list_file = list_file
-        self.map_type = map_type
+        self.map_types = map_types
+        self._map_type_filter = resolve_map_types(map_types)
+        self._types_in_list_file: Set[str] = set()
         self.num_cores = num_cores
         self.timeout_seconds = timeout_seconds
         self.resume = resume
@@ -399,18 +572,14 @@ class ResumableListBenchmarkRunner:
             self._init_csv()
             return
 
+        loaded = load_results_from_raw_csv(self.raw_output_file)
+        merge_results(self.results, loaded)
+
         with open(self.raw_output_file, newline='') as f:
             reader = csv.DictReader(f)
-            rows = list(reader)
-
-        for row in rows:
-            instance_id = int(float(row['instance']))
-            algo_name = row['algorithm']
-            self._completed_from_csv.add((instance_id, algo_name))
-            map_type = row['map_type']
-            map_name = row['map']
-            key = f"{map_name}_{instance_id}"
-            self.results[map_type][key][algo_name] = _row_to_result_dict(row)
+            for row in reader:
+                instance_id = int(float(row['instance']))
+                self._completed_from_csv.add((instance_id, row['algorithm']))
 
         print(f"    Found {len(self._completed_from_csv)} completed (instance, algorithm) pairs in CSV.")
 
@@ -418,6 +587,11 @@ class ResumableListBenchmarkRunner:
         if self._completed_tasks == 0 or self._total_tasks == 0:
             return ""
         return f"[{self._completed_tasks}/{self._total_tasks} completed]"
+
+    def _map_type_filter_label(self) -> str:
+        if self._map_type_filter is None:
+            return "(all types in list file)"
+        return ", ".join(t for t in (self.map_types or []) if t.strip())
 
     def _parse_list_file(self) -> List[Dict[str, Any]]:
         list_path = (
@@ -432,6 +606,7 @@ class ResumableListBenchmarkRunner:
         entries: List[Dict[str, Any]] = []
         skipped_over_max_cost = 0
         unknown_cost_included = 0
+        types_in_file: Set[str] = set()
 
         with open(list_path, newline='') as f:
             reader = csv.DictReader(
@@ -469,7 +644,11 @@ class ResumableListBenchmarkRunner:
 
                 path_parts = map_file.replace('\\', '/').split('/')
                 entry_map_type = path_parts[1] if len(path_parts) > 1 else "unknown"
-                if entry_map_type != self.map_type:
+                types_in_file.add(entry_map_type)
+                if (
+                    self._map_type_filter is not None
+                    and entry_map_type.lower() not in self._map_type_filter
+                ):
                     continue
 
                 map_name = os.path.basename(map_file)
@@ -508,6 +687,7 @@ class ResumableListBenchmarkRunner:
                 f"{unknown_cost_included} included with unknown optimal cost."
             )
 
+        self._types_in_list_file = types_in_file
         return entries
 
     def _log_failure_rows(
@@ -543,14 +723,28 @@ class ResumableListBenchmarkRunner:
         mode_label = "RESUME" if self.resume else "LIST"
         print(f"========== STARTING {mode_label} BENCHMARK (Cores: {self.num_cores}) ==========")
         print(f"    List file: {self.list_file}")
-        print(f"    Map type filter: {self.map_type}")
+        print(f"    Map type filter: {self._map_type_filter_label()}")
         print(f"    Max optimal cost allowed: {self.max_cost_allowed}")
         print(f"    Output: {self.run_dir}")
         self._bench_start_time = time.perf_counter()
 
         entries = self._parse_list_file()
         if not entries:
-            print(f"    No scenarios matched map type {self.map_type!r}.")
+            if self._map_type_filter is not None:
+                print(
+                    f"    No scenarios matched map type filter: "
+                    f"{self._map_type_filter_label()}"
+                )
+                if self._types_in_list_file:
+                    print(
+                        f"    Types present in list file: "
+                        f"{', '.join(sorted(self._types_in_list_file))}"
+                    )
+            else:
+                print(
+                    "    No scenarios matched filters "
+                    "(check list file and --max-cost)."
+                )
             self.generate_summary()
             return
 
@@ -575,7 +769,12 @@ class ResumableListBenchmarkRunner:
                 ))
 
         self._total_tasks = len(all_tasks)
-        print(f"    Loaded {len(entries)} scenario(s) for map type {self.map_type!r}.")
+        matched_types = sorted({e['map_type'] for e in entries})
+        loaded_msg = f"    Loaded {len(entries)} scenario(s)"
+        if matched_types:
+            loaded_msg += f" (types: {', '.join(matched_types)})"
+        loaded_msg += "."
+        print(loaded_msg)
         print(f"    Queued {self._total_tasks} scenario task(s) to run.\n")
 
         if self._total_tasks == 0:
@@ -650,118 +849,8 @@ class ResumableListBenchmarkRunner:
         elapsed = time.perf_counter() - self._bench_start_time
         elapsed_td = datetime.timedelta(seconds=int(elapsed))
         print(f"\n========== GENERATING SUMMARY (Benchmark took {elapsed_td}) ==========")
-        with open(self.summary_output_file, 'w') as f:
-            for map_type, scenarios_dict in self.results.items():
-                total_scenarios = len(scenarios_dict)
-                algo_names = [A.__name__ for A in self.algorithms]
-                if total_scenarios == 0:
-                    continue
-
-                f.write(f"{'=' * 100}\n")
-                f.write(f"Map Type: {map_type.upper()} | Total Scenarios Sampled: {total_scenarios}\n")
-                f.write(f"{'=' * 100}\n")
-
-                pairs = list(combinations(algo_names, 2))
-                for algo_a, algo_b in pairs:
-                    valid_runs, a_sense_wins, b_sense_wins, sense_ties = 0, 0, 0, 0
-                    metrics = ['sensing', 'generated', 'expanded']
-                    stats = {
-                        m: {
-                            'a_wins': 0,
-                            'b_wins': 0,
-                            'ties': 0,
-                            'a_margins': [],
-                            'b_margins': [],
-                            'a_vals': [],
-                            'b_vals': [],
-                        }
-                        for m in metrics
-                    }
-
-                    for scen_data in scenarios_dict.values():
-                        data_a = scen_data.get(algo_a)
-                        data_b = scen_data.get(algo_b)
-
-                        if data_a and data_b and data_a['status'] == 'SUCCESS' and data_b['status'] == 'SUCCESS':
-                            valid_runs += 1
-                            for m in metrics:
-                                val_a = data_a[m]
-                                val_b = data_b[m]
-                                stats[m]['a_vals'].append(val_a)
-                                stats[m]['b_vals'].append(val_b)
-                                if val_a < val_b:
-                                    stats[m]['a_wins'] += 1
-                                    if val_b > 0:
-                                        stats[m]['a_margins'].append(((val_b - val_a) / val_b) * 100)
-                                elif val_b < val_a:
-                                    stats[m]['b_wins'] += 1
-                                    if val_a > 0:
-                                        stats[m]['b_margins'].append(((val_a - val_b) / val_a) * 100)
-                                else:
-                                    stats[m]['ties'] += 1
-
-                    f.write(f"Pair: {algo_a} (A) vs {algo_b} (B) | Shared Valid Runs: {valid_runs}\n")
-                    f.write(f"{'-' * 100}\n")
-                    f.write(
-                        f"{'Metric':<12} | {'A Wins':<6} | {'B Wins':<6} | {'Ties':<4} | "
-                        f"{'A Mean':<9} | {'B Mean':<9} | {'A Avg Margin (%)':<16} | {'B Avg Margin (%)':<16}\n"
-                    )
-                    f.write(f"{'-' * 100}\n")
-
-                    if valid_runs > 0:
-                        for m in metrics:
-                            a_wins, b_wins, ties = stats[m]['a_wins'], stats[m]['b_wins'], stats[m]['ties']
-                            a_margin_avg = (
-                                sum(stats[m]['a_margins']) / len(stats[m]['a_margins'])
-                                if stats[m]['a_margins'] else 0
-                            )
-                            b_margin_avg = (
-                                sum(stats[m]['b_margins']) / len(stats[m]['b_margins'])
-                                if stats[m]['b_margins'] else 0
-                            )
-                            a_margin_str = f"saved {a_margin_avg:>4.1f}%" if a_wins > 0 else "-"
-                            b_margin_str = f"saved {b_margin_avg:>4.1f}%" if b_wins > 0 else "-"
-                            av = stats[m]['a_vals']
-                            bv = stats[m]['b_vals']
-                            a_mean = sum(av) / len(av) if av else 0.0
-                            b_mean = sum(bv) / len(bv) if bv else 0.0
-                            f.write(
-                                f"{m.capitalize():<12} | {a_wins:<6} | {b_wins:<6} | {ties:<4} | "
-                                f"{a_mean:>9.2f} | {b_mean:>9.2f} | {a_margin_str:<16} | {b_margin_str:<16}\n"
-                            )
-                    else:
-                        f.write("(No common successful runs to compare)\n")
-                    f.write("\n")
-
-                f.write(f"{'-' * 100}\n")
-                f.write(
-                    f"Algorithm Status Tally ({map_type.capitalize()} - "
-                    f"{total_scenarios} Total Scenarios Sampled):\n"
-                )
-
-                for name in algo_names:
-                    succeeded = sum(
-                        1 for scen in scenarios_dict.values()
-                        if scen.get(name, {}).get('status') == 'SUCCESS'
-                    )
-                    timeouts = sum(
-                        1 for scen in scenarios_dict.values()
-                        if scen.get(name, {}).get('status') == 'TIMEOUT'
-                    )
-                    subopts = sum(
-                        1 for scen in scenarios_dict.values()
-                        if scen.get(name, {}).get('status') == 'SUBOPTIMAL_ERROR'
-                    )
-                    errors = sum(
-                        1 for scen in scenarios_dict.values()
-                        if scen.get(name, {}).get('status') == 'ERROR'
-                    )
-                    f.write(
-                        f" * {name:<10}: {succeeded:>3} Succeeded | {timeouts:>2} Timeouts | "
-                        f"{subopts:>2} Suboptimal | {errors:>2} Errors\n"
-                    )
-                f.write(f"{'=' * 100}\n\n")
-
+        algo_names = [A.__name__ for A in self.algorithms]
+        write_benchmark_summary(self.results, algo_names, self.summary_output_file)
         print(f"Summary generated successfully at: {self.summary_output_file}")
         print(f"Files saved to: {self.run_dir}/")
 
@@ -771,11 +860,14 @@ def build_parser() -> argparse.ArgumentParser:
         "Run with the shell working directory set to the repository root so imports "
         "and relative paths (e.g. tests/...) resolve correctly.\n\n"
         "Examples:\n"
+        "  python core/benchmark_resumable.py --list-file tests/scenario_lists/scenarios_warframe-room-random-maze-dao-City_min80_max220_5m_30s.csv "
+        "--algorithms MxaStar,MxbaeStar_CustomTie --cores 4 --run-name my_run\n"
         "  python core/benchmark_resumable.py --list-file tests/scenario_lists/scenarios_random_min120_max250_5m_50s.csv "
-        "--map-type random --algorithms MxbaeMG --cores 4 --run-name my_run\n"
+        "--map-type random maze --algorithms MxbaeMG --cores 4 --run-name my_run\n"
         "  python core/benchmark_resumable.py --resume --run-name my_run "
         "--list-file tests/scenario_lists/scenarios_random_min120_max250_5m_50s.csv "
-        "--map-type random --algorithms MxbaeMG"
+        "--map-type random --algorithms MxbaeMG\n"
+        "  (Use the same --map-type arguments, or omit for all types, when resuming.)"
     )
     algo_help = "Comma-separated names: " + ", ".join(sorted(ALGORITHM_REGISTRY))
     parser = argparse.ArgumentParser(
@@ -790,9 +882,12 @@ def build_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--map-type",
-        required=True,
+        nargs="*",
+        default=None,
         metavar="TYPE",
-        help="Only queue scenarios whose map path is maps/<TYPE>/...",
+        help="Only queue scenarios under maps/<TYPE>/... "
+             "(repeatable, e.g. --map-type random maze). "
+             "Omit to run all types present in --list-file.",
     )
     parser.add_argument(
         "--algorithms",
@@ -862,7 +957,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         runner = ResumableListBenchmarkRunner(
             algorithms=algorithms,
             list_file=args.list_file,
-            map_type=args.map_type,
+            map_types=args.map_type,
             num_cores=args.num_cores,
             timeout_seconds=args.timeout_seconds,
             run_name=args.run_name,

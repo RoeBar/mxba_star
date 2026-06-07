@@ -20,25 +20,41 @@ class LowLevelMxbaeStar(AStar):
         self.opp_open = opp_open
         self.opp_closed = opp_closed
         self.visualize = False
+        self._last_collision = None
+
+    # def is_wall(self, vn: Node) -> bool:
+    #     if vn.position in self.known_obstacles:
+    #         return True
+    #     elif not self.high_level_open_list.is_empty():
+    #         if self.high_level_open_list.is_open(vn):
+    #             if self.high_level_open_list.get(vn.position) is not None:
+    #                 if vn.g + self.start_g >= self.high_level_open_list.get(vn.position).g:
+    #                     return True
+    #                 else:
+    #                     return False
+    #             else:
+    #                 return False
+    #         else:
+    #             return False
+    #     return False
 
     def is_wall(self, vn: Node) -> bool:
         if vn.position in self.known_obstacles:
             return True
-        elif not self.high_level_open_list.is_empty():
-            if self.high_level_open_list.is_open(vn):
-                if self.high_level_open_list.get(vn.position) is not None:
-                    if vn.g + self.start_g >= self.high_level_open_list.get(vn.position).g:
-                        return True
-                    else:
-                        return False
-                else:
-                    return False
-            else:
-                return False
-        return False
+
+        if self.high_level_open_list.is_empty():
+            return False
+
+        current_hl_node = self.high_level_open_list.get(vn.position)
+        if current_hl_node is None:
+            return False
+
+        # Keep low-level from exploring states not improving current high-level g.
+        return vn.g + self.start_g >= current_hl_node.g
 
     def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, ...]]]:
         self.init_stats()
+        self._last_collision = None
         vs = Node(vs.position)
         vg = Node(vg.position)
         vs.g = 0
@@ -59,6 +75,11 @@ class LowLevelMxbaeStar(AStar):
             # opp_node = self.opp_closed.get(vn.position)
             if opp_node:
                 heuristic_price = vn.g + opp_node.g
+                self._last_collision = {
+                    "meet_pos": vn.position,
+                    "opp_node": opp_node,
+                    "oracle_g": vn.g,
+                }
                 return float(heuristic_price), self.reconstruct_path(vn)
 
             elif min_f != math.inf and vn.f + self.start_g > min_f:
@@ -76,9 +97,9 @@ class LowLevelMxbaeStar(AStar):
                     elif self.open_list.is_open(neighbor) and self.open_list.get(neighbor.position).g > vn.g + 1:
                         neighbor.h = self.base_h_func_min_max(neighbor.position, vg.position)[0]
                         self.add_to_open(neighbor)
-                    # elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g + 1:
-                    #     print("Error: Reopening closed node")
-                    #     raise Exception("reopen")
+                    elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g + 1:
+                        print("Error: Reopening closed node")
+                        raise Exception("reopen")
         return math.inf, []
 
     def base_h_func_min_max(self, p1: Tuple, p2: Tuple) -> Tuple[int, int, int]:

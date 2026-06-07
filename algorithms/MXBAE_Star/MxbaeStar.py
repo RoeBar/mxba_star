@@ -4,6 +4,8 @@ from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
 from algorithms.MXBAE_Star.LowLevelMxbaeStar import LowLevelMxbaeStar
 from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
+from core.heuristic_watch import HeuristicWatch
+from core.admissibility_verifier import AdmissibilityVerifier
 
 
 class MxbaeStar(BidirectionalSearchAlgorithm):
@@ -23,12 +25,13 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         self.latest_oracle_path = []
         self.dimensions = dimensions
 
-    def check_collision(self, node: Node, other_closed: dict) -> bool:
+    def check_collision(self, node: Node,other_open:Open_list ,other_closed: dict) -> bool:
         """
         Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
         Open-list g-values are tentative and can cause premature UP <= LB termination.
         """
-        opp_node = other_closed.get(node.position)
+        # opp_node = other_closed.get(node.position)
+        opp_node = other_open.get(node.position)
         if opp_node:
             cost = node.g + opp_node.g
             if cost < self.UP:
@@ -96,10 +99,34 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         obstacles = set(curr_closed.keys()) | self.wall_list
         return LowLevelMxbaeStar(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
 
+    def _watch_calc_context(self, v1: Node, source: str, oracle=None, oracle_result=None) -> None:
+        """Stash calc_h context for the watched cell (no-op when not watching)."""
+        if not HeuristicWatch.is_watching(v1.position):
+            return
+        _, _, opp_open, _ = self.get_lists(self.direction)
+        HeuristicWatch.set_calc_context(
+            source=source,
+            direction=self.direction,
+            wall_count=len(self.wall_list),
+            iter_f=self.last_iteration_f,
+            iter_b=self.last_iteration_b,
+            oracle_result=oracle_result,
+            collision=oracle._last_collision if oracle is not None else None,
+            opp_at_watch=opp_open.get(v1.position),
+        )
+
+    @staticmethod
+    def _assign_h(node: Node, new_h, reason: str) -> None:
+        """Assign node.h while recording the change for the watched cell."""
+        old_h = node.h
+        node.h = new_h
+        HeuristicWatch.on_h_assigned(node, old_h, new_h, reason)
+
     def calc_h(self, v1: Node,v2: Node) -> float:
 
         # If no walls known yet, use standard Manhattan
         if len(self.wall_list) == 0:
+            self._watch_calc_context(v1, source="manhattan")
             return self.base_h_func_min_max(v1.position, v2.position)[0]
 
         if self.direction == 0:
@@ -111,6 +138,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                 cache[v1.position][0] == len(self.wall_list) and \
                 cache[v1.position][1] > 0 and \
                 cache[v1.position][1] != math.inf:
+            self._watch_calc_context(v1, source="cache")
             return cache[v1.position][1]
 
         curr_open, _, _, _ = self.get_lists(self.direction)
@@ -121,6 +149,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         # Run search to find exact cost to goal from v1
         oracle = self.get_low_level()
         path_len , path = oracle.search(v1, v2, v1.g, pruning_bound)
+        self._watch_calc_context(v1, source="oracle", oracle=oracle, oracle_result=path_len)
 
         # Update local stats from the sub-search
         self.local_generated += oracle.nodes_generated
@@ -139,6 +168,17 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         # Handle pruning/infinity results
         if path_len < 0:
             path_len = path_len * -1
+
+        AdmissibilityVerifier.verify(
+            position=v1.position,
+            reported_h=path_len,
+            target_pos=v2.position,
+            direction=self.direction,
+            wall_count=len(self.wall_list),
+            source="oracle",
+            oracle=oracle,
+        )
+
         if path_len == math.inf:
             return math.inf
 
@@ -172,7 +212,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
 
             # Case A: Path blocked (Inf)
             if new_h == math.inf:
-                vn.h = math.inf
+                self._assign_h(vn, math.inf, reason="lazy_reeval")
                 vn.f = math.inf
                 self.generated_before.add(vn.position)
                 self.add_to_open_dir(vn, self.direction)
@@ -196,7 +236,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
 
             # Case B: Heuristic Increased (found a wall/obstacle)
             elif curr_h < new_h:
-                vn.h = new_h
+                self._assign_h(vn, new_h, reason="lazy_reeval")
                 vn.f = vn.g + vn.h
                 self.add_to_open_dir(vn, self.direction)
 
@@ -239,10 +279,10 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         for neighbor in self.get_neighbors_dir(vn, direction):
             if self.is_wall(neighbor.position):
                 continue
-            if neighbor.position in curr_closed:
+            if self.assert_no_closed_reopen(curr_closed, neighbor, direction):
                 continue
             target_node = Node(target_pos)
-            neighbor.h = self.calc_h(neighbor, target_node)
+            self._assign_h(neighbor, self.calc_h(neighbor, target_node), reason="neighbor_gen")
             #stamp neighbor with open iteration.
             if direction == 0:
                 neighbor.generation_iteration = self.last_iteration_f
@@ -257,11 +297,8 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             existing_in_open = curr_open.get(neighbor.position)
             if existing_in_open and neighbor.g >= existing_in_open.g:
                 continue
-            existing_in_closed = curr_closed.get(neighbor.position)
-            if existing_in_closed and neighbor.g >= existing_in_closed.g:
-                continue
 
-            self.check_collision(neighbor, opp_closed)
+            self.check_collision(neighbor,opp_open ,opp_closed)
             self.add_to_open_dir(neighbor, direction)
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
@@ -274,7 +311,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         # 2. Setup Forward Start Node
         self.vs.g = 0
         self.vs.md = self.base_h_func_min_max(self.vs.position, self.vg.position)
-        self.vs.h = self.vs.md[0]
+        self._assign_h(self.vs, self.vs.md[0], reason="init")
         self.vs.generation_iteration = self.last_iteration_f
         self.add_to_open_dir(self.vs, direction=0)
         self.start_h = self.vs.h
@@ -282,7 +319,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         # 3. Setup Backward Start Node
         self.vg.g = 0
         self.vg.md = self.base_h_func_min_max(self.vg.position, self.vs.position)
-        self.vg.h = self.vg.md[0]
+        self._assign_h(self.vg, self.vg.md[0], reason="init")
         self.vg.generation_iteration = self.last_iteration_b
         self.add_to_open_dir(self.vg, direction=1)
 
