@@ -55,9 +55,9 @@ algorithm_class = MxbaeMG
 # start_pos = (374, 72) # optimal 297
 # goal_pos = (297, 23)
 
-# map_file = r"maps/random/random_map/random512-35-9.map"
-# start_pos = (114, 35) # optimal 168
-# goal_pos = (124, 149)
+map_file = r"maps/random/random_map/random512-35-9.map"
+start_pos = (114, 35) # optimal 168
+goal_pos = (124, 149)
 
 # map_file = r"maps/random/random_map/random512-15-6.map"
 # start_pos = (324,57) # optimal 176
@@ -81,15 +81,22 @@ algorithm_class = MxbaeMG
 # goal_pos = (377, 353)  # in close see (401, 457) but return (405, 463)
 
 # MxbaeMG not optimal.
-map_file = r"maps/random/random_map/random512-30-1.map"
-start_pos =(4,407) # optimal 194
-goal_pos =(140,385)
+# map_file = r"maps/random/random_map/random512-30-1.map"
+# start_pos =(4,407) # optimal 194
+# goal_pos =(140,385)
 
 # MxbaeMgLE not optimal.
 # map_file = r"maps/random/random_map/random512-25-8.map"
 # start_pos = (257,147) # optimal 171
 # goal_pos = (240,285)
 
+# map_file = r"maps/random/random_map/random512-40-9.map"
+# start_pos = (226,424)
+# goal_pos = (269,334)
+
+# map_file = r"maps/random/random_map/random512-20-5.map"
+# start_pos = (414,356) # optimal 139
+# goal_pos = (381,256)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
@@ -187,8 +194,8 @@ if __name__ == "__main__":
         os.makedirs("maps")
 
     # run_watch_mode()
-    run_admissibility_mode()
+    # run_admissibility_mode()
     # run_debug_mode()
     # run_gui_mode()
-    # run_fast_single()
+    run_fast_single()
     # run_fast_batch()

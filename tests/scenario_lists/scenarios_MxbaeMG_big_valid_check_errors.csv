@@ -1,0 +1,16 @@
+# ERROR scenarios from MxbaeMG_big_valid_cheack benchmark (12 total, TIMEOUTs excluded)
+# Source: tests/benchmark_runs/MxbaeMG_big_valid_cheack/benchmark_raw.csv
+# Format: map_file,start,goal (row_col coordinates)
+map_file,start,goal
+maps/random/random_map/random512-15-7.map,209_201,405_200
+maps/random/random_map/random512-30-7.map,376_103,221_76
+maps/random/random_map/random512-25-9.map,452_164,316_182
+maps/random/random_map/random512-20-5.map,414_356,381_256
+maps/random/random_map/random512-35-0.map,328_413,460_430
+maps/random/random_map/random512-20-1.map,330_425,236_434
+maps/random/random_map/random512-20-4.map,157_145,332_174
+maps/random/random_map/random512-25-8.map,380_275,428_180
+maps/random/random_map/random512-30-8.map,219_60,221_173
+maps/random/random_map/random512-30-0.map,73_67,200_67
+maps/random/random_map/random512-30-9.map,97_103,15_79
+maps/random/random_map/random512-25-5.map,317_177,436_158

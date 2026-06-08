@@ -96,11 +96,11 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
         curr_open, _, _, _ = self.get_lists(direction)
         curr_open.push(vn)
 
-    def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True):
+    def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True, check_opp_closed: bool = True):
         """Direction-aware addition to Closed lists, managing stats."""
         _, curr_closed, _, opp_closed = self.get_lists(direction)
         # --- SAFEGUARD: Double Expansion Check ---
-        if is_expended and vn.position in opp_closed:
+        if is_expended and check_opp_closed and vn.position in opp_closed:
             dir_name = "Forward" if direction == 0 else "Backward"
             raise Exception(f"ALGORITHM ERROR: Node {vn.position} was just expanded by {dir_name}, "
                             f"but it was ALREADY expanded by the other side!")

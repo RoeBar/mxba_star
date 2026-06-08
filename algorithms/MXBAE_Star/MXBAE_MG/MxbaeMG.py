@@ -183,9 +183,8 @@ class MxbaeMG(MxbaeStar):
             if existing_in_open and neighbor.g >= existing_in_open.g:
                 continue
 
-            self.check_collision(neighbor,opp_open, opp_closed)
+            self.check_collision(neighbor, opp_open, opp_closed)
             self.add_to_open_dir(neighbor, direction)
-
 
 class MxbaeMGFullOpen(MxbaeMG):
     def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):

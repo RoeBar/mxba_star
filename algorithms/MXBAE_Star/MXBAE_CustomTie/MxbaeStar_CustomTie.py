@@ -69,8 +69,8 @@ class MxbaeStar_CustomTie(BidirectionalSearchAlgorithm):
     def add_to_open_dir(self, vn: Node, direction: int) -> None:
         super().add_to_open_dir(vn, direction)
 
-    def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True):
-        super().add_to_close_dir(vn, direction, is_expended)
+    def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True, check_opp_closed: bool = True):
+        super().add_to_close_dir(vn, direction, is_expended, check_opp_closed)
         if is_expended:
             if direction == 0:
                 self.last_iteration_f += 1

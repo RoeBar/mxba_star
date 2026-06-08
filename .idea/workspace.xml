@@ -8,26 +8,15 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMgLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMgLE.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark_resumable.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark_resumable.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/debug_visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/debug_visualization_runner.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h44m46s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h44m46s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h45m53s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_11h45m53s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_12h58m57s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_12h58m57s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMGLE_random_20260525_13h55m19s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_random/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_random_20260525_13h56m45s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_random_20260525_13h57m33s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/benchmark_MXBAE/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/admissibility_violations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/admissibility_violations.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/benchmark_raw.csv" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -112,7 +101,7 @@
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms\MXA_Star" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.main">
+  <component name="RunManager" selected="Python.benchmark_resumable">
     <configuration name="benchmark" type="PythonConfigurationType" factoryName="Python">
       <module name="mxbae_star02" />
       <option name="ENV_FILES" value="" />
@@ -153,7 +142,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_warframe-room-random-maze-dao-City_min80_max220_5m_30s.csv --algorithms MxbaeStar_CustomTie --cores 6 --timeout 500 --max-cost 250 --run-name MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s" />
+      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_MxbaeMG_big_valid_check_errors.csv --algorithms MxbaeMG --cores 6 --timeout 500 --max-cost 250 --run-name MxbaeMG_test04" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -201,7 +190,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/generate_scenario_list.py" />
-      <option name="PARAMETERS" value="--map-types warframe room random maze dao City --maps-per-type 5 --scenarios-per-map 30 --min-cost 80 --max-cost 220" />
+      <option name="PARAMETERS" value="--map-types random --maps-per-type 80 --scenarios-per-map 30 --min-cost 80 --max-cost 220" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />

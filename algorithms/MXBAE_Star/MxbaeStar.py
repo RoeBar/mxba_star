@@ -25,27 +25,53 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         self.latest_oracle_path = []
         self.dimensions = dimensions
 
-    def check_collision(self, node: Node,other_open:Open_list ,other_closed: dict) -> bool:
-        """
-        Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
-        Open-list g-values are tentative and can cause premature UP <= LB termination.
-        """
-        # opp_node = other_closed.get(node.position)
-        opp_node = other_open.get(node.position)
-        if opp_node:
-            cost = node.g + opp_node.g
-            if cost < self.UP:
-                self.UP = cost
-                self.meeting_node = node
-                return True
+    # def check_collision(self, node: Node,other_open:Open_list ,other_closed: dict) -> bool:
+    #     """
+    #     Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
+    #     Open-list g-values are tentative and can cause premature UP <= LB termination.
+    #     """
+    #     opp_node = other_closed.get(node.position)
+    #     # opp_node = other_open.get(node.position)
+    #     if opp_node:
+    #         cost = node.g + opp_node.g
+    #         if cost < self.UP:
+    #             self.UP = cost
+    #             self.meeting_node = node
+    #             return True
+    #
+    #     return False
 
-        return False
+    def check_collision(self,node: Node,other_open: Open_list,other_closed: dict) -> bool:
+        """
+        Open-list collision: update UP and tighten h on both the generating
+        neighbor and the opposite open node (f = g + h). Re-pushes opp_node
+        so the lazy heap stays ordered.
+        """
+        opp_node = other_open.get(node.position)
+        # opp_node = other_closed.get(node.position)
+        if not opp_node:
+            return False
+
+        cost = node.g + opp_node.g
+        if cost < self.UP:
+            self.UP = cost
+            self.meeting_node = node
+
+        self._assign_h(node, opp_node.g, reason="collision_current")
+
+        opp_direction = 1 - self.direction
+        self._assign_h(opp_node, node.g, reason="collision_opp")
+        self.add_to_open_dir(opp_node, opp_direction)
+
+        return True
 
     def decide_direction(self) -> int:
         """
         Abstract: Logic to choose which frontier to expand next.
         Returns 0 (Forward) or 1 (Backward).
         """
+        # return 1 if self.direction == 0 else 0
+
         # 1. Handle Empty Lists
         if self.open_f.is_empty(): return 1
         if self.open_b.is_empty(): return 0
@@ -71,8 +97,8 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
     def add_to_open_dir(self, vn: Node, direction: int) -> None:
         super().add_to_open_dir(vn, direction)
 
-    def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True):
-        super().add_to_close_dir(vn, direction, is_expended)
+    def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True, check_opp_closed: bool = True):
+        super().add_to_close_dir(vn, direction, is_expended, check_opp_closed)
         if is_expended:
             if direction == 0:
                 self.last_iteration_f += 1
@@ -298,7 +324,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             if existing_in_open and neighbor.g >= existing_in_open.g:
                 continue
 
-            self.check_collision(neighbor,opp_open ,opp_closed)
+            self.check_collision(neighbor, opp_open, opp_closed, direction)
             self.add_to_open_dir(neighbor, direction)
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:

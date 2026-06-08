@@ -24,8 +24,8 @@ class DebuggerVisualizationRunner(VisualizationRunner):
     Time-travel debugger.
 
     Controls:
-      - Right arrow: Step Forward (advance one EXP iteration)
-      - Left arrow:  Step Back   (undo one EXP iteration)
+      - Right arrow: Step / hold to advance slowly (~4/s)
+      - Left arrow:  Step back / hold to rewind slowly (~4/s)
       - R:           Reset search
       - Mouse:       Pan / zoom (inherited)
       - Esc:         Quit
@@ -44,6 +44,11 @@ class DebuggerVisualizationRunner(VisualizationRunner):
         self._active_drag_button: Optional[int] = None
         self._left_press_pos: Optional[Tuple[int, int]] = None
         self._left_drag_armed: bool = False
+        self._hold_forward = False
+        self._hold_back = False
+        self._hold_repeat_delay = 0.35
+        self._hold_step_interval = 0.25
+        self._hold_step_at = 0.0
 
     # region Setup
 
@@ -77,6 +82,9 @@ class DebuggerVisualizationRunner(VisualizationRunner):
         self._left_press_pos = None
         self._left_drag_armed = False
         self.is_dragging = False
+        self._hold_forward = False
+        self._hold_back = False
+        self._hold_step_at = 0.0
 
         print(f"--- Debug Mode: {self.AlgorithmClass.__name__} ---")
 
@@ -189,34 +197,80 @@ class DebuggerVisualizationRunner(VisualizationRunner):
                     self.running = False
 
                 elif event.key == pygame.K_RIGHT:
-                    t0 = time.perf_counter()
-                    self.controller.step_forward()
-                    self.elapsed_time += (time.perf_counter() - t0)
-                    self._sync_path_from_controller()
+                    if self.controller is not None:
+                        t0 = time.perf_counter()
+                        self.controller.step_forward()
+                        self.elapsed_time += (time.perf_counter() - t0)
+                        self._sync_path_from_controller()
+                    now = time.perf_counter()
+                    self._hold_forward = True
+                    self._hold_back = False
+                    self._hold_step_at = now + self._hold_repeat_delay
 
                 elif event.key == pygame.K_LEFT:
-                    self.controller.step_back()
-                    self._sync_path_from_controller()
+                    if self.controller is not None:
+                        self.controller.step_back()
+                        self._sync_path_from_controller()
+                    now = time.perf_counter()
+                    self._hold_back = True
+                    self._hold_forward = False
+                    self._hold_step_at = now + self._hold_repeat_delay
 
                 elif event.key == pygame.K_r:
                     self._reset_search()
 
                 elif event.key == pygame.K_SPACE:
-                    if self.controller is not None and not self.controller.done:
+                    if self.controller is not None and self.controller.can_step_forward:
                         self.playing = not self.playing
+
+            elif event.type == pygame.KEYUP:
+                if event.key == pygame.K_RIGHT:
+                    self._hold_forward = False
+                elif event.key == pygame.K_LEFT:
+                    self._hold_back = False
+
+    def _process_held_steps(self) -> None:
+        if self.controller is None:
+            return
+        now = time.perf_counter()
+        if now < self._hold_step_at:
+            return
+
+        if self._hold_forward and not self._hold_back:
+            if not self.controller.can_step_forward:
+                self._hold_forward = False
+                return
+            t0 = time.perf_counter()
+            self.controller.step_forward()
+            self.elapsed_time += (time.perf_counter() - t0)
+            self._sync_path_from_controller()
+        elif self._hold_back and not self._hold_forward:
+            if not self.controller.can_step_back:
+                self._hold_back = False
+                return
+            self.controller.step_back()
+            self._sync_path_from_controller()
+        else:
+            return
+
+        self._hold_step_at = now + self._hold_step_interval
 
     def _sync_path_from_controller(self) -> None:
         """Keep the runner's path/cost outputs in sync with the controller."""
         if self.controller is None:
             return
-        if self.controller.done:
+        at_end = (
+            self.controller.done
+            and self.controller.iter_idx >= self.controller.head_idx
+        )
+        if at_end:
             self.final_path = list(self.controller.final_path)
             self.final_cost = self.controller.final_cost
             if not self.logged and self.final_cost is not None:
                 self._log_results()
                 self.logged = True
         else:
-            # Stepping back from the done-state: hide the final path.
+            # Scrubbing away from the terminal state: hide the final path.
             self.final_path = []
 
     # endregion
@@ -231,12 +285,17 @@ class DebuggerVisualizationRunner(VisualizationRunner):
         while self.running:
             self._handle_input()
             if self.controller is not None:
-                if self.playing and not self.controller.done:
+                self._process_held_steps()
+                if (
+                    self.playing
+                    and self.controller.can_step_forward
+                    and not (self._hold_forward or self._hold_back)
+                ):
                     t0 = time.perf_counter()
                     self.controller.step_forward()
                     self.elapsed_time += (time.perf_counter() - t0)
                     self._sync_path_from_controller()
-                if self.controller.done:
+                if not self.controller.can_step_forward:
                     self.playing = False
             self._draw()
             self.clock.tick(self.fps)
@@ -264,8 +323,10 @@ class DebuggerVisualizationRunner(VisualizationRunner):
         # Header
         draw_text("Algorithm", self.AlgorithmClass.__name__ if self.AlgorithmClass else "None")
         draw_text("Mode", "DEBUG (time-travel)")
-        draw_text("Space=Play/Pause  Right=Step")
-        draw_text("Left=Back  R=Reset")
+        draw_text("Space=Play/Pause")
+        draw_text("Right=Step/Fwd hold  Left=Back hold")
+        draw_text("Hold step rate", "~4/s")
+        draw_text("R=Reset")
         draw_text("Auto-Play", "ON" if self.playing else "OFF")
         draw_text("Pan", "drag L/M  Zoom=scroll")
         draw_text("Pick", "short L-click map (row,col)")
