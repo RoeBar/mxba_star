@@ -18,7 +18,6 @@ from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
-from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 
 # Temporary debug tool: watch high-level h changes for a single (row, col).
 # Set to None to disable.
@@ -28,7 +27,7 @@ from core.admissibility_verifier import AdmissibilityVerifier
 
 WATCH_NODE = (41, 415)
 
-algorithm_class = MxbaeMG
+algorithm_class = MxbaeStar_CustomTie
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -183,7 +182,7 @@ def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG, MxbaeMgLE, MxbaeLL2]
+    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG, MxbaeMgLE]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
@@ -197,5 +196,5 @@ if __name__ == "__main__":
     # run_admissibility_mode()
     # run_debug_mode()
     # run_gui_mode()
-    run_fast_single()
+    # run_fast_single()
     # run_fast_batch()

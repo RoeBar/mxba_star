@@ -6,17 +6,58 @@
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/BidirectionalSearchAlgorithm.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/LowLevelMxbaeStar_CustomTie.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/LowLevelMxbaeStar_CustomTie.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/high_level_node_ll2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_mxbae_ll2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/low_level_node_ll2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/mxbae_ll2.py" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_LL2/open_list_ll2.py" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/gui/debug_visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/debug_visualization_runner.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/benchmark_resumable.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark_resumable.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/admissibility_violations.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/admissibility_violations.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_big_valid_cheack/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_big_valid_cheack/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_test03/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_test03/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_test04/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_test04_20260608_15h26m35s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_test04_20260608_15h27m27s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_valid_cheack_closed_opp_node_error_off/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_valid_cheack_closed_opp_node_error_off/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_valid_cheack_closed_opp_node_error_off_20260608_04h24m55s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_valid_cheack_closed_opp_node_error_off_20260608_04h27m49s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/MxbaeMG_valid_cheack_closed_opp_node_error_off_20260608_04h27m49s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_City_min120_max250_5m_30s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_City_min120_max250_5m_30s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_dao_min120_max250_5m_50s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_dao_min120_max250_5m_50s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_maze_5m_50s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_maze_5m_50s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_room_5m_30s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxaStar_MxbaeMG_room_5m_30s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxbaeMG_Mxa_5m_50S_random/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/MxbaeMG_Mxa_5m_50S_random/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/WARFRAME/MxaStar_WARFRAME_min120_max250_5m_50s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/WARFRAME/MxaStar_WARFRAME_min120_max250_5m_50s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/WARFRAME/MxaStar_WARFRAME_min120_max250_5m_50s_20260517_22h44m34s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/WARFRAME/MxaStar_WARFRAME_min120_max250_5m_50s_20260517_22h44m34s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/WARFRAME/MxbaeMG_WARFRAME_min120_max250_5m_50s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/WARFRAME/MxbaeMG_WARFRAME_min120_max250_5m_50s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/random/MxbaeMG_random_min120_max250_5m_50s_20260517_19h14m29s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/Mxa_vs_MxbaeMG/random/MxbaeMG_random_min120_max250_5m_50s_20260517_19h14m29s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/MXA_All_Maps_min80_max220_5m_30s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/MXA_All_Maps_min80_max220_5m_30s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/MXA_vs_MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/benchmark_general_MXBAE_LE_vs_MXA_LE/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/benchmark_general_MXBAE_LE_vs_MXA_LE/benchmark_summary.txt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/scenarios_warframe-room-random-maze-dao-City_min80_max220_5m_30s.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/All_Maps_min80_max220_5m_30s.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -56,6 +97,9 @@
   &quot;associatedIndex&quot;: 2
 }</component>
   <component name="ProjectId" id="3AJQws1B8HfwUgdVQM8pC8KFreB" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
@@ -142,7 +186,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_MxbaeMG_big_valid_check_errors.csv --algorithms MxbaeMG --cores 6 --timeout 500 --max-cost 250 --run-name MxbaeMG_test04" />
+      <option name="PARAMETERS" value="--list-file tests/scenario_lists/All_Maps_min80_max220_5m_30s.csv --algorithms MxbaeMG --cores 6 --timeout 500 --max-cost 250 --run-name MG_min_f" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />

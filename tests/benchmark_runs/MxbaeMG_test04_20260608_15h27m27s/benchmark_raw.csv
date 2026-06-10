@@ -1,3 +1,0 @@
-map_type,instance,algorithm,map,start,goal,time,cost,start_h,generated,expanded,expanded_forward,expanded_backward,walls_added,sensing,lazy_switch,local_generated,local_expanded,local_walls,direction_flip_count,optimal_cost_expected,status,Error_Note
-random,1,MxbaeMG,random512-15-7.map,209_201,405_200,19.52879,221,197,1796,895,441,454,347,2158,2699,2182497,1544458,176541,383,221,SUCCESS,
-random,2,MxbaeMG,random512-30-7.map,376_103,221_76,52.8405,208,182,1521,944,493,451,661,2191,2565,4905164,4264131,305595,257,208,SUCCESS,

@@ -31,7 +31,6 @@ from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
-from algorithms.MXBAE_Star.MXBAE_LL2.mxbae_ll2 import MxbaeLL2
 
 # CLI: name -> class (used by --algorithms)
 ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
@@ -44,7 +43,6 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxbaeMGFullOpen": MxbaeMGFullOpen,
     "MxbaeMgLE": MxbaeMgLE,
     "MxbaeMGFullOpenLE": MxbaeMGFullOpenLE,
-    "MxbaeLL2": MxbaeLL2,
 }
 
 CSV_HEADERS = [

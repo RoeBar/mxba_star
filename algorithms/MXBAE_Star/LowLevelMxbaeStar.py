@@ -106,7 +106,7 @@ class LowLevelMxbaeStar(AStar):
 
     def base_h_func_min_max(self, p1: Tuple, p2: Tuple) -> Tuple[int, int, int]:
         base_md = super().base_h_func_min_max(p1, p2)
-        opp_node = self.opp_closed.get(p1) #self.opp_open.get(p1)
+        opp_node = self.opp_closed.get(p1)
         if opp_node:
             return opp_node.g , base_md[1], base_md[2]
 

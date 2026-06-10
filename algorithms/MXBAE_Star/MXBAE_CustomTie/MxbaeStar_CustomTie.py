@@ -24,12 +24,13 @@ class MxbaeStar_CustomTie(BidirectionalSearchAlgorithm):
         self.latest_oracle_path = []
         self.dimensions = dimensions
 
-    def check_collision(self, node: Node, other_closed: dict) -> bool:
+    def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
         """
         Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
         Open-list g-values are tentative and can cause premature UP <= LB termination.
         """
-        opp_node = other_closed.get(node.position)
+        # opp_node = other_closed.get(node.position)
+        opp_node = other_open.get(node.position)
         if opp_node:
             cost = node.g + opp_node.g
             if cost < self.UP:
@@ -262,7 +263,7 @@ class MxbaeStar_CustomTie(BidirectionalSearchAlgorithm):
             if existing_in_open and neighbor.g >= existing_in_open.g:
                 continue
 
-            self.check_collision(neighbor, opp_closed)
+            self.check_collision(neighbor, opp_open,opp_closed)
             self.add_to_open_dir(neighbor, direction)
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
