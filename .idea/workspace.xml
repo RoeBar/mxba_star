@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -134,7 +135,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--list-file tests/scenario_lists/All_Maps_min80_max220_5m_30s.csv --algorithms MxbaeStar_CustomTie --cores 6 --timeout 300 --max-cost 250 --run-name MxbaeStar_CustomTie_All_Maps_min80_max220_5m_30s" />
+      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_warframe-maze-random-City-dao-room_min50_max250_1m_30s.csv --algorithms MxbaeStar_CustomTie --cores 8 --timeout 700 --max-cost 250 --run-name CT_alt_cheack" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -182,7 +183,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/generate_scenario_list.py" />
-      <option name="PARAMETERS" value="--map-types random --maps-per-type 80 --scenarios-per-map 30 --min-cost 80 --max-cost 220" />
+      <option name="PARAMETERS" value="--map-types warframe maze random City dao room --maps-per-type 1 --scenarios-per-map 30 --min-cost 50 --max-cost 250" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />

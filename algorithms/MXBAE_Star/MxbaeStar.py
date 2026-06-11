@@ -30,8 +30,9 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
         Open-list g-values are tentative and can cause premature UP <= LB termination.
         """
-        # opp_node = other_closed.get(node.position)
-        opp_node = other_open.get(node.position)
+        opp_node = other_closed.get(node.position)
+        if not opp_node:
+            opp_node = other_open.get(node.position)
         if opp_node:
             cost = node.g + opp_node.g
             if cost < self.UP:
@@ -70,7 +71,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         Abstract: Logic to choose which frontier to expand next.
         Returns 0 (Forward) or 1 (Backward).
         """
-        # return 1 if self.direction == 0 else 0
+        return 1 if self.direction == 0 else 0
 
         # 1. Handle Empty Lists
         if self.open_f.is_empty(): return 1
