@@ -1,97 +1,21 @@
 import math
-from typing import Generator, Tuple, Optional
-from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
+from typing import Tuple, Optional
+from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MXBAE_CustomTie.LowLevelMxbaeStar_CustomTie import LowLevelMxbaeStar_CustomTie
 from core.data_structures.Node import Node
-from core.data_structures.Open_list import Open_list
 
 
-class MxbaeStar_CustomTie(BidirectionalSearchAlgorithm):
+class MxbaeStar_CustomTie(MxbaeStar):
     """
     MXBAE* GC variant with custom, direction-specific tie-breaking.
     High-Level: minimum-gap tie-break (populates Node.frontier_gap from the
     Oracle's exact collision gap cost).
     Low-Level: high-h tie-break (via LowLevelMxbaeStar_CustomTie / OracleNode).
+
+    Inherits all shared bidirectional logic from MxbaeStar; only the methods
+    that depend on the gap-aware Oracle (and the resulting frontier_gap
+    tie-break) are overridden here.
     """
-    def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
-        super().__init__(grid, start_pos, goal_pos, dimensions)
-        self.last_iteration_f = 0    # like in MXA* used to check (if, need to call calc_h)
-        self.last_iteration_b = 0
-
-        self.cache_f = {}       # like MXA* Value = (h_value, wall_count)
-        self.cache_b = {}
-
-        self.latest_oracle_path = []
-        self.dimensions = dimensions
-
-    def check_collision(self, node: Node, other_open: Open_list, other_closed: dict) -> bool:
-        """
-        Only updates UP using closed-list g-values (proven optimal with consistent heuristics).
-        Open-list g-values are tentative and can cause premature UP <= LB termination.
-        """
-        # opp_node = other_closed.get(node.position)
-        opp_node = other_open.get(node.position)
-        if opp_node:
-            cost = node.g + opp_node.g
-            if cost < self.UP:
-                self.UP = cost
-                self.meeting_node = node
-                return True
-
-        return False
-
-    def decide_direction(self) -> int:
-        """
-        Abstract: Logic to choose which frontier to expand next.
-        Returns 0 (Forward) or 1 (Backward).
-        """
-        # 1. Handle Empty Lists
-        if self.open_f.is_empty(): return 1
-        if self.open_b.is_empty(): return 0
-
-        # 2. Lowest F-Score
-        f_val = self.open_f.peek().f
-        b_val = self.open_b.peek().f
-
-        if f_val < b_val:
-            return 0
-        elif b_val < f_val:
-            return 1
-
-        # 3. Smallest Open List Size
-        if len(self.open_f) < len(self.open_b):
-            return 0
-        elif len(self.open_b) < len(self.open_f):
-            return 1
-
-        # 4. Momentum (Keep current direction, default to Forward if starting)
-        return 0 if self.direction == -1 else self.direction
-
-    def add_to_open_dir(self, vn: Node, direction: int) -> None:
-        super().add_to_open_dir(vn, direction)
-
-    def add_to_close_dir(self, vn: Node, direction: int, is_expended: bool = True, check_opp_closed: bool = True):
-        super().add_to_close_dir(vn, direction, is_expended, check_opp_closed)
-        if is_expended:
-            if direction == 0:
-                self.last_iteration_f += 1
-            else:
-                self.last_iteration_b += 1
-
-    def is_wall(self,position:Tuple[int, ...]) ->bool:
-        """
-        Overrides base is_wall to track when a NEW wall is discovered.
-        If a new wall is found, both caches are invalidated.
-        """
-        was_known = position in self.sensing
-
-        is_obstacle = super().is_wall(position)
-
-        if is_obstacle and not was_known:
-            self.last_iteration_f += 1
-            self.last_iteration_b += 1
-
-        return is_obstacle
 
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
@@ -265,76 +189,3 @@ class MxbaeStar_CustomTie(BidirectionalSearchAlgorithm):
 
             self.check_collision(neighbor, opp_open,opp_closed)
             self.add_to_open_dir(neighbor, direction)
-
-    def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
-        # 1. Initialize stats and bidirectional structures
-        self.init_stats()
-        self.start_g = start_g
-        self.vs = Node(vs.position)
-        self.vg = Node(vg.position)
-
-        # 2. Setup Forward Start Node
-        self.vs.g = 0
-        self.vs.md = self.base_h_func_min_max(self.vs.position, self.vg.position)
-        self.vs.h = self.vs.md[0]
-        self.vs.generation_iteration = self.last_iteration_f
-        self.add_to_open_dir(self.vs, direction=0)
-        self.start_h = self.vs.h
-
-        # 3. Setup Backward Start Node
-        self.vg.g = 0
-        self.vg.md = self.base_h_func_min_max(self.vg.position, self.vs.position)
-        self.vg.h = self.vg.md[0]
-        self.vg.generation_iteration = self.last_iteration_b
-        self.add_to_open_dir(self.vg, direction=1)
-
-        # Initial state yield: shows vs/vg in their open lists before any EXP
-        if self.visualize:
-            yield {
-                'current_node': None,
-                'path': None
-            }
-        self.UP = math.inf
-        self.LB = 0
-        # 4. Main Bidirectional Loop
-        while not self.open_f.is_empty() and not self.open_b.is_empty():
-            if self.UP <= self.LB:
-                break
-            vn = self.get_next_expansion_node()
-            if vn is None:
-                break
-            # 5. Expand Node
-            self.add_to_close_dir(vn, self.direction)
-            self.expand_d(vn, self.direction)
-
-            #  Update Bound LB & Halt Check
-            if not self.open_f.is_empty() and not self.open_b.is_empty():
-                f_min_f = self.open_f.peek().f
-                b_min_f = self.open_b.peek().f
-                self.LB = max(f_min_f, b_min_f)
-
-            # Yield AFTER full expansion: pop + all neighbors visible in one step
-            if self.visualize:
-                yield {
-                    'current_node': vn,
-                    'path': None
-                }
-
-        # 7. Search Complete - Format Output
-        if self.UP < math.inf:
-            final_path = self.merge_paths()
-            final_state = {
-                'path': final_path,
-                'cost': self.UP
-            }
-        else:
-            final_state = {
-                'path': [],
-                'cost': -1
-            }
-
-        # Yield final path for GUI
-        if self.visualize:
-            yield final_state
-
-        return final_state

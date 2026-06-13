@@ -28,7 +28,6 @@ from core.scen_parser import ScenParser
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
 
@@ -41,8 +40,6 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
     "MxbaeMG": MxbaeMG,
     "MxbaeMGFullOpen": MxbaeMGFullOpen,
-    "MxbaeMgLE": MxbaeMgLE,
-    "MxbaeMGFullOpenLE": MxbaeMGFullOpenLE,
 }
 
 CSV_HEADERS = [

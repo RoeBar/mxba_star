@@ -29,7 +29,6 @@ from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
@@ -42,8 +41,6 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
     "MxbaeMG": MxbaeMG,
-    "MxbaeMgLE": MxbaeMgLE,
-    "MxbaeMGFullOpenLE": MxbaeMGFullOpenLE,
     "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
 }
 

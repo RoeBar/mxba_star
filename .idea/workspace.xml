@@ -5,8 +5,26 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/mxbae_star02.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mxbae_star02.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/CT_alt_cheack/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/CT_alt_cheack/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/Mxa_vs_MG_OG_alt_cheack/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/Mxa_vs_MG_OG_alt_cheack/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/MXA_All_Maps_min80_max220_5m_30s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/MXA_All_Maps_min80_max220_5m_30s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/MG/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/MG/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/MxaStar_vs_MxbaeStar_vs_MxbaeMG/benchmark_means_table.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/MxaStar_vs_MxbaeStar_vs_MxbaeMG/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/MxaStar_vs_MxbaeStar_vs_MxbaeMG_vs_CustomTie/benchmark_means_table.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/MxaStar_vs_MxbaeStar_vs_MxbaeMG_vs_CustomTie/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/customTie/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/customTie/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/original/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/MXA_vs_3_type_of_MXBAE/min_f/original/benchmark_summary.txt" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -104,7 +122,6 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.11 (mxbae_star02)" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -128,14 +145,13 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.11 (mxbae_star02)" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
-      <option name="IS_MODULE_SDK" value="false" />
+      <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_warframe-maze-random-City-dao-room_min50_max250_1m_30s.csv --algorithms MxbaeStar_CustomTie --cores 8 --timeout 700 --max-cost 250 --run-name CT_alt_cheack" />
+      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_warframe-maze-random-City-dao-room_min50_max250_1m_30s.csv --algorithms MxaStar --cores 8 --timeout 700 --max-cost 250 --run-name Mxa" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -152,7 +168,6 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.11 (mxbae_star02)" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -176,7 +191,6 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.11 (mxbae_star02)" />
       <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
@@ -200,7 +214,6 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="SDK_NAME" value="Python 3.13 (mxbae_star02)" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />

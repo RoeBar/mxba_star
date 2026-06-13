@@ -1,0 +1,8 @@
+Algorithm,Run_Label,sensing,generated,expanded,n_success
+MxaStar,Mxa,803.32,673.87,390.13,180
+MxbaeMG,MG_alt,781.09,655.31,337.43,180
+MxbaeMG,MG_min_f,819.04,691.56,379.15,180
+MxbaeStar,OG_alt,934.76,801.63,399.39,180
+MxbaeStar,OG_min_f,982.6,846.14,439.27,180
+MxbaeStar_CustomTie,CT_alt_cheack,778.23,654.99,339.91,177
+MxbaeStar_CustomTie,CT_min_f_cheack,833.6,709.03,389.79,177

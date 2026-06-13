@@ -17,7 +17,6 @@ from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMgLE import MxbaeMgLE, MxbaeMGFullOpenLE
 
 # Temporary debug tool: watch high-level h changes for a single (row, col).
 # Set to None to disable.
@@ -83,11 +82,6 @@ goal_pos = (124, 149)
 # map_file = r"maps/random/random_map/random512-30-1.map"
 # start_pos =(4,407) # optimal 194
 # goal_pos =(140,385)
-
-# MxbaeMgLE not optimal.
-# map_file = r"maps/random/random_map/random512-25-8.map"
-# start_pos = (257,147) # optimal 171
-# goal_pos = (240,285)
 
 # map_file = r"maps/random/random_map/random512-40-9.map"
 # start_pos = (226,424)
@@ -182,7 +176,7 @@ def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG, MxbaeMgLE]
+    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
