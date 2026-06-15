@@ -4,15 +4,15 @@
 # - start/goal: underscore-separated coordinates (row_col for 2D, col_row_z for 3D — see core/benchmark.py _parse_list_file)
 # - Lines starting with # are comments and will be skipped
 map_file,start,goal
- maps/random/random_map/random512-35-0.map,347_448,350_334
- maps/random/random_map/random512-25-0.map,410_314,443_188
- maps/random/random_map/random512-30-5.map,511_78,379_116
- maps/random/random_map/random512-40-9.map,226_424,269_334
- maps/random/random_map/random512-30-3.map,57_144,131_228
- maps/random/random_map/random512-30-1.map,4_407,140_385
+# maps/random/random_map/random512-35-0.map,347_448,350_334
+# maps/random/random_map/random512-25-0.map,410_314,443_188
+# maps/random/random_map/random512-30-5.map,511_78,379_116
+# maps/random/random_map/random512-40-9.map,226_424,269_334
+# maps/random/random_map/random512-30-3.map,57_144,131_228
+# maps/random/random_map/random512-30-1.map,4_407,140_385
  # test LE
- maps/random/random_map/random512-35-9.map,114_35,124_149
+# maps/random/random_map/random512-35-9.map,114_35,124_149
  maps/random/random_map/random512-15-6.map,324_57,485_56
- maps/random/random_map/random512-15-8.map,308_170,150_186
- maps/random/random_map/random512-25-8.map,257_147,240_285
- maps/random/random_map/random512-20-8.map,416_507,377_353
+# maps/random/random_map/random512-15-8.map,308_170,150_186
+# maps/random/random_map/random512-25-8.map,257_147,240_285
+# maps/random/random_map/random512-20-8.map,416_507,377_353

@@ -15,8 +15,11 @@ from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 #MXBAE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
+from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE, MxbaeMGFullOpenLE
 
 # Temporary debug tool: watch high-level h changes for a single (row, col).
 # Set to None to disable.

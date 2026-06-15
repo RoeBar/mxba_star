@@ -1,0 +1,28 @@
+====================================================================================================
+Map Type: RANDOM | Total Scenarios Sampled: 1
+====================================================================================================
+Pair: MxaStarLE (A) vs MxbaeStar_CustomTieLE (B) | Shared Valid Runs: 0
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+(No common successful runs to compare)
+
+Pair: MxaStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 0
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+(No common successful runs to compare)
+
+Pair: MxbaeStar_CustomTieLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 0
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+(No common successful runs to compare)
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Random - 1 Total Scenarios Sampled):
+ * MxaStarLE :   0 Succeeded |  0 Timeouts |  0 Suboptimal |  1 Errors
+ * MxbaeStar_CustomTieLE:   0 Succeeded |  0 Timeouts |  0 Suboptimal |  1 Errors
+ * MxbaeMGLE :   0 Succeeded |  0 Timeouts |  0 Suboptimal |  1 Errors
+====================================================================================================
+

@@ -28,8 +28,11 @@ from core.scen_parser import ScenParser
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
+from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
 
 # CLI: name -> class (used by --algorithms)
 ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
@@ -37,8 +40,11 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStar": MxaStar,
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
+    "MxbaeStarLE": MxbaeStarLE,
     "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
+    "MxbaeStar_CustomTieLE": MxbaeStar_CustomTieLE,
     "MxbaeMG": MxbaeMG,
+    "MxbaeMGLE": MxbaeMGLE,
     "MxbaeMGFullOpen": MxbaeMGFullOpen,
 }
 

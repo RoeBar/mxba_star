@@ -28,8 +28,11 @@ from core.scen_parser import ScenParser
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG
+from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
+from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
@@ -40,8 +43,11 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStar": MxaStar,
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
+    "MxbaeStarLE": MxbaeStarLE,
     "MxbaeMG": MxbaeMG,
+    "MxbaeMGLE": MxbaeMGLE,
     "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
+    "MxbaeStar_CustomTieLE": MxbaeStar_CustomTieLE,
 }
 
 
