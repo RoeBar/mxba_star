@@ -6,10 +6,9 @@
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark_resumable.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark_resumable.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/benchmark_comparison_table.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/benchmark_comparison_table.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_LE/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/benchmark_runs/test_LE/benchmark_raw.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_LE/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/benchmark_runs/test_LE/benchmark_summary.txt" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -136,7 +135,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_warframe-maze-random-City-dao-room_min50_max250_2m_30s.csv --algorithms MxaStarLE,MxbaeStar_CustomTieLE,MxbaeMGLE,MxaStar --cores 8 --timeout 1200 --max-cost 250 --run-name test_LE" />
+      <option name="PARAMETERS" value="--list-file tests/scenario_lists/scenarios_warframe-maze-random-City-dao-room_min50_max250_2m_30s.csv --algorithms MxbaeStarLE --cores 8 --timeout 600 --max-cost 250 --run-name test_MxbaeLE" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />

@@ -3,14 +3,20 @@ Compare multiple benchmark_raw.csv files run on the same scenario list.
 
 Each input file is tagged with a unique Run_Label so that identically named
 algorithms coming from different files are never mixed. The tool filters to
-successful runs, groups by (Run_Label, algorithm), and reports the mean of the
-sensing / generated / expanded metrics.
+successful runs, groups by (Run_Label, algorithm, map_type), and writes a wide
+pivot table per Run_Label: algorithms in column 1, metrics as sub-rows in
+column 2, map types as data columns.
 
 Run from repository root:
     python scripts/benchmark_comparison_table.py \
+        --files tests/benchmark_runs/test_LE/benchmark_raw.csv \
+        --output tests/benchmark_runs/test_LE/comparison_table.csv
+
+Multi-run (one CSV per label):
+    python scripts/benchmark_comparison_table.py \
         --files tests/benchmark_runs/OG_alt/benchmark_raw.csv \
                 tests/benchmark_runs/OG_min_f/benchmark_raw.csv \
-        --labels Baseline Modified_LL \
+        --labels OG_alt OG_min_f \
         --output tests/benchmark_runs/comparison_table.csv
 """
 
@@ -33,6 +39,10 @@ METRIC_ALIASES: Dict[str, List[str]] = {
     "expanded": ["expanded", "expand", "expanded_nodes"],
 }
 METRICS: List[str] = list(METRIC_ALIASES)
+METRIC_ORDER: List[str] = ["sensing", "expanded", "generated"]
+
+MAP_TYPE_ALIASES: List[str] = ["map_type", "maptype", "map type"]
+MAP_TYPE_ORDER: List[str] = ["city", "dao", "maze", "random", "room", "warframe"]
 
 ALGORITHM_ALIASES: List[str] = ["algorithm"]
 STATUS_ALIASES: List[str] = ["status"]
@@ -52,16 +62,24 @@ def warn(message: str) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     epilog = (
-        "All files are assumed to come from the same scenario list.\n\n"
-        "Example:\n"
+        "All files are assumed to come from the same scenario list.\n"
+        "Output is a wide table per Run_Label: Algorithm | Metric | map types.\n\n"
+        "Example (single run):\n"
+        "  python scripts/benchmark_comparison_table.py \\\n"
+        "    --files tests/benchmark_runs/test_LE/benchmark_raw.csv \\\n"
+        "    --output tests/benchmark_runs/test_LE/comparison_table.csv\n\n"
+        "Example (multi-run — writes comparison_table_<label>.csv per file):\n"
         "  python scripts/benchmark_comparison_table.py \\\n"
         "    --files tests/benchmark_runs/OG_alt/benchmark_raw.csv \\\n"
         "            tests/benchmark_runs/OG_min_f/benchmark_raw.csv \\\n"
-        "    --labels Baseline Modified_LL \\\n"
+        "    --labels OG_alt OG_min_f \\\n"
         "    --output tests/benchmark_runs/comparison_table.csv"
     )
     parser = argparse.ArgumentParser(
-        description="Compare benchmark_raw.csv files by (Run_Label, algorithm) mean metrics.",
+        description=(
+            "Compare benchmark_raw.csv files; wide pivot table per Run_Label "
+            "with map-type columns."
+        ),
         epilog=epilog,
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
@@ -85,6 +103,17 @@ def build_parser() -> argparse.ArgumentParser:
         "--output",
         metavar="FILE",
         help="Optional path to save the comparison table as CSV.",
+    )
+    parser.add_argument(
+        "--exclude-algorithms",
+        nargs="+",
+        metavar="NAME",
+        help="Drop rows whose algorithm name matches exactly (after SUCCESS filter).",
+    )
+    parser.add_argument(
+        "--combine",
+        action="store_true",
+        help="Merge multiple input files into one wide table (single output).",
     )
     return parser
 
@@ -128,6 +157,13 @@ def load_labeled_frame(path: Path, label: str) -> pd.DataFrame:
     elif algo_col != "algorithm":
         rename[algo_col] = "algorithm"
 
+    map_type_col = find_column(df, MAP_TYPE_ALIASES)
+    if map_type_col is None:
+        warn(f"{rel}: no 'map_type' column found; rows will use '<unknown>'.")
+        df["map_type"] = "<unknown>"
+    elif map_type_col != "map_type":
+        rename[map_type_col] = "map_type"
+
     status_col = find_column(df, STATUS_ALIASES)
     if status_col is None:
         warn(f"{rel}: no 'status' column found; cannot filter for SUCCESS, keeping all rows.")
@@ -144,6 +180,7 @@ def load_labeled_frame(path: Path, label: str) -> pd.DataFrame:
     if rename:
         df = df.rename(columns=rename)
 
+    df["map_type"] = df["map_type"].astype(str).str.strip().str.lower()
     df["Run_Label"] = label
     return df
 
@@ -163,37 +200,98 @@ def filter_successful(df: pd.DataFrame) -> pd.DataFrame:
     return df[mask]
 
 
-def aggregate(df: pd.DataFrame) -> pd.DataFrame:
-    # Ensure all metric columns exist (missing ones become NaN) and are numeric.
+def exclude_algorithms(df: pd.DataFrame, names: Optional[List[str]]) -> pd.DataFrame:
+    if not names:
+        return df
+    excluded = set(names)
+    before = len(df)
+    filtered = df[~df["algorithm"].isin(excluded)]
+    dropped = before - len(filtered)
+    if dropped:
+        print(f"Excluded {dropped} rows for algorithms: {', '.join(sorted(excluded))}")
+    return filtered
+
+
+def aggregate_by_map_type(df: pd.DataFrame) -> pd.DataFrame:
+    """Long table: mean metrics per (Run_Label, algorithm, map_type)."""
+    df = df.copy()
     for metric in METRICS:
         if metric not in df.columns:
             df[metric] = pd.NA
         df[metric] = pd.to_numeric(df[metric], errors="coerce")
 
-    grouped = df.groupby(["Run_Label", "algorithm"], dropna=False)
-    means = grouped[METRICS].mean()
-    counts = grouped.size().rename("n_success")
-
-    table = means.join(counts).reset_index()
-    table[METRICS] = table[METRICS].round(2)
-    table = table.rename(columns={"algorithm": "Algorithm"})
-
-    ordered_cols = ["Algorithm", "Run_Label", *METRICS, "n_success"]
-    table = table[ordered_cols]
-    table = table.sort_values(["Algorithm", "Run_Label"]).reset_index(drop=True)
-    return table
+    grouped = df.groupby(["Run_Label", "algorithm", "map_type"], dropna=False)
+    means = grouped[METRICS].mean().round(2)
+    return means.reset_index()
 
 
-def write_output(table: pd.DataFrame, output: Optional[str]) -> None:
-    if output:
-        out_path = resolve_path(output)
-        out_path.parent.mkdir(parents=True, exist_ok=True)
+def map_type_columns(long_df: pd.DataFrame) -> List[str]:
+    """Stable map-type column order: known types first, then any extras from data."""
+    present = set(long_df["map_type"].dropna().unique())
+    ordered = [mt for mt in MAP_TYPE_ORDER if mt in present]
+    extras = sorted(present - set(MAP_TYPE_ORDER))
+    return ordered + extras
+
+
+def pivot_to_wide(long_df: pd.DataFrame, run_label: str) -> pd.DataFrame:
+    """Build wide layout for one Run_Label: Algorithm | Metric | map-type columns."""
+    subset = long_df[long_df["Run_Label"] == run_label]
+    map_types = map_type_columns(subset)
+
+    rows: List[Dict[str, object]] = []
+    for algo in sorted(subset["algorithm"].unique()):
+        algo_data = subset[subset["algorithm"] == algo]
+        for i, metric in enumerate(METRIC_ORDER):
+            row: Dict[str, object] = {
+                "Algorithm": algo if i == 0 else "",
+                "Metric": metric,
+            }
+            for mt in map_types:
+                mt_rows = algo_data[algo_data["map_type"] == mt]
+                if mt_rows.empty or metric not in mt_rows.columns:
+                    row[mt] = ""
+                else:
+                    value = mt_rows[metric].iloc[0]
+                    row[mt] = "" if pd.isna(value) else value
+            rows.append(row)
+
+    columns = ["Algorithm", "Metric", *map_types]
+    return pd.DataFrame(rows, columns=columns)
+
+
+def output_path_for_label(base_output: Path, label: str, multi_run: bool) -> Path:
+    if multi_run:
+        return base_output.with_name(f"{base_output.stem}_{label}{base_output.suffix}")
+    return base_output
+
+
+def write_outputs(
+    long_df: pd.DataFrame,
+    labels: List[str],
+    output: Optional[str],
+    multi_run: bool,
+) -> None:
+    tables = {label: pivot_to_wide(long_df, label) for label in labels}
+
+    if not output:
+        for label, table in tables.items():
+            if multi_run:
+                print(f"\n=== Run_Label: {label} ===")
+            print(table.to_string(index=False))
+        return
+
+    base_path = resolve_path(output)
+    base_path.parent.mkdir(parents=True, exist_ok=True)
+
+    for label, table in tables.items():
+        out_path = output_path_for_label(base_path, label, multi_run)
         table.to_csv(out_path, index=False)
-        print(f"Comparison table written to: {os.path.relpath(out_path, PROJECT_ROOT)}")
-        print(f"Rows: {len(table)} (one per Run_Label + Algorithm combination)")
-    else:
-        # Console table rendering is intentionally minimal (no tabulate dependency).
-        print(table.to_string(index=False))
+        rel = os.path.relpath(out_path, PROJECT_ROOT)
+        algo_count = table["Algorithm"].astype(str).str.strip().ne("").sum()
+        print(
+            f"Comparison table written to: {rel} "
+            f"({algo_count} algorithms, {len(table)} rows)"
+        )
 
 
 def main() -> None:
@@ -214,14 +312,20 @@ def main() -> None:
         sys.exit(1)
 
     combined = load_all(files, labels)
+    if args.combine:
+        combined["Run_Label"] = "combined"
+        labels = ["combined"]
+
     successful = filter_successful(combined)
+    successful = exclude_algorithms(successful, args.exclude_algorithms)
 
     if successful.empty:
         print("Error: no successful rows found after filtering; nothing to aggregate.", file=sys.stderr)
         sys.exit(1)
 
-    table = aggregate(successful)
-    write_output(table, args.output)
+    long_df = aggregate_by_map_type(successful)
+    multi_run = len(labels) > 1 and not args.combine
+    write_outputs(long_df, labels, args.output, multi_run)
 
 
 if __name__ == "__main__":

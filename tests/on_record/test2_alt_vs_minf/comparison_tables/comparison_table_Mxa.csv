@@ -1,0 +1,4 @@
+Algorithm,Metric,city,dao,maze,random,room,warframe
+MxaStar,sensing,588.1,621.67,743.07,432.7,1326.9,1107.47
+,expanded,291.37,292.0,318.2,175.57,906.3,357.33
+,generated,562.63,537.9,332.3,391.77,1217.4,1001.23
