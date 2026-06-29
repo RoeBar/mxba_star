@@ -365,6 +365,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             vn = self.get_next_expansion_node()
             if vn is None:
                 break
+
             # 5. Expand Node
             self.add_to_close_dir(vn, self.direction)
             self.expand_d(vn, self.direction)

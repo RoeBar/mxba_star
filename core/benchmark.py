@@ -31,8 +31,16 @@ from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE
+from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
+from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
+from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIG import MxbaeDIG
+from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIGLE import MxbaeDIGLE
+from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
+from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
+from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
+from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
@@ -46,8 +54,16 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxbaeStarLE": MxbaeStarLE,
     "MxbaeMG": MxbaeMG,
     "MxbaeMGLE": MxbaeMGLE,
+    "MG_MultiEval": MG_MultiEval,
+    "MG_MultiEvalLE": MG_MultiEvalLE,
+    "MxbaeDIG": MxbaeDIG,
+    "MxbaeDIGLE": MxbaeDIGLE,
+    "DIG_MultiEval": DIG_MultiEval,
+    "DIG_MultiEvalLE": DIG_MultiEvalLE,
     "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
     "MxbaeStar_CustomTieLE": MxbaeStar_CustomTieLE,
+    "TD_MultiEval": TD_MultiEval,
+    "TD_MultiEvalLE": TD_MultiEvalLE,
 }
 
 

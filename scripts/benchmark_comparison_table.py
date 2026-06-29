@@ -26,7 +26,7 @@ import argparse
 import os
 import sys
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Sequence, Tuple
 
 import pandas as pd
 
@@ -231,6 +231,112 @@ def map_type_columns(long_df: pd.DataFrame) -> List[str]:
     ordered = [mt for mt in MAP_TYPE_ORDER if mt in present]
     extras = sorted(present - set(MAP_TYPE_ORDER))
     return ordered + extras
+
+
+def derive_display_name(algorithm: str, variant: str) -> str:
+    """Build suffixed algorithm label for stacked-wide tables."""
+    if variant == "alt":
+        return f"{algorithm}_alt"
+    if variant == "LE":
+        base = algorithm[:-2] if algorithm.endswith("LE") else algorithm
+        return f"{base}_LE"
+    raise ValueError(f"Unknown variant {variant!r}; expected 'alt' or 'LE'.")
+
+
+def grand_mean_for_row(row: Dict[str, object], map_types: Sequence[str]) -> float:
+    """Mean of map-type metric values in one wide-table row."""
+    values: List[float] = []
+    for mt in map_types:
+        value = row.get(mt)
+        if value in ("", None) or (isinstance(value, float) and pd.isna(value)):
+            continue
+        values.append(float(value))
+    if not values:
+        return float("nan")
+    return round(sum(values) / len(values), 2)
+
+
+def _build_display_block(
+    long_df: pd.DataFrame,
+    run_label: str,
+    display_name: str,
+    map_types: List[str],
+) -> List[Dict[str, object]]:
+    """Build three wide rows for one run/display name."""
+    subset = long_df[long_df["Run_Label"] == run_label]
+    if subset.empty:
+        raise ValueError(f"No aggregated data for Run_Label={run_label!r}.")
+
+    algo = subset["algorithm"].iloc[0]
+    algo_data = subset[subset["algorithm"] == algo]
+    rows: List[Dict[str, object]] = []
+    for i, metric in enumerate(METRIC_ORDER):
+        row: Dict[str, object] = {
+            "Algorithm": display_name if i == 0 else "",
+            "Metric": metric,
+        }
+        for mt in map_types:
+            mt_rows = algo_data[algo_data["map_type"] == mt]
+            if mt_rows.empty or metric not in mt_rows.columns:
+                row[mt] = ""
+            else:
+                value = mt_rows[metric].iloc[0]
+                row[mt] = "" if pd.isna(value) else value
+        rows.append(row)
+    return rows
+
+
+def build_stacked_wide_table(
+    long_df: pd.DataFrame,
+    run_specs: Sequence[Tuple[str, str]],
+    pairs: Optional[Sequence[Tuple[str, str]]] = None,
+    diff_column: Optional[str] = None,
+) -> pd.DataFrame:
+    """
+    Build a stacked wide table from ordered (run_label, display_name) specs.
+
+    When pairs and diff_column are set, the first name in each pair receives
+    grand_mean(first) - grand_mean(second) on each metric row.
+    """
+    map_types = map_type_columns(long_df)
+    block_cache: Dict[str, List[Dict[str, object]]] = {}
+    rows: List[Dict[str, object]] = []
+
+    for run_label, display_name in run_specs:
+        block = _build_display_block(long_df, run_label, display_name, map_types)
+        block_cache[display_name] = block
+        for row in block:
+            if diff_column:
+                row[diff_column] = ""
+            rows.append(row)
+
+    if diff_column and pairs:
+        for left, right in pairs:
+            for left_row, right_row in zip(block_cache[left], block_cache[right]):
+                left_row[diff_column] = round(
+                    grand_mean_for_row(left_row, map_types)
+                    - grand_mean_for_row(right_row, map_types),
+                    2,
+                )
+
+    columns: List[str] = ["Algorithm", "Metric", *map_types]
+    if diff_column:
+        columns.append(diff_column)
+    return pd.DataFrame(rows, columns=columns)
+
+
+def write_stacked_wide_table(
+    table: pd.DataFrame,
+    output: Path,
+) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    table.to_csv(output, index=False)
+    rel = os.path.relpath(output, PROJECT_ROOT)
+    algo_count = table["Algorithm"].astype(str).str.strip().ne("").sum()
+    print(
+        f"Comparison table written to: {rel} "
+        f"({algo_count} algorithms, {len(table)} rows)"
+    )
 
 
 def pivot_to_wide(long_df: pd.DataFrame, run_label: str) -> pd.DataFrame:

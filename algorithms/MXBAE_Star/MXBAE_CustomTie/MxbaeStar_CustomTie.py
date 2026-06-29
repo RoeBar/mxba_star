@@ -54,7 +54,7 @@ class MxbaeStar_CustomTie(MxbaeStar):
         self.local_walls += len(oracle.wall_list)
 
         # # Cache the result
-        # cache[v1.position] = (len(self.wall_list), path_len)
+        cache[v1.position] = (len(self.wall_list), path_len)
         # Oracle may return [] when pruned (min_f) or unreachable; do not wipe a
         # drawable ghost from an earlier calc_h in the same expand_d neighbor loop.
         if len(path) >= 2:

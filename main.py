@@ -20,7 +20,14 @@ from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_
 from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE, MxbaeMGFullOpenLE
-
+from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
+from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
+from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIG import MxbaeDIG
+from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIGLE import MxbaeDIGLE
+from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
+from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
+from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
+from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
 # Temporary debug tool: watch high-level h changes for a single (row, col).
 # Set to None to disable.
 from core.data_structures.Node import Node
@@ -29,7 +36,7 @@ from core.admissibility_verifier import AdmissibilityVerifier
 
 WATCH_NODE = (41, 415)
 
-algorithm_class = MxbaeStar_CustomTie
+algorithm_class = MxbaeMG
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -56,9 +63,9 @@ algorithm_class = MxbaeStar_CustomTie
 # start_pos = (374, 72) # optimal 297
 # goal_pos = (297, 23)
 
-map_file = r"maps/random/random_map/random512-35-9.map"
-start_pos = (114, 35) # optimal 168
-goal_pos = (124, 149)
+# map_file = r"maps/random/random_map/random512-35-9.map"
+# start_pos = (114, 35) # optimal 168
+# goal_pos = (124, 149)
 
 # map_file = r"maps/random/random_map/random512-15-6.map"
 # start_pos = (324,57) # optimal 176
@@ -93,6 +100,14 @@ goal_pos = (124, 149)
 # map_file = r"maps/random/random_map/random512-20-5.map"
 # start_pos = (414,356) # optimal 139
 # goal_pos = (381,256)
+
+# map_file = r"maps/maze/maze_map/maze512-1-8.map"
+# start_pos = (379,225) # optimal 98
+# goal_pos = (357,217)
+
+map_file = r"maps/random/random_map/random512-30-8.map"
+start_pos = (219,60) # optimal 143 (216, 126)
+goal_pos = (221,173)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
@@ -179,7 +194,7 @@ def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG]
+    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG, MG_MultiEval, MG_MultiEvalLE, MxbaeDIG, MxbaeDIGLE, DIG_MultiEval, DIG_MultiEvalLE]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
@@ -191,7 +206,7 @@ if __name__ == "__main__":
 
     # run_watch_mode()
     # run_admissibility_mode()
-    # run_debug_mode()
+    run_debug_mode()
     # run_gui_mode()
     # run_fast_single()
-    # run_fast_batch()
+    # run_fast_batch ()
