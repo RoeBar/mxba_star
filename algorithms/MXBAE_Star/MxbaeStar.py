@@ -184,7 +184,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         self.local_walls += len(oracle.wall_list)
 
         # # Cache the result
-        # cache[v1.position] = (len(self.wall_list), path_len)
+        cache[v1.position] = (len(self.wall_list), path_len)
         # Oracle may return [] when pruned (min_f) or unreachable; do not wipe a
         # drawable ghost from an earlier calc_h in the same expand_d neighbor loop.
         if len(path) >= 2:
@@ -299,34 +299,53 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         computes heuristics, and pushes valid neighbors onto the
         corresponding open list. The Generation-Collision variant calls
         `check_collision` at neighbor-generation time.
+
+        Heuristics are computed for every free neighbor before any of them
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)
         target_pos = self.goal_pos if direction == 0 else self.start_pos
 
+        # Pass 1: sense + calc_h for all free neighbors (no open inserts yet).
+        candidates = []
         for neighbor in self.get_neighbors_dir(vn, direction):
             if self.is_wall(neighbor.position):
                 continue
-            if self.assert_no_closed_reopen(curr_closed, neighbor, direction):
-                continue
+
             target_node = Node(target_pos)
             self._assign_h(neighbor, self.calc_h(neighbor, target_node), reason="neighbor_gen")
-            #stamp neighbor with open iteration.
             if direction == 0:
                 neighbor.generation_iteration = self.last_iteration_f
             else:
                 neighbor.generation_iteration = self.last_iteration_b
+            candidates.append(neighbor)
 
-            #prune neighbors that cannot possibly improve the UP bound
+        # Pass 2: prune and insert once every sibling has a stable h.
+        for neighbor in candidates:
             if neighbor.g + neighbor.h >= self.UP:
                 continue
-
-            # if neighbor in open/closed with better g, skip.
             existing_in_open = curr_open.get(neighbor.position)
             if existing_in_open and neighbor.g >= existing_in_open.g:
+                continue
+            if self.assert_no_closed_reopen(curr_closed, neighbor, direction):
                 continue
 
             self.check_collision(neighbor, opp_open, opp_closed)
             self.add_to_open_dir(neighbor, direction)
+
+
+    def check_node_in_opp_closed(self, vn: Node, direction: int) -> bool:
+        """
+        Checks if the node is in the opposite closed list and updates UP if so.
+        Returns True if a collision was found, False otherwise.
+        """
+        _, curr_closed, _, opp_closed = self.get_lists(direction)
+        opp_node = opp_closed.get(vn.position)
+        if opp_node:
+            return True
+        else:
+            return False
 
     def search(self, vs: Node, vg: Node, start_g: int = 0) -> Generator:
         # 1. Initialize stats and bidirectional structures
@@ -365,7 +384,8 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             vn = self.get_next_expansion_node()
             if vn is None:
                 break
-
+            if self.check_node_in_opp_closed(vn, direction=self.direction):
+                break
             # 5. Expand Node
             self.add_to_close_dir(vn, self.direction)
             self.expand_d(vn, self.direction)
