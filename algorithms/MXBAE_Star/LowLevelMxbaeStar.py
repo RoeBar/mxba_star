@@ -90,6 +90,19 @@ class LowLevelMxbaeStar(AStar):
                 for neighbor in self.get_neighbors(vn):
                     neighbor.g = vn.g + 1
                     neighbor.parent = vn
+
+                    # Diagnostic check for heuristic consistency
+                    # Calculate temporary heuristic for the neighbor to test the triangle inequality
+                    temp_h = self.base_h_func_min_max(neighbor.position, vg.position)[0]
+
+                    # If parent's h is greater than neighbor's h + cost (which is 1),
+                    # the heuristic is inconsistent and WILL cause a re-open later.
+                    if getattr(vn, 'h', 0) > 1 + temp_h:
+                        print(f"--- INCONSISTENCY DETECTED ---")
+                        print(f"Parent: {vn.position} | h={vn.h} | g={vn.g}")
+                        print(f"Neighbor: {neighbor.position} | h={temp_h} | g={neighbor.g}")
+                        print(f"Difference is {vn.h - temp_h}, which is > 1!")
+
                     if self.is_wall(neighbor):
                         self.wall_list.add(neighbor.position)
                         continue
@@ -99,9 +112,9 @@ class LowLevelMxbaeStar(AStar):
                     elif self.open_list.is_open(neighbor) and self.open_list.get(neighbor.position).g > vn.g + 1:
                         neighbor.h = self.base_h_func_min_max(neighbor.position, vg.position)[0]
                         self.add_to_open(neighbor)
-                    # elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g + 1:
-                    #     print("Error: Reopening closed node")
-                    #     raise Exception("reopen")
+                    elif neighbor.position in self.closed_list and self.closed_list[neighbor.position].g > vn.g + 1:
+                        print("Error: Reopening closed node")
+                        raise Exception("reopen")
         return math.inf, []
 
     def base_h_func_min_max(self, p1: Tuple, p2: Tuple) -> Tuple[int, int, int]:

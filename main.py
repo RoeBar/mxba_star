@@ -34,9 +34,9 @@ from core.data_structures.Node import Node
 from core.heuristic_watch import HeuristicWatch
 from core.admissibility_verifier import AdmissibilityVerifier
 
-WATCH_NODE = (41, 415)
+WATCH_NODE = (449, 76)
 
-algorithm_class = MxbaeMG
+algorithm_class = TD_MultiEval
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -105,9 +105,52 @@ algorithm_class = MxbaeMG
 # start_pos = (379,225) # optimal 98
 # goal_pos = (357,217)
 
-map_file = r"maps/random/random_map/random512-30-8.map"
-start_pos = (219,60) # optimal 143 (216, 126)
-goal_pos = (221,173)
+# map_file = r"maps/random/random_map/random512-30-8.map"
+# start_pos = (219,60) # optimal 143 (216, 126)
+# goal_pos = (221,173)
+
+# map_file = r"maps/maze/maze_map/maze512-1-8.map"
+# start_pos = (327,95) # optimal 76
+# goal_pos = (333,85)
+
+# map_file = r"maps/maze/maze_map/maze512-1-8.map"
+# start_pos = (455,339) # optimal
+# goal_pos = (439,323)
+
+# map_file = r"maps/random/random_map/random512-30-6.map"
+# start_pos = (355,210) # optimal 143 (216, 126)
+# goal_pos = (271,231)
+
+# ,159_198,232_186
+
+# map_file = r"maps/maze/maze_map/maze512-32-3.map"
+# start_pos = (109,367) # optimal 76 , bug re-open (167, 453)
+# goal_pos = (172,451)
+
+# map_file = r"maps/custom/custom_map/maze512-32-3_snapshot_scaled2.map"
+# start_pos = (8, 4)      # bug reopen (38, 48) snapshot
+# goal_pos = (39, 46)
+
+# map_file = r"maps/maze/maze_map/maze512-2-6.map"
+# start_pos = (142,243) # optimal 76 , (167, 453)
+# goal_pos = (122,266)
+
+# map_file = r"maps/room/room_map/32room_002.map"
+# start_pos = (444,468) # optimal 76 , (167, 453)
+# goal_pos = (418,365)
+
+# map_file = "maps/custom/custom_map/custom_small.map"
+# start_pos = (0, 0)
+# goal_pos = (3, 3)
+
+# map_file = r"maps/maze/maze_map/maze512-2-6.map"
+# start_pos = (434,116) # optimal 143 , (449, 76) re-open TD_multiEval
+# goal_pos = (446,73)
+
+map_file = r"maps/warframe/warframe_map/FA1.3dmap"
+start_pos = (267,235,476) # optimal 166
+goal_pos = (241,273,374)
+
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
@@ -140,7 +183,11 @@ def run_fast_single():
 
 
 def run_watch_mode():
-    """Run a single search and print the heuristic-change history for WATCH_NODE."""
+    """Run a single search and print live heuristic changes for WATCH_NODE.
+
+    Each h change for the watched cell is printed as it happens. If the search
+    hangs, Ctrl+C prints a partial history recap and exits cleanly.
+    """
     is_3d = len(start_pos) == 3
     if is_3d:
         grid_map, dimensions = load_3d_vxl_to_1d_array(map_file)
@@ -153,8 +200,11 @@ def run_watch_mode():
 
     HeuristicWatch.enable(WATCH_NODE)
     try:
-        for _ in algo.search(Node(start_pos), Node(goal_pos)):
-            pass
+        try:
+            for _ in algo.search(Node(start_pos), Node(goal_pos)):
+                pass
+        except KeyboardInterrupt:
+            print("\n[HeuristicWatch] Interrupted — partial history:")
         HeuristicWatch.dump()
     finally:
         HeuristicWatch.disable()
@@ -200,13 +250,43 @@ def run_fast_batch():
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
 
 
+def run_map_editor():
+    import pygame
+    from gui.algo_picker_runner import AlgoPickerRunner
+    from gui.map_editor_runner import MapEditorRunner
+    from gui.visualization_runner import VisualizationRunner
+
+    custom_map_dir = os.path.join("maps", "custom", "custom_map")
+    os.makedirs(custom_map_dir, exist_ok=True)
+
+    session = None
+    while True:
+        session = MapEditorRunner(width=1200, height=800, session=session).run()
+        if session is None:
+            break
+
+        while True:
+            algo_class = AlgoPickerRunner(width=1200, height=800).run(session)
+            if algo_class is None:
+                break
+
+            viz = VisualizationRunner(width=1200, height=800, cell_size=4)
+            viz.load_grid(session.grid_map, session.map_name)
+            viz.set_start_goal(session.start_pos, session.goal_pos)
+            viz.run(algo_class, quit_pygame=False)
+
+    if pygame.get_init():
+        pygame.quit()
+
+
 if __name__ == "__main__":
     if not os.path.exists("maps"):
         os.makedirs("maps")
 
     # run_watch_mode()
     # run_admissibility_mode()
-    run_debug_mode()
+    # run_debug_mode()
     # run_gui_mode()
-    # run_fast_single()
-    # run_fast_batch ()
+    run_fast_single()
+    # run_fast_batch()
+    # run_map_editor()

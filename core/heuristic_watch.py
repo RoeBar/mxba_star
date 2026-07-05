@@ -1,7 +1,7 @@
 """
 Temporary debug tool: track every high-level heuristic (h) change for a single
-watched grid cell during one search run, and print a chronological history at
-the end.
+watched grid cell during one search run, and print each change live to the
+console as it happens.
 
 Each history entry records the old/new h, why it changed (init / neighbor_gen /
 lazy_reeval), and the opposing low-level frontier node that the Oracle hit while
@@ -10,14 +10,15 @@ computing the new value (when applicable).
 Usage:
     from core.heuristic_watch import HeuristicWatch
     HeuristicWatch.enable((row, col))
-    ... run search ...
-    HeuristicWatch.dump()
+    ... run search (live lines print as h changes) ...
+    HeuristicWatch.dump()   # end-of-run recap / partial history on interrupt
     HeuristicWatch.disable()
 
 When no cell is being watched, every hook is a cheap no-op, so this adds no
 measurable overhead to benchmark runs.
 """
 import math
+import sys
 from typing import List, Optional, Tuple
 
 
@@ -52,6 +53,36 @@ def _fmt_node(summary: Optional[dict]) -> str:
     )
 
 
+def _format_entry(entry: dict) -> str:
+    """Format a single history entry for live print or dump."""
+    line = (
+        f"#{entry['seq']:<3} {entry['reason']:<13} "
+        f"h: {_fmt_h(entry['old_h'])} -> {_fmt_h(entry['new_h'])}"
+    )
+    ctx = entry["context"]
+    if ctx is None:
+        return line
+
+    direction = "Fwd" if ctx["direction"] == 0 else "Back"
+    line += (
+        f"   dir={direction}  walls={ctx['wall_count']}"
+        f"  iter_f={ctx['iter_f']} iter_b={ctx['iter_b']}"
+    )
+    if ctx.get("oracle_result") is not None:
+        line += f"  oracle={ctx['oracle_result']}"
+    collision = ctx.get("collision")
+    if collision is not None:
+        line += (
+            f"\n      collision@meet={collision.get('meet_pos')}"
+            f"  opp={_fmt_node(collision.get('opp_node'))}"
+            f"  oracle_g={_fmt_h(collision.get('oracle_g'))}"
+        )
+    else:
+        line += "\n      collision=None"
+    line += f"\n      opp_at_watch={_fmt_node(ctx.get('opp_at_watch'))}"
+    return line
+
+
 class HeuristicWatch:
     """Module-level singleton state (all attributes/methods are class-level)."""
 
@@ -64,6 +95,9 @@ class HeuristicWatch:
         cls.watch_pos = pos
         cls.history = []
         cls._pending_context = None
+        if pos is not None:
+            print(f"[HeuristicWatch] Watching {pos} (live updates on)")
+            sys.stdout.flush()
 
     @classmethod
     def disable(cls) -> None:
@@ -129,13 +163,16 @@ class HeuristicWatch:
         context = cls._pending_context
         cls._pending_context = None
 
-        cls.history.append({
+        entry = {
             "seq": len(cls.history) + 1,
             "reason": reason,
             "old_h": old_h,
             "new_h": new_h,
             "context": context,
-        })
+        }
+        cls.history.append(entry)
+        print(_format_entry(entry))
+        sys.stdout.flush()
 
     @classmethod
     def dump(cls) -> None:
@@ -143,34 +180,12 @@ class HeuristicWatch:
             print("[HeuristicWatch] No cell was being watched.")
             return
 
-        print(f"\n=== Heuristic history for {cls.watch_pos} ===")
+        print(f"\n=== Heuristic history for {cls.watch_pos} ({len(cls.history)} events) ===")
         if not cls.history:
             print("(no high-level h changes recorded for this cell)")
             return
 
         for entry in cls.history:
-            ctx = entry["context"]
-            line = (
-                f"#{entry['seq']:<3} {entry['reason']:<13} "
-                f"h: {_fmt_h(entry['old_h'])} -> {_fmt_h(entry['new_h'])}"
-            )
-            if ctx is not None:
-                direction = "Fwd" if ctx["direction"] == 0 else "Back"
-                line += (
-                    f"   dir={direction}  walls={ctx['wall_count']}"
-                    f"  iter_f={ctx['iter_f']} iter_b={ctx['iter_b']}"
-                )
-                if ctx.get("oracle_result") is not None:
-                    line += f"  oracle={ctx['oracle_result']}"
-                collision = ctx.get("collision")
-                if collision is not None:
-                    line += (
-                        f"\n      collision@meet={collision.get('meet_pos')}"
-                        f"  opp={_fmt_node(collision.get('opp_node'))}"
-                        f"  oracle_g={_fmt_h(collision.get('oracle_g'))}"
-                    )
-                else:
-                    line += "\n      collision=None"
-                line += f"\n      opp_at_watch={_fmt_node(ctx.get('opp_at_watch'))}"
-            print(line)
+            print(_format_entry(entry))
         print("=" * 40)
+        sys.stdout.flush()

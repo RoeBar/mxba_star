@@ -2,6 +2,8 @@ import pygame
 import sys
 import time
 import os
+import traceback
+from typing import List, Optional
 from algorithms.SearchAlgorithm import SearchAlgorithm
 from core.csv_logger import CSVLogger
 
@@ -75,6 +77,27 @@ class VisualizationRunner:
         self.final_cost = None
         self.elapsed_time = 0.0
         self.logged = False
+        self.error_status: Optional[str] = None
+
+    def _fit_camera_to_grid(self) -> None:
+        if not self.grid_map:
+            return
+        rows = len(self.grid_map)
+        cols = len(self.grid_map[0])
+        self.cell_size = max(1.0, min(40.0, min(self.map_area_w / cols, self.map_area_h / rows)))
+        map_pixel_w = cols * self.cell_size
+        map_pixel_h = rows * self.cell_size
+        self.camera_x = (self.map_area_w - map_pixel_w) / 2
+        self.camera_y = (self.map_area_h - map_pixel_h) / 2
+
+    def load_grid(self, grid_map: List[List[int]], map_name: str = "custom") -> None:
+        """Load an in-memory grid (e.g. from the map editor)."""
+        self.grid_map = grid_map
+        self.map_name = map_name
+        self._fit_camera_to_grid()
+        rows = len(self.grid_map)
+        cols = len(self.grid_map[0]) if self.grid_map else 0
+        print(f"Map Loaded: {self.map_name} ({rows}x{cols})")
 
     def load_map(self, file_path):
         """ Loads map and calculates an initial viewport that fits the map on screen """
@@ -101,20 +124,9 @@ class VisualizationRunner:
                 if row:
                     self.grid_map.append(row)
 
-            # --- INITIAL CAMERA SETUP ---
-            if self.grid_map:
-                rows = len(self.grid_map)
-                cols = len(self.grid_map[0])
-
-                # Calculate initial cell size so the map fits nicely in the view area
-                self.cell_size = max(1.0, min(40.0, min(self.map_area_w / cols, self.map_area_h / rows)))
-
-                # Center the camera on the map
-                map_pixel_w = cols * self.cell_size
-                map_pixel_h = rows * self.cell_size
-                self.camera_x = (self.map_area_w - map_pixel_w) / 2
-                self.camera_y = (self.map_area_h - map_pixel_h) / 2
-
+            self._fit_camera_to_grid()
+            rows = len(self.grid_map)
+            cols = len(self.grid_map[0]) if self.grid_map else 0
             print(f"Map Loaded: {self.map_name} ({rows}x{cols})")
 
         except FileNotFoundError:
@@ -177,23 +189,7 @@ class VisualizationRunner:
                 elif event.key == pygame.K_SPACE:
                     self.paused = not self.paused
                 elif event.key == pygame.K_RIGHT and self.paused:
-                    try:
-                        t0 = time.perf_counter()
-                        self.current_state = next(self.generator)
-                        self.elapsed_time += (time.perf_counter() - t0)
-
-                        if self.current_state and self.current_state.get('path') is not None:
-                            self.final_path = self.current_state['path']
-                            self.final_cost = self.current_state.get('cost', -1)
-                            if not self.logged:
-                                self._log_results()
-                                self.logged = True
-                    except StopIteration as e:
-                        if not self.logged:
-                            if e.value:
-                                self.final_cost = e.value.get('cost', -1)
-                            self._log_results()
-                            self.logged = True
+                    self._advance_search_step()
 
                 elif event.key == pygame.K_r:
                     self._reset_search()
@@ -209,14 +205,52 @@ class VisualizationRunner:
                     else:
                         self.fps -= 20
 
-    def run(self, AlgorithmClass):
+    def _handle_search_error(self, exc: Exception) -> None:
+        traceback.print_exc()
+        self.error_status = "ERROR — see terminal"
+        self.paused = True
+        print(f"[Visualization] Search error: {exc}")
+
+    def _advance_search_step(self) -> None:
+        if self.generator is None:
+            return
+        try:
+            t0 = time.perf_counter()
+            self.current_state = next(self.generator)
+            self.elapsed_time += (time.perf_counter() - t0)
+
+            if self.current_state and self.current_state.get('path') is not None:
+                self.final_path = self.current_state['path']
+                self.final_cost = self.current_state.get('cost', -1)
+                if not self.logged:
+                    self._log_results()
+                    self.logged = True
+        except StopIteration as e:
+            if not self.logged:
+                if e.value:
+                    self.final_cost = e.value.get('cost', -1)
+                self._log_results()
+                self.logged = True
+        except Exception as exc:
+            self._handle_search_error(exc)
+
+    def run(self, AlgorithmClass, quit_pygame: bool = True):
         self.AlgorithmClass = AlgorithmClass
-        self._reset_search()
+        self.running = True
+        self.error_status = None
+        if not self._reset_search():
+            while self.running:
+                self._handle_input()
+                self._draw()
+                self.clock.tick(self.fps)
+            if quit_pygame:
+                pygame.quit()
+            return
 
         while self.running:
             self._handle_input()
 
-            if not self.paused:
+            if not self.paused and self.generator is not None:
                 try:
                     t0 = time.perf_counter()
                     self.current_state = next(self.generator)
@@ -238,19 +272,29 @@ class VisualizationRunner:
                         self.logged = True
                     print("Search Finished (No Path or Complete).")
                     self.paused = True
+                except Exception as exc:
+                    self._handle_search_error(exc)
 
             self._draw()
             self.clock.tick(self.fps)
 
-        pygame.quit()
+        if quit_pygame:
+            pygame.quit()
 
-    def _reset_search(self):
-        self.algorithm = self.AlgorithmClass(self.grid_map, self.start_pos, self.goal_pos)
+    def _reset_search(self) -> bool:
+        self.error_status = None
+        try:
+            self.algorithm = self.AlgorithmClass(self.grid_map, self.start_pos, self.goal_pos)
 
-        from core.data_structures.Node import Node
-        vs = Node(self.start_pos)
-        vg = Node(self.goal_pos)
-        self.generator = self.algorithm.search(vs, vg)
+            from core.data_structures.Node import Node
+            vs = Node(self.start_pos)
+            vg = Node(self.goal_pos)
+            self.generator = self.algorithm.search(vs, vg)
+        except Exception as exc:
+            self._handle_search_error(exc)
+            self.algorithm = None
+            self.generator = None
+            return False
 
         self.current_state = {}
         self.final_path = []
@@ -259,6 +303,7 @@ class VisualizationRunner:
         self.logged = False
         self.paused = True
         print(f"--- Resetting {self.AlgorithmClass.__name__} ---")
+        return True
 
     def _log_results(self):
         if not self.algorithm:
@@ -414,7 +459,8 @@ class VisualizationRunner:
             y += line_height
 
         draw_text("Algorithm", self.algorithm.__class__.__name__ if self.algorithm else "None")
-        draw_text("Status", "PAUSED" if self.paused else "RUNNING")
+        status = self.error_status if self.error_status else ("PAUSED" if self.paused else "RUNNING")
+        draw_text("Status", status)
         draw_text("Speed (FPS)", f"{self.fps} (Up/Down)")
         draw_text("Controls", "Click+Drag Pan | Scroll Zoom")
         y += 5

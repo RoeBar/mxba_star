@@ -5,39 +5,29 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/tests/on_record/test_3/none_LE/CT_alt_cheack/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/test_3/none_LE/CT_alt_cheack/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/test_3/none_LE/MG_alt/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/test_3/none_LE/OG_alt/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.name" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.name" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/mxbae_star02.iml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/mxbae_star02.iml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/DIG_MultiEval/DIG_MultiEval.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/DIG_MultiEval/DIG_MultiEval.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/DIG_MultiEval/DIG_MultiEvalLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/DIG_MultiEval/DIG_MultiEvalLE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MG_MultiEval/MG_MultiEval.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MG_MultiEval/MG_MultiEval.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MG_MultiEval/MG_MultiEvalLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MG_MultiEval/MG_MultiEvalLE.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTie.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTieLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_CustomTie/MxbaeStar_CustomTieLE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_DIG/MxbaeDIG.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_DIG/MxbaeDIG.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_DIG/MxbaeDIGLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_DIG/MxbaeDIGLE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMG.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMGLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_MG/MxbaeMGLE.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/benchmark_resumable.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/benchmark_resumable.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStarLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStarLE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEval.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEval.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEvalLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEvalLE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/heuristic_watch.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/heuristic_watch.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/map_loader.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/map_loader.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/visualization_runner.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/benchmark_comparison_table.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/benchmark_comparison_table.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/comparison_LE_MxbaeLE/comparison_table.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_LE/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_LE/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_LE/comparison_table.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_MxbaeLE/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_MxbaeLE/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/test_3/none_LE/OG_alt/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_MxbaeStar/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_MxbaeStar/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/test_3/none_LE/MG_alt/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal_20260615_13h37m12s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal_20260615_13h37m12s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal_20260615_13h38m10s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal_20260615_13h38m10s/benchmark_summary.txt" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal_20260615_13h38m34s/benchmark_raw.csv" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/benchmark_runs/test_optimal_20260615_13h38m34s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/scripts/run_benchmark_resumable_pypy.ps1" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_benchmark_resumable_pypy.ps1" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/my_scenarios.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/scenarios_warframe_min120_max200_5m_50s.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/final_project_scenarios.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/final_project_scenarios.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -119,11 +109,11 @@
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\temp" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\scenario_lists\old" />
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\test_3\LE" />
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\test_3\none_LE" />
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\test2_alt_vs_minf\test_3" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms\MXBAE_Star" />
     </key>
   </component>
   <component name="RunManager" selected="Python.main">
@@ -212,7 +202,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/generate_scenario_list.py" />
-      <option name="PARAMETERS" value="--map-types warframe maze random City dao room --maps-per-type 1 --scenarios-per-map 2 --min-cost 120 --max-cost 250" />
+      <option name="PARAMETERS" value="--map-types warframe maze random City dao room --maps-per-type 1 --scenarios-per-map 10 --min-cost 60 --max-cost 180" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />

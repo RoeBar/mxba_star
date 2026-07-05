@@ -121,6 +121,93 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
 
         return is_obstacle
 
+    def _is_pruned_h(self, node: Node) -> bool:
+        """True when the latest calc_h for node used a pruned oracle (raw path_len < 0)."""
+        cache = self.cache_f if self.direction == 0 else self.cache_b
+        entry = cache.get(node.position)
+        if entry is None:
+            return False
+        wall_count, path_len = entry
+        return wall_count == len(self.wall_list) and path_len < 0
+
+    def _bump_lazy_iteration(self) -> None:
+        if self.direction == 0:
+            self.last_iteration_f += 1
+        else:
+            self.last_iteration_b += 1
+        self.lazy_switch += 1
+
+    def _apply_pop_calc_h(self, candidate: Node, target_node: Node) -> None:
+        """Apply calc_h result to a batch candidate at pop time."""
+        result = self.calc_h(candidate, target_node)
+        if isinstance(result, tuple):
+            new_h, new_gap = result
+            candidate.frontier_gap = new_gap
+        else:
+            new_h = result
+        candidate.h = new_h
+        candidate.f = candidate.g + new_h
+
+    def get_next_expansion_node_multi_eval(self) -> Node | None:
+        """
+        Brute-force multi-evaluation node selection.
+
+        Pops ALL nodes sharing the current minimum f-value, recomputes calc_h for
+        each, walks candidates in tie-break order and returns the first with an
+        exact (non-pruned) h. If every candidate in the batch is pruned, pushes
+        all back and retries.
+        """
+
+        def _key(n: Node):
+            gap = n.frontier_gap if n.frontier_gap is not None else math.inf
+            return (n.f, gap, n.h)
+
+        while True:
+            self.update_direction_stats(self.decide_direction())
+
+            curr_open, _, _, _ = self.get_lists(self.direction)
+            if curr_open.is_empty():
+                return None
+
+            min_f = curr_open.peek().f
+            candidates = []
+            while not curr_open.is_empty() and curr_open.peek().f == min_f:
+                candidates.append(curr_open.pop())
+
+            if not candidates:
+                return None
+
+            target_node = Node(self.goal_pos) if self.direction == 0 else Node(self.start_pos)
+            for c in candidates:
+                self._apply_pop_calc_h(c, target_node)
+
+            sorted_candidates = sorted(candidates, key=_key)
+            winner = None
+            for c in sorted_candidates:
+                if not self._is_pruned_h(c):
+                    winner = c
+                    break
+
+            if winner is None:
+                for c in candidates:
+                    self.add_to_open_dir(c, self.direction)
+                self._bump_lazy_iteration()
+                self.update_direction_stats(self.decide_direction())
+                curr_open, _, _, _ = self.get_lists(self.direction)
+                if curr_open.is_empty():
+                    return None
+                continue
+
+            for c in candidates:
+                if c is not winner:
+                    self.add_to_open_dir(c, self.direction)
+
+            last_iteration_dir = (
+                self.last_iteration_f if self.direction == 0 else self.last_iteration_b
+            )
+            winner.generation_iteration = last_iteration_dir
+            return winner
+
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list

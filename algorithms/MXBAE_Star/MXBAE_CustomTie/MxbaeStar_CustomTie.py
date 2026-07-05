@@ -159,33 +159,37 @@ class MxbaeStar_CustomTie(MxbaeStar):
         computes heuristics, and pushes valid neighbors onto the
         corresponding open list. The Generation-Collision variant calls
         `check_collision` at neighbor-generation time.
+
+        Heuristics are computed for every free neighbor before any of them
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)
         target_pos = self.goal_pos if direction == 0 else self.start_pos
 
+        # Pass 1: sense + calc_h for all free neighbors (no open inserts yet).
+        candidates = []
         for neighbor in self.get_neighbors_dir(vn, direction):
             if self.is_wall(neighbor.position):
-                continue
-            if self.assert_no_closed_reopen(curr_closed, neighbor, direction):
                 continue
             target_node = Node(target_pos)
             new_h, new_gap = self.calc_h(neighbor, target_node)
             neighbor.h = new_h
             neighbor.frontier_gap = new_gap
-            #stamp neighbor with open iteration.
             if direction == 0:
                 neighbor.generation_iteration = self.last_iteration_f
             else:
                 neighbor.generation_iteration = self.last_iteration_b
+            candidates.append(neighbor)
 
-            #prune neighbors that cannot possibly improve the UP bound
+        # Pass 2: prune and insert once every sibling has a stable h.
+        for neighbor in candidates:
             if neighbor.g + neighbor.h >= self.UP:
                 continue
-
-            # if neighbor in open/closed with better g, skip.
             existing_in_open = curr_open.get(neighbor.position)
             if existing_in_open and neighbor.g >= existing_in_open.g:
                 continue
-
-            self.check_collision(neighbor, opp_open,opp_closed)
+            if self.assert_no_closed_reopen(curr_closed, neighbor, direction):
+                continue
+            self.check_collision(neighbor, opp_open, opp_closed)
             self.add_to_open_dir(neighbor, direction)
