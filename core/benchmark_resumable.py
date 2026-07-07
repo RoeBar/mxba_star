@@ -37,8 +37,10 @@ from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
 from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEvalLE import MxbaeStar_MultiEvalLE
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TDLE import MxbaeStar_TDLE
 from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
 from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
 
@@ -49,8 +51,10 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
     "MxbaeStarLE": MxbaeStarLE,
-    "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
-    "MxbaeStar_CustomTieLE": MxbaeStar_CustomTieLE,
+    "MxbaeStar_MultiEval": MxbaeStar_MultiEval,
+    "MxbaeStar_MultiEvalLE": MxbaeStar_MultiEvalLE,
+    "MxbaeStar_TD": MxbaeStar_TD,
+    "MxbaeStar_TDLE": MxbaeStar_TDLE,
     "TD_MultiEval": TD_MultiEval,
     "TD_MultiEvalLE": TD_MultiEvalLE,
     "MxbaeMG": MxbaeMG,
@@ -878,7 +882,7 @@ def build_parser() -> argparse.ArgumentParser:
         "and relative paths (e.g. tests/...) resolve correctly.\n\n"
         "Examples:\n"
         "  python core/benchmark_resumable.py --list-file tests/scenario_lists/scenarios_warframe-room-random-maze-dao-City_min80_max220_5m_30s.csv "
-        "--algorithms MxaStar,MxbaeStar_CustomTie --cores 4 --run-name my_run\n"
+        "--algorithms MxaStar,MxbaeStar_TD --cores 4 --run-name my_run\n"
         "  python core/benchmark_resumable.py --list-file tests/scenario_lists/scenarios_random_min120_max250_5m_50s.csv "
         "--map-type random maze --algorithms MxbaeMG --cores 4 --run-name my_run\n"
         "  python core/benchmark_resumable.py --resume --run-name my_run "

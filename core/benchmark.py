@@ -29,6 +29,8 @@ from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEvalLE import MxbaeStar_MultiEvalLE
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE
 from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
@@ -37,8 +39,8 @@ from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIG import MxbaeDIG
 from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIGLE import MxbaeDIGLE
 from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
 from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TDLE import MxbaeStar_TDLE
 from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
 from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
@@ -52,6 +54,8 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStarLE": MxaStarLE,
     "MxbaeStar": MxbaeStar,
     "MxbaeStarLE": MxbaeStarLE,
+    "MxbaeStar_MultiEval": MxbaeStar_MultiEval,
+    "MxbaeStar_MultiEvalLE": MxbaeStar_MultiEvalLE,
     "MxbaeMG": MxbaeMG,
     "MxbaeMGLE": MxbaeMGLE,
     "MG_MultiEval": MG_MultiEval,
@@ -60,8 +64,8 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxbaeDIGLE": MxbaeDIGLE,
     "DIG_MultiEval": DIG_MultiEval,
     "DIG_MultiEvalLE": DIG_MultiEvalLE,
-    "MxbaeStar_CustomTie": MxbaeStar_CustomTie,
-    "MxbaeStar_CustomTieLE": MxbaeStar_CustomTieLE,
+    "MxbaeStar_TD": MxbaeStar_TD,
+    "MxbaeStar_TDLE": MxbaeStar_TDLE,
     "TD_MultiEval": TD_MultiEval,
     "TD_MultiEvalLE": TD_MultiEvalLE,
 }

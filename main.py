@@ -16,8 +16,10 @@ from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 #MXBAE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEvalLE import MxbaeStar_MultiEvalLE
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TDLE import MxbaeStar_TDLE
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
@@ -36,7 +38,7 @@ from core.admissibility_verifier import AdmissibilityVerifier
 
 WATCH_NODE = (449, 76)
 
-algorithm_class = TD_MultiEval
+algorithm_class = MxbaeStar
 
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
@@ -46,9 +48,9 @@ algorithm_class = TD_MultiEval
 # start_pos = (2, 5)
 # goal_pos = (2, 27)
 
-# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
-# start_pos = (68, 21)
-# goal_pos = (150, 147)
+map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
+start_pos = (68, 21)
+goal_pos = (150, 147)
 
 # start_pos = (185, 82)
 # goal_pos = (1, 80)
@@ -147,9 +149,9 @@ algorithm_class = TD_MultiEval
 # start_pos = (434,116) # optimal 143 , (449, 76) re-open TD_multiEval
 # goal_pos = (446,73)
 
-map_file = r"maps/warframe/warframe_map/FA1.3dmap"
-start_pos = (267,235,476) # optimal 166
-goal_pos = (241,273,374)
+# map_file = r"maps/warframe/warframe_map/FA1.3dmap"
+# start_pos = (267,235,476) # optimal 166
+# goal_pos = (241,273,374)
 
 
 def run_gui_mode():
@@ -244,7 +246,7 @@ def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_CustomTie, MxbaeMG, MG_MultiEval, MG_MultiEvalLE, MxbaeDIG, MxbaeDIGLE, DIG_MultiEval, DIG_MultiEvalLE]
+    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_TD, MxbaeMG, MG_MultiEval, MG_MultiEvalLE, MxbaeDIG, MxbaeDIGLE, DIG_MultiEval, DIG_MultiEvalLE]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
@@ -285,8 +287,8 @@ if __name__ == "__main__":
 
     # run_watch_mode()
     # run_admissibility_mode()
-    # run_debug_mode()
+    run_debug_mode()
     # run_gui_mode()
-    run_fast_single()
+    # run_fast_single()
     # run_fast_batch()
     # run_map_editor()

@@ -5,8 +5,10 @@ from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTieLE import MxbaeStar_CustomTieLE
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
+from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEvalLE import MxbaeStar_MultiEvalLE
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TDLE import MxbaeStar_TDLE
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
 from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE, MxbaeMGFullOpenLE
 from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
@@ -24,8 +26,10 @@ ALGORITHM_REGISTRY: List[Tuple[str, Type]] = [
     ("MxaStarLE", MxaStarLE),
     ("MxbaeStar", MxbaeStar),
     ("MxbaeStarLE", MxbaeStarLE),
-    ("MxbaeStar_CustomTie", MxbaeStar_CustomTie),
-    ("MxbaeStar_CustomTieLE", MxbaeStar_CustomTieLE),
+    ("MxbaeStar_MultiEval", MxbaeStar_MultiEval),
+    ("MxbaeStar_MultiEvalLE", MxbaeStar_MultiEvalLE),
+    ("MxbaeStar_TD", MxbaeStar_TD),
+    ("MxbaeStar_TDLE", MxbaeStar_TDLE),
     ("MxbaeMG", MxbaeMG),
     ("MxbaeMGFullOpen", MxbaeMGFullOpen),
     ("MxbaeMGLE", MxbaeMGLE),
