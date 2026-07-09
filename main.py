@@ -37,9 +37,7 @@ from core.heuristic_watch import HeuristicWatch
 from core.admissibility_verifier import AdmissibilityVerifier
 
 WATCH_NODE = (449, 76)
-
-algorithm_class = MxbaeStar
-
+algorithm_class = MG_MultiEvalLE
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
@@ -48,9 +46,9 @@ algorithm_class = MxbaeStar
 # start_pos = (2, 5)
 # goal_pos = (2, 27)
 
-map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
-start_pos = (68, 21)
-goal_pos = (150, 147)
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
+# start_pos = (68, 21)
+# goal_pos = (150, 147)
 
 # start_pos = (185, 82)
 # goal_pos = (1, 80)
@@ -153,6 +151,15 @@ goal_pos = (150, 147)
 # start_pos = (267,235,476) # optimal 166
 # goal_pos = (241,273,374)
 
+# map_file = r"maps/maze/maze_map/maze512-2-6.map"
+# start_pos = (490,149) # re open (506, 124) optimal 104
+# goal_pos = (501,112)
+# start_pos =(203,4)
+# goal_pos =(172,12)
+
+map_file = r"maps/warframe/warframe_map/A2.3dmap"
+start_pos = (267, 125, 147)  # optimal
+goal_pos = (270, 157, 135)
 
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=4)
@@ -287,8 +294,8 @@ if __name__ == "__main__":
 
     # run_watch_mode()
     # run_admissibility_mode()
-    run_debug_mode()
+    # run_debug_mode()
     # run_gui_mode()
-    # run_fast_single()
+    run_fast_single()
     # run_fast_batch()
     # run_map_editor()

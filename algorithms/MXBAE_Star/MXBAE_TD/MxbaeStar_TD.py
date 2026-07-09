@@ -1,16 +1,16 @@
 import math
 from typing import Tuple, Optional
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MXBAE_CustomTie.LowLevelMxbaeStar_CustomTie import LowLevelMxbaeStar_CustomTie
+from algorithms.MXBAE_Star.MXBAE_TD.LowLevelMxbaeStar_TD import LowLevelMxbaeStar_TD
 from core.data_structures.Node import Node
 
 
-class MxbaeStar_CustomTie(MxbaeStar):
+class MxbaeStar_TD(MxbaeStar):
     """
-    MXBAE* GC variant with custom, direction-specific tie-breaking.
+    MXBAE* TD variant with direction-specific tie-breaking.
     High-Level: minimum-gap tie-break (populates Node.frontier_gap from the
     Oracle's exact collision gap cost).
-    Low-Level: high-h tie-break (via LowLevelMxbaeStar_CustomTie / OracleNode).
+    Low-Level: high-h tie-break (via LowLevelMxbaeStar_TD / OracleNode).
 
     Inherits all shared bidirectional logic from MxbaeStar; only the methods
     that depend on the gap-aware Oracle (and the resulting frontier_gap
@@ -20,7 +20,7 @@ class MxbaeStar_CustomTie(MxbaeStar):
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list
-        return LowLevelMxbaeStar_CustomTie(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
+        return LowLevelMxbaeStar_TD(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
 
     def calc_h(self, v1: Node,v2: Node) -> Tuple[float, Optional[float]]:
 

@@ -1,4 +1,5 @@
 # Run final-project benchmarks sequentially for all MultiEval algorithms (PyPy).
+# Scenario list: tests/scenario_lists/no_reopen_test.csv
 # Usage:
 #   .\scripts\run_all_multieval_benchmarks_pypy.ps1
 #   .\scripts\run_all_multieval_benchmarks_pypy.ps1 --resume
@@ -9,13 +10,21 @@
 $ErrorActionPreference = "Stop"
 
 $Algorithms = @(
-    "MxaStar",
-    "MxaStarLE"
+"MxbaeStar_MultiEval",
+"MxbaeStar_MultiEvalLE",
+"MG_MultiEval",
+"MG_MultiEvalLE",
+"DIG_MultiEval",
+"DIG_MultiEvalLE",
+"TD_MultiEval",
+"TD_MultiEvalLE"
 )
 
-$DefaultArgs = @("--cores", "6", "--timeout", "4000")
+$ListFile = "tests/scenario_lists/no_reopen_test.csv"
+
+$DefaultArgs = @("--list-file", $ListFile, "--cores", "6", "--timeout", "150")
 if ($args.Count -gt 0) {
-    $ExtraArgs = $args
+    $ExtraArgs = @("--list-file", $ListFile) + $args
 } else {
     $ExtraArgs = $DefaultArgs
 }
@@ -30,6 +39,7 @@ $Index = 0
 
 Write-Host "============================================================"
 Write-Host " MultiEval batch benchmark (sequential, $Total algorithms)"
+Write-Host " Scenario list: $ListFile"
 Write-Host " Flags: $($ExtraArgs -join ' ')"
 Write-Host "============================================================"
 Write-Host ""

@@ -7,7 +7,7 @@ from core.data_structures.Node import Node
 
 class OracleNode(Node):
     """
-    Local wrapper used only by the custom-tie Oracle open list.
+    Local wrapper used only by the TD Oracle open list.
     Overrides ordering so that, on an f-tie, a HIGH h value is preferred
     (f ascending, then h descending). Position-keyed lookups are unaffected
     because __hash__/position are inherited from Node.
@@ -26,9 +26,9 @@ class OracleNode(Node):
         return self.position < other.position
 
 
-class LowLevelMxbaeStar_CustomTie(AStar):
+class LowLevelMxbaeStar_TD(AStar):
     """
-        Custom-tie Low-Level Search (Oracle) for MXBAE*.
+        TD Low-Level Search (Oracle) for MXBAE*.
         Identical to LowLevelMxbaeStar except:
           - Open-list nodes are wrapped as OracleNode (f asc, h desc tie-break).
           - search() returns a 3-tuple (heuristic_price, path, gap_cost), where

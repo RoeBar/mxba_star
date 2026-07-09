@@ -185,8 +185,9 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
             winner = None
             for c in sorted_candidates:
                 if not self._is_pruned_h(c):
-                    winner = c
-                    break
+                    if c.f == min_f:
+                        winner = c
+                        break
 
             if winner is None:
                 for c in candidates:

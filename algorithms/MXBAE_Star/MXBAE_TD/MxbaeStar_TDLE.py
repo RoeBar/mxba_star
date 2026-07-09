@@ -1,25 +1,25 @@
-from algorithms.MXBAE_Star.MXBAE_CustomTie.MxbaeStar_CustomTie import MxbaeStar_CustomTie
+from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from core.data_structures.Node import Node
 
 
-class MxbaeStar_CustomTieLE(MxbaeStar_CustomTie, MxbaeStarLE):
+class MxbaeStar_TDLE(MxbaeStar_TD, MxbaeStarLE):
     """
-    MXBAE* CustomTie LE (Late-Evaluation / Sensing Variant of MxbaeStar_CustomTie).
+    MXBAE* TD LE (Late-Evaluation / Sensing Variant of MxbaeStar_TD).
 
-    Resolution order [MxbaeStar_CustomTieLE, MxbaeStar_CustomTie, MxbaeStarLE,
+    Resolution order [MxbaeStar_TDLE, MxbaeStar_TD, MxbaeStarLE,
     MxbaeStar, ...]:
       - calc_h / get_next_expansion_node / get_low_level (gap-aware) come from
-        MxbaeStar_CustomTie.
+        MxbaeStar_TD.
       - search / check_collision (LE sensing) come from MxbaeStarLE.
-    Only expand_d is overridden here: it is MxbaeStar_CustomTie.expand_d minus
+    Only expand_d is overridden here: it is MxbaeStar_TD.expand_d minus
     the is_wall neighbor check (sensing is deferred to expansion time).
     """
 
     def expand_d(self, vn: Node, direction: int) -> None:
         """
         Expand `vn` in the given direction (0 = forward, 1 = backward).
-        Identical to MxbaeStar_CustomTie.expand_d except the is_wall sensing check
+        Identical to MxbaeStar_TD.expand_d except the is_wall sensing check
         on each neighbor is removed (deferred to expansion time in search()).
 
         Heuristics are computed for every candidate neighbor before any of them

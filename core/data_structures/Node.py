@@ -27,12 +27,12 @@ class Node:
         if self.f != other.f:
             return self.f < other.f
 
-        if self.h != other.h:
-            return self.h < other.h
-
         if self.frontier_gap is not None and other.frontier_gap is not None:
             if self.frontier_gap != other.frontier_gap:
                 return self.frontier_gap < other.frontier_gap
+
+        if self.h != other.h:
+            return self.h < other.h
 
         if self.md[2] != other.md[2]:
             return self.md[2] < other.md[2]
