@@ -6,7 +6,8 @@ tracked data-structure proxies. Each iteration's deltas are stored as a
 list; undo/redo simply walks that list in reverse / forward order.
 
 The grid is never copied. Only changes to the small mutable state surfaces
-of a `BidirectionalSearchAlgorithm` are recorded.
+of bidirectional (open_f/open_b) or unidirectional (open_list) algorithms
+are recorded.
 
 Node-field handling
 -------------------
@@ -214,22 +215,47 @@ def diff_scalars(before: dict, after: dict) -> List[ScalarChange]:
     return changes
 
 
+def _resolve_open(algo, direction: int):
+    """Open list for a direction: bi open_f/open_b, or uni open_list."""
+    if getattr(algo, "open_f", None) is not None:
+        return algo.open_f if direction == 0 else algo.open_b
+    return getattr(algo, "open_list", None)
+
+
+def _resolve_closed(algo, direction: int):
+    """Closed dict for a direction: bi closed_f/closed_b, or uni closed_list."""
+    if getattr(algo, "closed_f", None) is not None:
+        return algo.closed_f if direction == 0 else algo.closed_b
+    return getattr(algo, "closed_list", None)
+
+
 def snapshot_node_fields(algo) -> dict:
     """Map id(node) -> (node, fields_tuple) for every Node currently
-    referenced by the four frontier structures."""
+    referenced by the frontier structures (bi or uni)."""
     snap: dict = {}
-    real_open_f = _unwrap(algo.open_f)
-    real_open_b = _unwrap(algo.open_b)
-    real_closed_f = _unwrap(algo.closed_f)
-    real_closed_b = _unwrap(algo.closed_b)
-    for n in real_open_f._hash.values():
-        snap[id(n)] = (n, capture_fields(n))
-    for n in real_open_b._hash.values():
-        snap[id(n)] = (n, capture_fields(n))
-    for n in real_closed_f.values():
-        snap[id(n)] = (n, capture_fields(n))
-    for n in real_closed_b.values():
-        snap[id(n)] = (n, capture_fields(n))
+
+    def _add_open(ol) -> None:
+        if ol is None:
+            return
+        real = _unwrap(ol)
+        for n in real._hash.values():
+            snap[id(n)] = (n, capture_fields(n))
+
+    def _add_closed(cd) -> None:
+        if cd is None:
+            return
+        real = _unwrap(cd)
+        for n in real.values():
+            snap[id(n)] = (n, capture_fields(n))
+
+    if getattr(algo, "open_f", None) is not None:
+        _add_open(algo.open_f)
+        _add_open(algo.open_b)
+        _add_closed(algo.closed_f)
+        _add_closed(algo.closed_b)
+    else:
+        _add_open(getattr(algo, "open_list", None))
+        _add_closed(getattr(algo, "closed_list", None))
     return snap
 
 
@@ -251,7 +277,7 @@ def diff_node_fields(before: dict, after: dict) -> List[NodeFieldChange]:
 def apply_undo(algo, delta: Delta) -> None:
     """Reverse a single delta. Algorithm state is mutated in place."""
     if isinstance(delta, OpenAdd):
-        open_list = algo.open_f if delta.direction == 0 else algo.open_b
+        open_list = _resolve_open(algo, delta.direction)
         real = _unwrap(open_list)
         if delta.prev_node is None:
             real._hash.pop(delta.position, None)
@@ -262,7 +288,7 @@ def apply_undo(algo, delta: Delta) -> None:
         return
 
     if isinstance(delta, OpenPop):
-        open_list = algo.open_f if delta.direction == 0 else algo.open_b
+        open_list = _resolve_open(algo, delta.direction)
         real = _unwrap(open_list)
         restore_fields(delta.popped_node, delta.popped_fields)
         real._hash[delta.popped_node.position] = delta.popped_node
@@ -270,7 +296,7 @@ def apply_undo(algo, delta: Delta) -> None:
         return
 
     if isinstance(delta, ClosedSet):
-        closed = algo.closed_f if delta.direction == 0 else algo.closed_b
+        closed = _resolve_closed(algo, delta.direction)
         real = _unwrap(closed)
         if delta.prev_node is None:
             real.pop(delta.position, None)
@@ -280,7 +306,7 @@ def apply_undo(algo, delta: Delta) -> None:
         return
 
     if isinstance(delta, ClosedDel):
-        closed = algo.closed_f if delta.direction == 0 else algo.closed_b
+        closed = _resolve_closed(algo, delta.direction)
         real = _unwrap(closed)
         restore_fields(delta.prev_node, delta.prev_fields)
         real[delta.position] = delta.prev_node
@@ -306,7 +332,7 @@ def apply_undo(algo, delta: Delta) -> None:
 def apply_redo(algo, delta: Delta) -> None:
     """Re-apply a single delta. Algorithm state is mutated in place."""
     if isinstance(delta, OpenAdd):
-        open_list = algo.open_f if delta.direction == 0 else algo.open_b
+        open_list = _resolve_open(algo, delta.direction)
         real = _unwrap(open_list)
         restore_fields(delta.new_node, delta.new_fields)
         real._hash[delta.position] = delta.new_node
@@ -314,20 +340,20 @@ def apply_redo(algo, delta: Delta) -> None:
         return
 
     if isinstance(delta, OpenPop):
-        open_list = algo.open_f if delta.direction == 0 else algo.open_b
+        open_list = _resolve_open(algo, delta.direction)
         real = _unwrap(open_list)
         real._hash.pop(delta.popped_node.position, None)
         return
 
     if isinstance(delta, ClosedSet):
-        closed = algo.closed_f if delta.direction == 0 else algo.closed_b
+        closed = _resolve_closed(algo, delta.direction)
         real = _unwrap(closed)
         restore_fields(delta.new_node, delta.new_fields)
         real[delta.position] = delta.new_node
         return
 
     if isinstance(delta, ClosedDel):
-        closed = algo.closed_f if delta.direction == 0 else algo.closed_b
+        closed = _resolve_closed(algo, delta.direction)
         real = _unwrap(closed)
         real.pop(delta.position, None)
         return

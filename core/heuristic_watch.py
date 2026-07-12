@@ -89,12 +89,17 @@ class HeuristicWatch:
     watch_pos: Optional[Tuple[int, ...]] = None
     history: List[dict] = []
     _pending_context: Optional[dict] = None
+    # Set when watched h strictly decreases; consumed by the debug GUI.
+    h_drop_event: Optional[dict] = None
+    h_drop_caption: Optional[str] = None
 
     @classmethod
     def enable(cls, pos: Optional[Tuple[int, ...]]) -> None:
         cls.watch_pos = pos
         cls.history = []
         cls._pending_context = None
+        cls.h_drop_event = None
+        cls.h_drop_caption = None
         if pos is not None:
             print(f"[HeuristicWatch] Watching {pos} (live updates on)")
             sys.stdout.flush()
@@ -103,11 +108,22 @@ class HeuristicWatch:
     def disable(cls) -> None:
         cls.watch_pos = None
         cls._pending_context = None
+        cls.h_drop_event = None
+        cls.h_drop_caption = None
 
     @classmethod
     def clear(cls) -> None:
         cls.history = []
         cls._pending_context = None
+        cls.h_drop_event = None
+        cls.h_drop_caption = None
+
+    @classmethod
+    def consume_h_drop(cls) -> Optional[dict]:
+        """Return and clear the pending h-drop event (if any)."""
+        event = cls.h_drop_event
+        cls.h_drop_event = None
+        return event
 
     @classmethod
     def is_watching(cls, pos: Tuple[int, ...]) -> bool:
@@ -173,6 +189,29 @@ class HeuristicWatch:
         cls.history.append(entry)
         print(_format_entry(entry))
         sys.stdout.flush()
+
+        # Numeric decrease -> teaching moment for open-as-wall demos.
+        if (
+            old_h is not None
+            and new_h is not None
+            and old_h != math.inf
+            and new_h != math.inf
+            and new_h < old_h
+        ):
+            caption = (
+                f"h dropped { _fmt_h(old_h) } -> { _fmt_h(new_h) }: "
+                "open cell no longer a wall (g improved)"
+            )
+            cls.h_drop_event = {
+                "pos": cls.watch_pos,
+                "old_h": old_h,
+                "new_h": new_h,
+                "reason": reason,
+                "caption": caption,
+            }
+            cls.h_drop_caption = caption
+            print(f"\n*** H-DROP *** {caption}\n")
+            sys.stdout.flush()
 
     @classmethod
     def dump(cls) -> None:

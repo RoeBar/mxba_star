@@ -1,5 +1,5 @@
 import math
-from typing import Generator, Dict, Tuple, List, Optional
+from typing import Generator, Dict, Tuple, List, Optional, Set
 from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
 from algorithms.AStar import AStar
 from core.data_structures.Node import Node
@@ -21,22 +21,8 @@ class LowLevelMxbaeStar(AStar):
         self.opp_closed = opp_closed
         self.visualize = False
         self._last_collision = None
-
-    # def is_wall(self, vn: Node) -> bool:
-    #     if vn.position in self.known_obstacles:
-    #         return True
-    #     elif not self.high_level_open_list.is_empty():
-    #         if self.high_level_open_list.is_open(vn):
-    #             if self.high_level_open_list.get(vn.position) is not None:
-    #                 if vn.g + self.start_g >= self.high_level_open_list.get(vn.position).g:
-    #                     return True
-    #                 else:
-    #                     return False
-    #             else:
-    #                 return False
-    #         else:
-    #             return False
-    #     return False
+        # Open-list cells blocked by the g-domination rule (not real obstacles).
+        self.open_blocked: Set[Tuple[int, ...]] = set()
 
     def is_wall(self, vn: Node) -> bool:
         if vn.position in self.known_obstacles:
@@ -50,11 +36,15 @@ class LowLevelMxbaeStar(AStar):
             return False
 
         # Keep low-level from exploring states not improving current high-level g.
-        return vn.g + self.start_g >= current_hl_node.g
+        if vn.g + self.start_g >= current_hl_node.g:
+            self.open_blocked.add(vn.position)
+            return True
+        return False
 
     def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, ...]]]:
         self.init_stats()
         self._last_collision = None
+        self.open_blocked = set()
         vs = Node(vs.position)
         vg = Node(vg.position)
         vs.g = 0

@@ -147,18 +147,31 @@ def attach_trackers(algo, tracker: DebugTracker) -> None:
     Must be called AFTER `init_stats()` has constructed the originals
     (i.e. after the first `next()` of search reaches the initial yield,
     OR right after a manual init).
+
+    Supports bidirectional (`open_f`/`open_b`/`closed_f`/`closed_b`) and
+    unidirectional (`open_list`/`closed_list`) algorithms.
     """
-    if not isinstance(algo.open_f, TrackedOpenList):
-        algo.open_f = TrackedOpenList(algo.open_f, direction=0, tracker=tracker)
-    if not isinstance(algo.open_b, TrackedOpenList):
-        algo.open_b = TrackedOpenList(algo.open_b, direction=1, tracker=tracker)
+    if getattr(algo, "open_f", None) is not None:
+        # Bidirectional
+        if not isinstance(algo.open_f, TrackedOpenList):
+            algo.open_f = TrackedOpenList(algo.open_f, direction=0, tracker=tracker)
+        if not isinstance(algo.open_b, TrackedOpenList):
+            algo.open_b = TrackedOpenList(algo.open_b, direction=1, tracker=tracker)
 
-    if not isinstance(algo.closed_f, TrackedDict):
-        algo.closed_f = TrackedDict(direction=0, tracker=tracker, initial=algo.closed_f)
-    if not isinstance(algo.closed_b, TrackedDict):
-        algo.closed_b = TrackedDict(direction=1, tracker=tracker, initial=algo.closed_b)
+        if not isinstance(algo.closed_f, TrackedDict):
+            algo.closed_f = TrackedDict(direction=0, tracker=tracker, initial=algo.closed_f)
+        if not isinstance(algo.closed_b, TrackedDict):
+            algo.closed_b = TrackedDict(direction=1, tracker=tracker, initial=algo.closed_b)
+    elif getattr(algo, "open_list", None) is not None:
+        # Unidirectional (A*, MXA*, ...)
+        if not isinstance(algo.open_list, TrackedOpenList):
+            algo.open_list = TrackedOpenList(algo.open_list, direction=0, tracker=tracker)
+        if not isinstance(algo.closed_list, TrackedDict):
+            algo.closed_list = TrackedDict(
+                direction=0, tracker=tracker, initial=algo.closed_list
+            )
 
-    if not isinstance(algo.wall_list, TrackedSet):
+    if hasattr(algo, "wall_list") and not isinstance(algo.wall_list, TrackedSet):
         algo.wall_list = TrackedSet(kind="wall", tracker=tracker, initial=algo.wall_list)
-    if not isinstance(algo.sensing, TrackedSet):
+    if hasattr(algo, "sensing") and not isinstance(algo.sensing, TrackedSet):
         algo.sensing = TrackedSet(kind="sensing", tracker=tracker, initial=algo.sensing)

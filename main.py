@@ -36,8 +36,8 @@ from core.data_structures.Node import Node
 from core.heuristic_watch import HeuristicWatch
 from core.admissibility_verifier import AdmissibilityVerifier
 
-WATCH_NODE = (449, 76)
-algorithm_class = MG_MultiEvalLE
+WATCH_NODE = (14, 21)  # open-as-wall h-drop story cell (see reopen_demo_tiny_story.txt)
+algorithm_class = MxbaeStarLE
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
@@ -127,9 +127,9 @@ algorithm_class = MG_MultiEvalLE
 # start_pos = (109,367) # optimal 76 , bug re-open (167, 453)
 # goal_pos = (172,451)
 
-# map_file = r"maps/custom/custom_map/maze512-32-3_snapshot_scaled2.map"
-# start_pos = (8, 4)      # bug reopen (38, 48) snapshot
-# goal_pos = (39, 46)
+map_file = r"maps/custom/custom_map/maze512-32-3_snapshot_scaled2.map"
+start_pos = (8, 4)      # bug reopen (38, 48) snapshot
+goal_pos = (39, 46)
 
 # map_file = r"maps/maze/maze_map/maze512-2-6.map"
 # start_pos = (142,243) # optimal 76 , (167, 453)
@@ -157,19 +157,33 @@ algorithm_class = MG_MultiEvalLE
 # start_pos =(203,4)
 # goal_pos =(172,12)
 
-map_file = r"maps/warframe/warframe_map/A2.3dmap"
-start_pos = (267, 125, 147)  # optimal
-goal_pos = (270, 157, 135)
+# map_file = r"maps/warframe/warframe_map/A2.3dmap"
+# start_pos = (267, 125, 147)  # optimal
+# goal_pos = (270, 157, 135)
+
+# map_file = "maps/maze/maze_map/maze512-2-9.map"
+# start_pos = (148,145)       # MxbaeStar_MultiEval and mxbaele reopen error
+# goal_pos = (158,145)
+
+# map_file = "maps/maze/maze_map/maze512-2-9.map"
+# start_pos = (104,152)
+# goal_pos = (105,113)
+
+map_file = "maps/custom/custom_map/reopen_demo_tiny.map"
+start_pos = (15, 12)      # open-as-wall demo: watch (14,21), virtual wall (13,21)
+goal_pos = (25, 12)
 
 def run_gui_mode():
-    runner = VisualizationRunner(width=1200, height=800, cell_size=4)
+    runner = VisualizationRunner(width=1200, height=800, cell_size=28)
     runner.load_map(map_file)
     runner.set_start_goal(start_pos, goal_pos)
     runner.run(algorithm_class)
 
 
 def run_debug_mode():
-    runner = DebuggerVisualizationRunner(width=1200, height=800, cell_size=4)
+    runner = DebuggerVisualizationRunner(
+        width=1200, height=800, cell_size=28, watch_pos=WATCH_NODE
+    )
     runner.load_map(map_file)
     runner.set_start_goal(start_pos, goal_pos)
     runner.run(algorithm_class)
@@ -294,8 +308,8 @@ if __name__ == "__main__":
 
     # run_watch_mode()
     # run_admissibility_mode()
-    # run_debug_mode()
+    run_debug_mode()
     # run_gui_mode()
-    run_fast_single()
+    # run_fast_single()
     # run_fast_batch()
     # run_map_editor()

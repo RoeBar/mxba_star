@@ -12,12 +12,8 @@ $ErrorActionPreference = "Stop"
 $Algorithms = @(
 "MxbaeStar_MultiEval",
 "MxbaeStar_MultiEvalLE",
-"MG_MultiEval",
-"MG_MultiEvalLE",
-"DIG_MultiEval",
-"DIG_MultiEvalLE",
-"TD_MultiEval",
-"TD_MultiEvalLE"
+"MxbaeStar",
+"MxbaeStarLE"
 )
 
 $ListFile = "tests/scenario_lists/no_reopen_test.csv"

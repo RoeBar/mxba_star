@@ -5,62 +5,36 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b429198b-9f91-4c97-982f-5b92e7ba7789" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeDIGLE/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeDIGLE/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeMGLE/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeMGLE/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeStarLE/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeStarLE/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeStar_MultiEvalLE/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeStar_MultiEvalLE/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeStar_TDLE/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxbaeStar_TDLE/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/comparison_table_LE.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/comparison_table_non_MultiEval_LE.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/multieval_diff_detail.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/multieval_diff_summary.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeDIG/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeDIG/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeMG/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeMG/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeStar/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeStar/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeStar_MultiEval/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeStar_MultiEval/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeStar_TD/benchmark_raw.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxbaeStar_TD/benchmark_summary.txt" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/comparison_table_non_MultiEval_none_LE.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/comparison_table_none_LE.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/multieval_diff_detail.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/multieval_diff_summary.csv" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/tests/scenario_lists/no_reopen_test.csv" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_TD/LowLevelMxbaeStar_TD.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_TD/LowLevelMxbaeStar_TD.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_TD/MxbaeStar_TD.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_TD/MxbaeStar_TD.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_TD/MxbaeStar_TDLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MXBAE_TD/MxbaeStar_TDLE.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/LowLevelMxbaeStar.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/MxbaeStar.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEval.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEval.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEvalLE.py" beforeDir="false" afterPath="$PROJECT_DIR$/algorithms/MXBAE_Star/TD_MultiEval/TD_MultiEvalLE.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/core/data_structures/Node.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/data_structures/Node.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/debug_controller.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/debug_controller.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/debug_tracker.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/debug_tracker.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/heuristic_watch.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/heuristic_watch.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/core/tracked_structures.py" beforeDir="false" afterPath="$PROJECT_DIR$/core/tracked_structures.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/debug_visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/debug_visualization_runner.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/gui/visualization_runner.py" beforeDir="false" afterPath="$PROJECT_DIR$/gui/visualization_runner.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/main.py" beforeDir="false" afterPath="$PROJECT_DIR$/main.py" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/run_all_multieval_benchmarks_pypy.ps1" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/run_all_multieval_benchmarks_pypy.ps1" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/DIG_MultiEvalLE/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/DIG_MultiEvalLE/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/DIG_MultiEvalLE/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/DIG_MultiEvalLE/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MG_MultiEvalLE/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MG_MultiEvalLE/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MG_MultiEvalLE/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MG_MultiEvalLE/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MxaStarLE/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxaStarLE/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MxaStarLE/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/MxaStarLE/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/TD_MultiEvalLE/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/TD_MultiEvalLE/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/TD_MultiEvalLE/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/LE/TD_MultiEvalLE/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/DIG_MultiEval/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/DIG_MultiEval/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/DIG_MultiEval/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/DIG_MultiEval/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MG_MultiEval/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MG_MultiEval/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MG_MultiEval/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MG_MultiEval/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MxaStar/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxaStar/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MxaStar/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/MxaStar/benchmark_summary.txt" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/TD_MultiEval/benchmark_raw.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/TD_MultiEval/benchmark_raw.csv" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/TD_MultiEval/benchmark_summary.txt" beforeDir="false" afterPath="$PROJECT_DIR$/tests/on_record/final_scens_for_book/none_LE/TD_MultiEval/benchmark_summary.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/DIG_MultiEvalLE/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/DIG_MultiEvalLE/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MG_MultiEvalLE/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MG_MultiEvalLE/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MxbaeStar_MultiEvalLE/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/MxbaeStar_MultiEvalLE/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/TD_MultiEvalLE/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/LE/TD_MultiEvalLE/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/DIG_MultiEval/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/DIG_MultiEval/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MG_MultiEval/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MG_MultiEval/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MxbaeStar_MultiEval_20260709_12h21m55s/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/MxbaeStar_MultiEval_20260709_12h21m55s/benchmark_summary.txt" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/TD_MultiEval/benchmark_raw.csv" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/on_record/final_project_scenerios/none_LE/TD_MultiEval/benchmark_summary.txt" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/tests/results.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/results.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/no_reopen_error.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/no_reopen_error00.csv" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/tests/scenario_lists/no_reopen_test.csv" beforeDir="false" afterPath="$PROJECT_DIR$/tests/scenario_lists/no_reopen_test00.csv" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -107,34 +81,34 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.  benchmark_list.executor": "Run",
-    "Python.1111.executor": "Run",
-    "Python.MxbaeStar.executor": "Run",
-    "Python.Open_list.executor": "Run",
-    "Python.benchmark (1).executor": "Run",
-    "Python.benchmark.executor": "Run",
-    "Python.benchmark_general_big.executor": "Run",
-    "Python.benchmark_random_big.executor": "Run",
-    "Python.benchmark_random_small.executor": "Run",
-    "Python.benchmark_resumable.executor": "Run",
-    "Python.benchmark_resumable_--resume .executor": "Run",
-    "Python.generate_scenario_list.executor": "Run",
-    "Python.main.executor": "Run",
-    "Python.scen_converter.executor": "Run",
-    "Python.visualization_runner.executor": "Run",
-    "RunOnceActivity.MCP Project settings loaded": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "datagrid.heatmap.switchedByDefault": "false",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/Roe/OneDrive/Desktop/Final degree project/mxbae_star02/tests/scenario_lists",
-    "run.code.analysis.last.selected.profile": "pProject Default",
-    "settings.editor.selected.configurable": "com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.  benchmark_list.executor&quot;: &quot;Run&quot;,
+    &quot;Python.1111.executor&quot;: &quot;Run&quot;,
+    &quot;Python.MxbaeStar.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Open_list.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark (1).executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark_general_big.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark_random_big.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark_random_small.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark_resumable.executor&quot;: &quot;Run&quot;,
+    &quot;Python.benchmark_resumable_--resume .executor&quot;: &quot;Run&quot;,
+    &quot;Python.generate_scenario_list.executor&quot;: &quot;Run&quot;,
+    &quot;Python.main.executor&quot;: &quot;Run&quot;,
+    &quot;Python.scen_converter.executor&quot;: &quot;Run&quot;,
+    &quot;Python.visualization_runner.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;datagrid.heatmap.switchedByDefault&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;with-early-prune&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Roe/OneDrive/Desktop/Final degree project/mxbae_star02/tests/scenario_lists&quot;,
+    &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\scenario_lists" />
@@ -151,7 +125,7 @@
       <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record" />
     </key>
   </component>
-  <component name="RunManager" selected="Python.generate_scenario_list">
+  <component name="RunManager" selected="Python.main">
     <configuration name="benchmark" type="PythonConfigurationType" factoryName="Python">
       <module name="mxbae_star02" />
       <option name="ENV_FILES" value="" />
@@ -237,7 +211,7 @@
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/generate_scenario_list.py" />
-      <option name="PARAMETERS" value="--map-types maze random --maps-per-type 20 --scenarios-per-map 10 --min-cost 20 --max-cost 60" />
+      <option name="PARAMETERS" value="--map-types maze --maps-per-type 60 --scenarios-per-map 150 --min-cost 20 --max-cost 80" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />

@@ -23,6 +23,10 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         self.cache_b = {}
 
         self.latest_oracle_path = []
+        self.latest_oracle_open_blocked = set()
+        # (query_pos, query_g, reported_h) for the last oracle call that ran.
+        self.latest_oracle_query = None
+        self.h_drop_caption = None
         self.dimensions = dimensions
 
     def check_collision(self, node: Node,other_open:Open_list ,other_closed: dict) -> bool:
@@ -41,30 +45,6 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
                 return True
 
         return False
-
-    # def check_collision(self,node: Node,other_open: Open_list,other_closed: dict) -> bool:
-    #     """
-    #     Open-list collision: update UP and tighten h on both the generating
-    #     neighbor and the opposite open node (f = g + h). Re-pushes opp_node
-    #     so the lazy heap stays ordered.
-    #     """
-    #     opp_node = other_open.get(node.position)
-    #     # opp_node = other_closed.get(node.position)
-    #     if not opp_node:
-    #         return False
-    #
-    #     cost = node.g + opp_node.g
-    #     if cost < self.UP:
-    #         self.UP = cost
-    #         self.meeting_node = node
-    #
-    #     self._assign_h(node, opp_node.g, reason="collision_current")
-    #
-    #     opp_direction = 1 - self.direction
-    #     self._assign_h(opp_node, node.g, reason="collision_opp")
-    #     self.add_to_open_dir(opp_node, opp_direction)
-    #
-    #     return True
 
     def decide_direction(self) -> int:
         """
@@ -259,7 +239,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         curr_open, _, _, _ = self.get_lists(self.direction)
         next_best_node = curr_open.peek()
         pruning_bound = next_best_node.f if next_best_node is not None else math.inf
-        pruning_bound = pruning_bound
+        pruning_bound = math.inf #pruning_bound
 
         # Run search to find exact cost to goal from v1
         oracle = self.get_low_level()
@@ -283,6 +263,9 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         # Handle pruning/infinity results
         if path_len < 0:
             path_len = path_len * -1
+
+        self.latest_oracle_open_blocked = set(getattr(oracle, "open_blocked", set()))
+        self.latest_oracle_query = (v1.position, v1.g, path_len)
 
         AdmissibilityVerifier.verify(
             position=v1.position,
@@ -421,7 +404,6 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
 
             self.check_collision(neighbor, opp_open, opp_closed)
             self.add_to_open_dir(neighbor, direction)
-
 
     def check_node_in_opp_closed(self, vn: Node, direction: int) -> bool:
         """

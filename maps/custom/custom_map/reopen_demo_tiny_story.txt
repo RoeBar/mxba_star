@@ -1,0 +1,12 @@
+map=maps/custom/custom_map/reopen_demo_tiny.map
+size=25x27 free=381
+start=15_12
+goal=25_12
+optimal=64
+v=14_21
+u=13_21
+g1=14 h1=36.0
+g2=10 h2=34.0
+path_through_u=True
+blocked1=[(7, 10), (8, 10), (9, 11), (9, 12), (10, 13), (11, 13), (11, 22), (12, 21), (13, 21), (15, 19), (15, 20), (15, 21)]
+blocked2=[(8, 10), (9, 11), (9, 12), (10, 13), (14, 20)]

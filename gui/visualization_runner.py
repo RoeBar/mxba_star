@@ -6,6 +6,7 @@ import traceback
 from typing import List, Optional
 from algorithms.SearchAlgorithm import SearchAlgorithm
 from core.csv_logger import CSVLogger
+from core.heuristic_watch import HeuristicWatch
 
 # --- COLOR PALETTE ---
 COLORS = {
@@ -29,8 +30,11 @@ COLORS = {
     'MEETING': (128, 0, 128),  # Purple
     'PATH': (255, 255, 255),  # White (Final Path)
     'GHOST': (255, 165, 0),  # Orange (Oracle Path)
+    'VIRTUAL_WALL': (255, 0, 180),  # Magenta — HL open treated as wall by oracle
+    'WATCH': (0, 255, 255),  # Cyan — watched / story cell outline
 
-    'TEXT': (255, 255, 255)  # White Text
+    'TEXT': (255, 255, 255),  # White Text
+    'CAPTION': (255, 220, 100),  # Yellow caption text
 }
 
 
@@ -61,7 +65,7 @@ class VisualizationRunner:
         self.goal_pos = None
 
         # --- CAMERA CONTROLS ---
-        self.cell_size = 20  # Starting zoom level
+        self.cell_size = cell_size if cell_size is not None else 20  # Starting zoom level
         self.camera_x = 0.0
         self.camera_y = 0.0
         self.is_dragging = False
@@ -386,9 +390,20 @@ class VisualizationRunner:
                     if w <= 0: w = 1
                     pygame.draw.rect(self.screen, COLORS['WALL_SENSING'], (x, y, w, w))
 
-        # 3. Draw Oracle Ghost
+        # 3. Draw Oracle Ghost + open-as-wall virtual walls
         if hasattr(self.algorithm, 'latest_oracle_path') and self.algorithm.latest_oracle_path:
             self._draw_ghost_path(self.algorithm.latest_oracle_path)
+
+        if hasattr(self.algorithm, 'latest_oracle_open_blocked'):
+            for pos in self.algorithm.latest_oracle_open_blocked:
+                self._draw_node(pos, COLORS['VIRTUAL_WALL'])
+
+        # Highlight watched / oracle-query cell
+        query = getattr(self.algorithm, 'latest_oracle_query', None)
+        if query is not None:
+            self._draw_node_outline(query[0], COLORS['WATCH'])
+        if HeuristicWatch.watch_pos is not None:
+            self._draw_node_outline(HeuristicWatch.watch_pos, COLORS['WATCH'])
 
         # 4. Draw Start / Goal / Final Path
         self._draw_node(self.start_pos, COLORS['START'])
@@ -412,6 +427,17 @@ class VisualizationRunner:
             # Draw if it's visible or nearly visible
             if -w <= x <= self.map_area_w and -w <= y <= self.map_area_h:
                 pygame.draw.rect(self.screen, color, (x, y, w, w))
+
+    def _draw_node_outline(self, pos, color):
+        if not pos:
+            return
+        x = int(pos[1] * self.cell_size + self.camera_x)
+        y = int(pos[0] * self.cell_size + self.camera_y)
+        w = int(self.cell_size - self.pad)
+        if w <= 0:
+            w = 1
+        if -w <= x <= self.map_area_w and -w <= y <= self.map_area_h:
+            pygame.draw.rect(self.screen, color, (x, y, w, w), max(2, w // 8))
 
     def _draw_list(self, node_dict, color):
         for pos in node_dict:
@@ -512,6 +538,38 @@ class VisualizationRunner:
                 draw_text("Local Generated", getattr(self.algorithm, 'local_generated', 0))
                 draw_text("Local Walls Hit", getattr(self.algorithm, 'local_walls', 0))
                 draw_text("Lazy Switches", getattr(self.algorithm, 'lazy_switch', 0))
+
+            query = getattr(self.algorithm, 'latest_oracle_query', None)
+            blocked = getattr(self.algorithm, 'latest_oracle_open_blocked', None)
+            if query is not None:
+                y += 5
+                draw_text("--- Last Oracle ---")
+                pos, g_q, h_q = query
+                draw_text("Query cell", str(pos))
+                draw_text("Query g", str(g_q))
+                draw_text("Reported h", str(h_q))
+                n_blocked = len(blocked) if blocked is not None else 0
+                draw_text("Open-as-wall #", str(n_blocked))
+                if blocked:
+                    sample = sorted(blocked)[:4]
+                    draw_text("Blocked e.g.", str(sample))
+
+            caption = getattr(self.algorithm, 'h_drop_caption', None)
+            if caption:
+                y += 8
+                # Wrap long caption across panel lines
+                draw_text("--- H-DROP ---")
+                words = str(caption).split()
+                line = ""
+                for word in words:
+                    trial = f"{line} {word}".strip()
+                    if len(trial) > 34 and line:
+                        draw_text(line)
+                        line = word
+                    else:
+                        line = trial
+                if line:
+                    draw_text(line)
 
             y += 10
             draw_text("--- Results ---")

@@ -1,13 +1,14 @@
 """
 Time-travel debug controller.
 
-Drives a `BidirectionalSearchAlgorithm` one EXP iteration at a time and
-records each iteration's mutations as deltas. Supports forward and
-backward stepping. The algorithm's grid is never copied; only delta
-records of frontier and scalar mutations are stored.
+Drives a search algorithm (bidirectional MXBAE* or unidirectional MXA*/A*)
+one EXP iteration at a time and records each iteration's mutations as deltas.
+Supports forward and backward stepping. The algorithm's grid is never copied;
+only delta records of frontier and scalar mutations are stored.
 """
 
 from typing import Optional, Tuple
+import traceback
 
 from core.data_structures.Node import Node
 from core.debug_tracker import (
@@ -32,7 +33,8 @@ class DebugController:
         head_idx: max iter_idx ever advanced into (== len(tracker.iterations)).
         current_node: Node popped+expanded in the most recent iteration (or None).
         final_path / final_cost: populated once the generator finishes.
-        done: True once the generator is exhausted.
+        done: True once the generator is exhausted or hit a fatal error.
+        error: str message if the algorithm raised (e.g. reopen); None otherwise.
     """
 
     def __init__(self, algorithm_class, grid, start_pos: Tuple, goal_pos: Tuple,
@@ -56,6 +58,7 @@ class DebugController:
         self.final_path: list = []
         self.final_cost = None
         self.done: bool = False
+        self.error: Optional[str] = None
 
         # Last yielded payload from the generator (kept for inspection)
         self._last_yield: dict = {}
@@ -73,6 +76,9 @@ class DebugController:
                 self.final_cost = e.value.get('cost', -1)
                 self.final_path = e.value.get('path', []) or []
             return
+        except Exception as e:
+            self._fail_with_error(e)
+            return
 
         # Attach tracking proxies AFTER init_stats has built the originals
         # and the start nodes have been seeded. Recording starts now, so
@@ -83,6 +89,13 @@ class DebugController:
         # Capture the baseline scalar snapshot for the first iteration's
         # boundary diff.
         self._scalar_snapshot = snapshot_scalars(self.algorithm)
+
+    def _fail_with_error(self, exc: Exception) -> None:
+        """Record a fatal algorithm error without crashing the GUI."""
+        traceback.print_exc()
+        self.error = f"{type(exc).__name__}: {exc}"
+        self.done = True
+        print(f"[DebugController] Search error (GUI stays open): {self.error}")
 
     @property
     def head_idx(self) -> int:
@@ -153,6 +166,19 @@ class DebugController:
                 self.final_cost = e.value.get('cost', -1)
                 self.final_path = e.value.get('path', []) or []
             return True
+        except Exception as e:
+            # Fatal algorithm error (e.g. reopen assert). Keep the board and
+            # timeline so the user can step back and inspect.
+            try:
+                self._commit_boundary_diffs(before_scalars, before_nodes)
+                if self.tracker.current_iter_deltas:
+                    self.tracker.commit()
+                    self.iter_idx += 1
+                    self.current_node = self._current_node_for(self.iter_idx)
+            except Exception:
+                self.tracker.discard_current()
+            self._fail_with_error(e)
+            return True
 
         # The generator may yield a "final state" payload (with non-None
         # 'path') instead of an EXP iteration. Treat the in-flight mutations
@@ -210,8 +236,14 @@ class DebugController:
         return getattr(self.algorithm, 'LB', 0)
 
     @property
+    def is_bidirectional(self) -> bool:
+        return getattr(self.algorithm, 'open_f', None) is not None
+
+    @property
     def forward_f_min(self):
         op = getattr(self.algorithm, 'open_f', None)
+        if op is None:
+            op = getattr(self.algorithm, 'open_list', None)
         if op is None or op.is_empty():
             return None
         peeked = op.peek()
