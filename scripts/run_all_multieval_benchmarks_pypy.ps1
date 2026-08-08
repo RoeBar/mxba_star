@@ -5,20 +5,19 @@
 #   .\scripts\run_all_multieval_benchmarks_pypy.ps1 --resume
 #   .\scripts\run_all_multieval_benchmarks_pypy.ps1 --cores 4 --timeout 6000
 #
+# --resume skips completed rows but retries TIMEOUT scenarios.
 # Extra flags are passed to each run_benchmark_resumable_pypy.ps1 invocation.
 # Default: --cores 6 --timeout 4000
 $ErrorActionPreference = "Stop"
 
 $Algorithms = @(
-"MxbaeStar_MultiEval",
-"MxbaeStar_MultiEvalLE",
-"MxbaeStar",
-"MxbaeStarLE"
+"TD_MultiEval",
+"TD_MultiEvalLE"
 )
 
-$ListFile = "tests/scenario_lists/no_reopen_test.csv"
+$ListFile = "tests/scenario_lists/final_project_scenarios.csv"
 
-$DefaultArgs = @("--list-file", $ListFile, "--cores", "6", "--timeout", "150")
+$DefaultArgs = @("--list-file", $ListFile, "--cores", "2", "--timeout", "10000")
 if ($args.Count -gt 0) {
     $ExtraArgs = @("--list-file", $ListFile) + $args
 } else {

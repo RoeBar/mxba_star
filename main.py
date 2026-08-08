@@ -173,6 +173,14 @@ map_file = "maps/custom/custom_map/reopen_demo_tiny.map"
 start_pos = (15, 12)      # open-as-wall demo: watch (14,21), virtual wall (13,21)
 goal_pos = (25, 12)
 
+# TD_MultiEvalLE
+# map_file = "maps/warframe/warframe_map/FA1.3dmap"
+# start_pos = (192,254,307)
+# goal_pos = (260,248,383)
+# start_pos = (328,301,412)
+# goal_pos = (334,230,300)
+
+
 def run_gui_mode():
     runner = VisualizationRunner(width=1200, height=800, cell_size=28)
     runner.load_map(map_file)

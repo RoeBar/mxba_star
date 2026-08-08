@@ -40,6 +40,7 @@ class LowLevelMxbaeStar(AStar):
             self.open_blocked.add(vn.position)
             return True
         return False
+        # return vn.position in self.known_obstacles
 
     def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, ...]]]:
         self.init_stats()

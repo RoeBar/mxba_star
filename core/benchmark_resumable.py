@@ -2,6 +2,7 @@ import argparse
 import csv
 import datetime
 import os
+import shutil
 import sys
 import time
 from collections import defaultdict
@@ -593,16 +594,42 @@ class ResumableListBenchmarkRunner:
             self._init_csv()
             return
 
+        kept_rows: List[Dict[str, str]] = []
+        timeout_count = 0
+        with open(self.raw_output_file, newline='') as f:
+            reader = csv.DictReader(f)
+            fieldnames = list(reader.fieldnames or CSV_HEADERS)
+            for row in reader:
+                if row.get('status') == 'TIMEOUT':
+                    timeout_count += 1
+                    continue
+                instance_id = int(float(row['instance']))
+                self._completed_from_csv.add((instance_id, row['algorithm']))
+                kept_rows.append(row)
+
+        if timeout_count > 0:
+            timestamp = datetime.datetime.now().strftime("%Y%m%d_%H%M%S")
+            backup_path = f"{self.raw_output_file}.bak.{timestamp}"
+            shutil.copy2(self.raw_output_file, backup_path)
+            backup_rel = os.path.relpath(backup_path, PROJECT_ROOT).replace('\\', '/')
+            print(f"    Backup written: {backup_rel}")
+
+            with open(self.raw_output_file, mode='w', newline='') as f:
+                writer = csv.DictWriter(f, fieldnames=fieldnames)
+                writer.writeheader()
+                writer.writerows(kept_rows)
+
+            print(
+                f"    Will retry {timeout_count} TIMEOUT (instance, algorithm) pair(s)."
+            )
+
         loaded = load_results_from_raw_csv(self.raw_output_file)
         merge_results(self.results, loaded)
 
-        with open(self.raw_output_file, newline='') as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                instance_id = int(float(row['instance']))
-                self._completed_from_csv.add((instance_id, row['algorithm']))
-
-        print(f"    Found {len(self._completed_from_csv)} completed (instance, algorithm) pairs in CSV.")
+        print(
+            f"    Found {len(self._completed_from_csv)} completed "
+            f"(instance, algorithm) pairs in CSV."
+        )
 
     def _format_eta(self) -> str:
         if self._completed_tasks == 0 or self._total_tasks == 0:
@@ -949,7 +976,10 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--resume",
         action="store_true",
-        help="Resume into tests/benchmark_runs/<run-name>/; skip completed CSV rows.",
+        help=(
+            "Resume into tests/benchmark_runs/<run-name>/; skip completed CSV rows, "
+            "but retry TIMEOUT scenarios."
+        ),
     )
     return parser
 

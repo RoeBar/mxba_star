@@ -1,0 +1,569 @@
+FINAL PROJECT COMPARISON: LE / classic
+Generated: 2026-07-13 16:19:20
+Category folder: LE
+Algorithms (row order): MxaStarLE, MxbaeStarLE, MxbaeMGLE, MxbaeDIGLE, MxbaeStar_TDLE
+
+Aggregate overview (SUCCESS runs only for means; lower is better):
+----------------------------------------------------------------------------------------------------
+Algorithm                    |    Sensing |  Generated |   Expanded |   OK |  TO | Sub | Err
+----------------------------------------------------------------------------------------------------
+MxaStarLE                    |     504.62 |     807.93 |     389.97 |   60 |   0 |   0 |   0
+MxbaeStarLE                  |     529.20 |     903.40 |     409.07 |   60 |   0 |   0 |   0
+MxbaeMGLE                    |     604.40 |     937.95 |     472.23 |   60 |   0 |   0 |   0
+MxbaeDIGLE                   |     658.77 |    1016.85 |     528.83 |   60 |   0 |   0 |   0
+MxbaeStar_TDLE               |     534.13 |     885.52 |     411.45 |   60 |   0 |   0 |   0
+----------------------------------------------------------------------------------------------------
+
+Pairwise head-to-head by map type follows.
+====================================================================================================
+Map Type: RANDOM | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStarLE (A) vs MxbaeStarLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |    782.30 |    794.30 | saved 21.1%      | saved 15.9%     
+Generated    | 5      | 5      | 0    |   1228.90 |   1200.30 | saved 19.0%      | saved 18.8%     
+Expanded     | 5      | 5      | 0    |    555.70 |    563.30 | saved 21.0%      | saved 15.7%     
+
+Pair: MxaStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    782.30 |   1040.60 | saved 29.0%      | saved 13.3%     
+Generated    | 9      | 1      | 0    |   1228.90 |   1446.80 | saved 21.5%      | saved 23.6%     
+Expanded     | 9      | 1      | 0    |    555.70 |    734.60 | saved 28.9%      | saved 12.9%     
+
+Pair: MxaStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    782.30 |    986.80 | saved 26.6%      | saved  6.4%     
+Generated    | 8      | 2      | 0    |   1228.90 |   1393.80 | saved 19.7%      | saved 13.0%     
+Expanded     | 8      | 2      | 0    |    555.70 |    695.70 | saved 26.2%      | saved  6.3%     
+
+Pair: MxaStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 7      | 3      | 0    |    782.30 |    885.70 | saved 22.5%      | saved 11.4%     
+Generated    | 6      | 4      | 0    |   1228.90 |   1308.30 | saved 21.8%      | saved 11.4%     
+Expanded     | 7      | 3      | 0    |    555.70 |    623.00 | saved 22.1%      | saved 12.3%     
+
+Pair: MxbaeStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    794.30 |   1040.60 | saved 22.4%      | -               
+Generated    | 10     | 0      | 0    |   1200.30 |   1446.80 | saved 16.6%      | -               
+Expanded     | 10     | 0      | 0    |    563.30 |    734.60 | saved 22.3%      | -               
+
+Pair: MxbaeStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    794.30 |    986.80 | saved 21.8%      | saved  6.0%     
+Generated    | 9      | 1      | 0    |   1200.30 |   1393.80 | saved 17.3%      | saved 11.7%     
+Expanded     | 9      | 1      | 0    |    563.30 |    695.70 | saved 21.5%      | saved  8.3%     
+
+Pair: MxbaeStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    794.30 |    885.70 | saved 10.6%      | saved  0.6%     
+Generated    | 9      | 1      | 0    |   1200.30 |   1308.30 | saved  8.9%      | saved  0.4%     
+Expanded     | 9      | 1      | 0    |    563.30 |    623.00 | saved 10.0%      | saved  0.8%     
+
+Pair: MxbaeMGLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |   1040.60 |    986.80 | saved 13.2%      | saved 20.9%     
+Generated    | 5      | 5      | 0    |   1446.80 |   1393.80 | saved 13.5%      | saved 18.8%     
+Expanded     | 5      | 5      | 0    |    734.60 |    695.70 | saved 13.1%      | saved 21.7%     
+
+Pair: MxbaeMGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 0      | 10     | 0    |   1040.60 |    885.70 | -                | saved 14.7%     
+Generated    | 1      | 9      | 0    |   1446.80 |   1308.30 | saved  7.0%      | saved 11.5%     
+Expanded     | 0      | 10     | 0    |    734.60 |    623.00 | -                | saved 15.2%     
+
+Pair: MxbaeDIGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 8      | 0    |    986.80 |    885.70 | saved 25.6%      | saved 18.3%     
+Generated    | 2      | 8      | 0    |   1393.80 |   1308.30 | saved 25.6%      | saved 13.9%     
+Expanded     | 2      | 8      | 0    |    695.70 |    623.00 | saved 25.6%      | saved 18.4%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Random - 10 Total Scenarios Sampled):
+ * MxaStarLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStarLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeMGLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeDIGLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_TDLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: WARFRAME | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStarLE (A) vs MxbaeStarLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    452.10 |    269.20 | saved 29.5%      | saved 52.1%     
+Generated    | 9      | 1      | 0    |   1001.70 |    905.90 | saved 24.8%      | saved 67.6%     
+Expanded     | 8      | 2      | 0    |    378.20 |    213.90 | saved 27.7%      | saved 49.5%     
+
+Pair: MxaStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    452.10 |    241.50 | saved 25.6%      | saved 73.2%     
+Generated    | 8      | 2      | 0    |   1001.70 |    776.50 | saved 21.5%      | saved 58.5%     
+Expanded     | 7      | 2      | 1    |    378.20 |    193.00 | saved 26.9%      | saved 72.6%     
+
+Pair: MxaStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |    452.10 |    258.80 | saved 45.9%      | saved 35.0%     
+Generated    | 7      | 3      | 0    |   1001.70 |    805.80 | saved 26.8%      | saved 35.4%     
+Expanded     | 7      | 3      | 0    |    378.20 |    208.20 | saved 31.7%      | saved 47.7%     
+
+Pair: MxaStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    452.10 |    215.50 | saved 19.9%      | saved 73.4%     
+Generated    | 8      | 2      | 0    |   1001.70 |    726.00 | saved 18.0%      | saved 58.8%     
+Expanded     | 7      | 2      | 1    |    378.20 |    170.30 | saved 21.1%      | saved 72.9%     
+
+Pair: MxbaeStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 6      | 2    |    269.20 |    241.50 | saved 31.6%      | saved 27.3%     
+Generated    | 4      | 6      | 0    |    905.90 |    776.50 | saved 10.7%      | saved 26.8%     
+Expanded     | 3      | 6      | 1    |    213.90 |    193.00 | saved 20.6%      | saved 27.9%     
+
+Pair: MxbaeStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |    269.20 |    258.80 | saved 34.2%      | saved 32.8%     
+Generated    | 4      | 6      | 0    |    905.90 |    805.80 | saved 21.3%      | saved 27.3%     
+Expanded     | 5      | 5      | 0    |    213.90 |    208.20 | saved 25.3%      | saved 33.8%     
+
+Pair: MxbaeStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 7      | 1    |    269.20 |    215.50 | saved 13.4%      | saved 26.6%     
+Generated    | 3      | 7      | 0    |    905.90 |    726.00 | saved  5.7%      | saved 24.3%     
+Expanded     | 3      | 6      | 1    |    213.90 |    170.30 | saved  6.8%      | saved 30.2%     
+
+Pair: MxbaeMGLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |    241.50 |    258.80 | saved 44.6%      | saved 23.8%     
+Generated    | 5      | 5      | 0    |    776.50 |    805.80 | saved 27.3%      | saved 19.0%     
+Expanded     | 4      | 5      | 1    |    193.00 |    208.20 | saved 43.9%      | saved 23.0%     
+
+Pair: MxbaeMGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 1      | 6      | 3    |    241.50 |    215.50 | saved  1.5%      | saved 10.9%     
+Generated    | 2      | 5      | 3    |    776.50 |    726.00 | saved  0.5%      | saved  7.7%     
+Expanded     | 0      | 6      | 4    |    193.00 |    170.30 | -                | saved 10.1%     
+
+Pair: MxbaeDIGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |    258.80 |    215.50 | saved 21.4%      | saved 29.9%     
+Generated    | 6      | 4      | 0    |    805.80 |    726.00 | saved 10.0%      | saved 34.1%     
+Expanded     | 4      | 5      | 1    |    208.20 |    170.30 | saved 14.7%      | saved 35.3%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Warframe - 10 Total Scenarios Sampled):
+ * MxaStarLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStarLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeMGLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeDIGLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_TDLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: CITY | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStarLE (A) vs MxbaeStarLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 0      | 1    |    197.10 |    347.80 | saved 47.2%      | -               
+Generated    | 10     | 0      | 0    |    438.60 |    774.90 | saved 41.7%      | -               
+Expanded     | 9      | 0      | 1    |    188.20 |    332.40 | saved 47.1%      | -               
+
+Pair: MxaStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 1      | 3    |    197.10 |    238.50 | saved 18.4%      | saved  3.7%     
+Generated    | 10     | 0      | 0    |    438.60 |    545.60 | saved 16.4%      | -               
+Expanded     | 6      | 0      | 4    |    188.20 |    227.10 | saved 18.9%      | -               
+
+Pair: MxaStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 0      | 1    |    197.10 |    396.70 | saved 50.6%      | -               
+Generated    | 10     | 0      | 0    |    438.60 |    823.40 | saved 44.4%      | -               
+Expanded     | 9      | 0      | 1    |    188.20 |    378.80 | saved 50.8%      | -               
+
+Pair: MxaStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 1      | 1    |    197.10 |    324.80 | saved 46.4%      | saved  3.7%     
+Generated    | 10     | 0      | 0    |    438.60 |    738.40 | saved 37.4%      | -               
+Expanded     | 8      | 0      | 2    |    188.20 |    312.40 | saved 46.3%      | -               
+
+Pair: MxbaeStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 1      | 8      | 1    |    347.80 |    238.50 | saved 11.6%      | saved 43.5%     
+Generated    | 1      | 8      | 1    |    774.90 |    545.60 | saved  7.1%      | saved 37.5%     
+Expanded     | 1      | 8      | 1    |    332.40 |    227.10 | saved 17.5%      | saved 43.4%     
+
+Pair: MxbaeStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 1      | 0      | 9    |    347.80 |    396.70 | saved 47.8%      | -               
+Generated    | 3      | 0      | 7    |    774.90 |    823.40 | saved 12.9%      | -               
+Expanded     | 1      | 1      | 8    |    332.40 |    378.80 | saved 53.0%      | saved  1.5%     
+
+Pair: MxbaeStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 0      | 2      | 8    |    347.80 |    324.80 | -                | saved 29.2%     
+Generated    | 0      | 2      | 8    |    774.90 |    738.40 | -                | saved 25.0%     
+Expanded     | 0      | 2      | 8    |    332.40 |    312.40 | -                | saved 28.2%     
+
+Pair: MxbaeMGLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 0      | 1    |    238.50 |    396.70 | saved 43.2%      | -               
+Generated    | 10     | 0      | 0    |    545.60 |    823.40 | saved 33.3%      | -               
+Expanded     | 9      | 0      | 1    |    227.10 |    378.80 | saved 43.2%      | -               
+
+Pair: MxbaeMGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 7      | 1      | 2    |    238.50 |    324.80 | saved 42.5%      | saved 18.5%     
+Generated    | 7      | 1      | 2    |    545.60 |    738.40 | saved 37.4%      | saved 18.3%     
+Expanded     | 7      | 1      | 2    |    227.10 |    312.40 | saved 42.7%      | saved 24.2%     
+
+Pair: MxbaeDIGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 0      | 2      | 8    |    396.70 |    324.80 | -                | saved 51.2%     
+Generated    | 0      | 3      | 7    |    823.40 |    738.40 | -                | saved 27.9%     
+Expanded     | 0      | 2      | 8    |    378.80 |    312.40 | -                | saved 52.2%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (City - 10 Total Scenarios Sampled):
+ * MxaStarLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStarLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeMGLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeDIGLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_TDLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: ROOM | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStarLE (A) vs MxbaeStarLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    718.80 |    833.00 | saved 16.9%      | saved 11.9%     
+Generated    | 9      | 1      | 0    |    993.10 |   1215.40 | saved 18.5%      | saved  1.7%     
+Expanded     | 8      | 2      | 0    |    601.40 |    702.70 | saved 18.9%      | saved 12.1%     
+
+Pair: MxaStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    718.80 |   1149.90 | saved 35.9%      | -               
+Generated    | 10     | 0      | 0    |    993.10 |   1563.80 | saved 34.8%      | -               
+Expanded     | 10     | 0      | 0    |    601.40 |   1008.40 | saved 38.6%      | -               
+
+Pair: MxaStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    718.80 |   1261.90 | saved 40.9%      | -               
+Generated    | 10     | 0      | 0    |    993.10 |   1651.20 | saved 37.0%      | -               
+Expanded     | 10     | 0      | 0    |    601.40 |   1127.20 | saved 45.7%      | -               
+
+Pair: MxaStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    718.80 |    878.00 | saved 19.4%      | saved  7.4%     
+Generated    | 10     | 0      | 0    |    993.10 |   1264.00 | saved 18.8%      | -               
+Expanded     | 8      | 2      | 0    |    601.40 |    745.00 | saved 21.3%      | saved  7.3%     
+
+Pair: MxbaeStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    833.00 |   1149.90 | saved 35.5%      | saved 11.2%     
+Generated    | 9      | 1      | 0    |   1215.40 |   1563.80 | saved 24.6%      | saved 15.2%     
+Expanded     | 8      | 2      | 0    |    702.70 |   1008.40 | saved 38.9%      | saved 14.5%     
+
+Pair: MxbaeStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    833.00 |   1261.90 | saved 31.9%      | -               
+Generated    | 9      | 1      | 0    |   1215.40 |   1651.20 | saved 26.2%      | saved  5.4%     
+Expanded     | 10     | 0      | 0    |    702.70 |   1127.20 | saved 35.9%      | -               
+
+Pair: MxbaeStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 3      | 1    |    833.00 |    878.00 | saved  7.0%      | saved  3.0%     
+Generated    | 6      | 3      | 1    |   1215.40 |   1264.00 | saved  5.9%      | saved  3.6%     
+Expanded     | 5      | 3      | 2    |    702.70 |    745.00 | saved  9.3%      | saved  4.2%     
+
+Pair: MxbaeMGLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 7      | 3      | 0    |   1149.90 |   1261.90 | saved 13.5%      | saved 12.7%     
+Generated    | 7      | 3      | 0    |   1563.80 |   1651.20 | saved  9.8%      | saved 12.6%     
+Expanded     | 7      | 3      | 0    |   1008.40 |   1127.20 | saved 15.9%      | saved 12.6%     
+
+Pair: MxbaeMGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 8      | 0    |   1149.90 |    878.00 | saved 21.5%      | saved 34.7%     
+Generated    | 2      | 8      | 0    |   1563.80 |   1264.00 | saved 14.4%      | saved 26.8%     
+Expanded     | 2      | 8      | 0    |   1008.40 |    745.00 | saved 25.9%      | saved 38.3%     
+
+Pair: MxbaeDIGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 0      | 10     | 0    |   1261.90 |    878.00 | -                | saved 29.3%     
+Generated    | 1      | 9      | 0    |   1651.20 |   1264.00 | saved  8.7%      | saved 24.6%     
+Expanded     | 0      | 10     | 0    |   1127.20 |    745.00 | -                | saved 33.4%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Room - 10 Total Scenarios Sampled):
+ * MxaStarLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStarLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeMGLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeDIGLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_TDLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: DAO | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStarLE (A) vs MxbaeStarLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    379.00 |    405.50 | saved 29.0%      | saved 53.8%     
+Generated    | 9      | 1      | 0    |    571.70 |    668.80 | saved 28.9%      | saved 45.2%     
+Expanded     | 9      | 1      | 0    |    316.00 |    324.40 | saved 28.9%      | saved 60.9%     
+
+Pair: MxaStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    379.00 |    394.90 | saved 23.7%      | saved 57.1%     
+Generated    | 9      | 1      | 0    |    571.70 |    636.60 | saved 19.7%      | saved 40.4%     
+Expanded     | 9      | 1      | 0    |    316.00 |    322.30 | saved 24.0%      | saved 60.8%     
+
+Pair: MxaStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    379.00 |    481.30 | saved 34.6%      | saved 37.3%     
+Generated    | 9      | 1      | 0    |    571.70 |    752.40 | saved 31.2%      | saved 27.6%     
+Expanded     | 9      | 1      | 0    |    316.00 |    410.50 | saved 36.1%      | saved 38.8%     
+
+Pair: MxaStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    379.00 |    372.10 | saved 23.1%      | saved 31.5%     
+Generated    | 9      | 1      | 0    |    571.70 |    614.80 | saved 20.0%      | saved 49.7%     
+Expanded     | 8      | 2      | 0    |    316.00 |    297.00 | saved 23.0%      | saved 38.0%     
+
+Pair: MxbaeStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    405.50 |    394.90 | saved  6.4%      | saved 21.8%     
+Generated    | 3      | 7      | 0    |    668.80 |    636.60 | saved  4.7%      | saved 13.9%     
+Expanded     | 7      | 3      | 0    |    324.40 |    322.30 | saved  6.4%      | saved 27.9%     
+
+Pair: MxbaeStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 1      | 3    |    405.50 |    481.30 | saved 16.3%      | saved  5.3%     
+Generated    | 6      | 1      | 3    |    668.80 |    752.40 | saved 11.5%      | saved 13.6%     
+Expanded     | 6      | 1      | 3    |    324.40 |    410.50 | saved 20.7%      | saved  1.6%     
+
+Pair: MxbaeStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 8      | 0    |    405.50 |    372.10 | saved  5.7%      | saved 13.7%     
+Generated    | 2      | 7      | 1    |    668.80 |    614.80 | saved  1.5%      | saved 14.1%     
+Expanded     | 2      | 7      | 1    |    324.40 |    297.00 | saved  2.5%      | saved 15.9%     
+
+Pair: MxbaeMGLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    394.90 |    481.30 | saved 20.0%      | saved  9.0%     
+Generated    | 9      | 1      | 0    |    636.60 |    752.40 | saved 16.1%      | saved  5.8%     
+Expanded     | 8      | 2      | 0    |    322.30 |    410.50 | saved 22.6%      | saved  7.5%     
+
+Pair: MxbaeMGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 6      | 2    |    394.90 |    372.10 | saved  1.3%      | saved  8.6%     
+Generated    | 6      | 3      | 1    |    636.60 |    614.80 | saved  2.4%      | saved  8.7%     
+Expanded     | 2      | 6      | 2    |    322.30 |    297.00 | saved  1.0%      | saved 11.4%     
+
+Pair: MxbaeDIGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 8      | 0    |    481.30 |    372.10 | saved  5.8%      | saved 24.4%     
+Generated    | 1      | 9      | 0    |    752.40 |    614.80 | saved 13.4%      | saved 18.0%     
+Expanded     | 2      | 8      | 0    |    410.50 |    297.00 | saved  0.9%      | saved 27.9%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Dao - 10 Total Scenarios Sampled):
+ * MxaStarLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStarLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeMGLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeDIGLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_TDLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: MAZE | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStarLE (A) vs MxbaeStarLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    498.40 |    525.40 | saved 16.2%      | saved  7.2%     
+Generated    | 6      | 4      | 0    |    613.60 |    655.10 | saved 16.9%      | saved  7.5%     
+Expanded     | 6      | 4      | 0    |    300.30 |    317.70 | saved 17.5%      | saved  8.6%     
+
+Pair: MxaStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    498.40 |    561.00 | saved 15.9%      | saved  4.2%     
+Generated    | 8      | 2      | 0    |    613.60 |    658.40 | saved 12.2%      | saved 11.4%     
+Expanded     | 9      | 1      | 0    |    300.30 |    348.00 | saved 16.6%      | saved  7.1%     
+
+Pair: MxaStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    498.40 |    567.10 | saved 14.3%      | saved 12.3%     
+Generated    | 9      | 1      | 0    |    613.60 |    674.50 | saved 11.3%      | saved 17.8%     
+Expanded     | 9      | 1      | 0    |    300.30 |    352.60 | saved 16.4%      | saved 10.1%     
+
+Pair: MxaStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |    498.40 |    528.70 | saved 18.3%      | saved  3.6%     
+Generated    | 6      | 4      | 0    |    613.60 |    661.60 | saved 17.2%      | saved  5.9%     
+Expanded     | 6      | 4      | 0    |    300.30 |    321.00 | saved 16.9%      | saved  5.2%     
+
+Pair: MxbaeStarLE (A) vs MxbaeMGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    525.40 |    561.00 | saved  9.5%      | saved  2.1%     
+Generated    | 6      | 4      | 0    |    655.10 |    658.40 | saved  5.3%      | saved  8.3%     
+Expanded     | 8      | 2      | 0    |    317.70 |    348.00 | saved  9.5%      | saved  1.4%     
+
+Pair: MxbaeStarLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    525.40 |    567.10 | saved 12.4%      | saved  7.1%     
+Generated    | 6      | 4      | 0    |    655.10 |    674.50 | saved  7.5%      | saved  9.1%     
+Expanded     | 6      | 4      | 0    |    317.70 |    352.60 | saved 15.5%      | saved  6.9%     
+
+Pair: MxbaeStarLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 4      | 1    |    525.40 |    528.70 | saved  4.7%      | saved  3.8%     
+Generated    | 5      | 5      | 0    |    655.10 |    661.60 | saved  4.9%      | saved  2.6%     
+Expanded     | 5      | 3      | 2    |    317.70 |    321.00 | saved  6.2%      | saved  5.3%     
+
+Pair: MxbaeMGLE (A) vs MxbaeDIGLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 5      | 1    |    561.00 |    567.10 | saved  8.8%      | saved  7.4%     
+Generated    | 5      | 5      | 0    |    658.40 |    674.50 | saved  7.7%      | saved  5.9%     
+Expanded     | 4      | 6      | 0    |    348.00 |    352.60 | saved  8.6%      | saved  6.7%     
+
+Pair: MxbaeMGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 3      | 7      | 0    |    561.00 |    528.70 | saved  6.1%      | saved  8.5%     
+Generated    | 3      | 7      | 0    |    658.40 |    661.60 | saved 13.0%      | saved  4.0%     
+Expanded     | 3      | 7      | 0    |    348.00 |    321.00 | saved  5.1%      | saved 10.5%     
+
+Pair: MxbaeDIGLE (A) vs MxbaeStar_TDLE (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 3      | 7      | 0    |    567.10 |    528.70 | saved  8.8%      | saved  9.4%     
+Generated    | 5      | 5      | 0    |    674.50 |    661.60 | saved  8.3%      | saved  7.9%     
+Expanded     | 3      | 7      | 0    |    352.60 |    321.00 | saved  9.9%      | saved 11.8%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Maze - 10 Total Scenarios Sampled):
+ * MxaStarLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStarLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeMGLE :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeDIGLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_TDLE:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+

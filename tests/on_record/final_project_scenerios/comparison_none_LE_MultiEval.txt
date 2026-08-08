@@ -1,0 +1,569 @@
+FINAL PROJECT COMPARISON: none_LE / MultiEval
+Generated: 2026-07-13 16:19:20
+Category folder: none_LE
+Algorithms (row order): MxaStar, MxbaeStar_MultiEval, MG_MultiEval, DIG_MultiEval, TD_MultiEval
+
+Aggregate overview (SUCCESS runs only for means; lower is better):
+----------------------------------------------------------------------------------------------------
+Algorithm                    |    Sensing |  Generated |   Expanded |   OK |  TO | Sub | Err
+----------------------------------------------------------------------------------------------------
+MxaStar                      |     803.67 |     655.57 |     379.80 |   60 |   0 |   0 |   0
+MxbaeStar_MultiEval          |     902.80 |     746.18 |     406.65 |   60 |   0 |   0 |   0
+MG_MultiEval                 |     838.52 |     682.82 |     411.78 |   60 |   0 |   0 |   0
+DIG_MultiEval                |     958.53 |     803.05 |     489.38 |   60 |   0 |   0 |   0
+TD_MultiEval                 |     839.08 |     690.85 |     385.75 |   60 |   0 |   0 |   0
+----------------------------------------------------------------------------------------------------
+
+Pairwise head-to-head by map type follows.
+====================================================================================================
+Map Type: RANDOM | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStar (A) vs MxbaeStar_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |   1212.30 |   1147.30 | saved 21.2%      | saved 16.6%     
+Generated    | 4      | 6      | 0    |    859.10 |    792.10 | saved 20.4%      | saved 19.2%     
+Expanded     | 5      | 5      | 0    |    534.00 |    509.00 | saved 17.0%      | saved 19.9%     
+
+Pair: MxaStar (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |   1212.30 |   1190.30 | saved 12.9%      | saved 18.3%     
+Generated    | 5      | 5      | 0    |    859.10 |    829.60 | saved 15.2%      | saved 17.0%     
+Expanded     | 7      | 3      | 0    |    534.00 |    548.80 | saved 13.8%      | saved 22.2%     
+
+Pair: MxaStar (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |   1212.30 |   1157.00 | saved 16.5%      | saved 27.9%     
+Generated    | 6      | 4      | 0    |    859.10 |    810.40 | saved 15.6%      | saved 28.5%     
+Expanded     | 6      | 4      | 0    |    534.00 |    537.80 | saved 20.4%      | saved 24.8%     
+
+Pair: MxaStar (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |   1212.30 |   1137.50 | saved 15.8%      | saved 19.6%     
+Generated    | 4      | 6      | 0    |    859.10 |    797.70 | saved 19.7%      | saved 17.8%     
+Expanded     | 4      | 6      | 0    |    534.00 |    514.70 | saved 21.2%      | saved 14.7%     
+
+Pair: MxbaeStar_MultiEval (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 3      | 5      | 2    |   1147.30 |   1190.30 | saved 10.6%      | saved  2.9%     
+Generated    | 3      | 5      | 2    |    792.10 |    829.60 | saved 11.3%      | saved  1.9%     
+Expanded     | 4      | 4      | 2    |    509.00 |    548.80 | saved 12.5%      | saved  1.8%     
+
+Pair: MxbaeStar_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |   1147.30 |   1157.00 | saved  8.9%      | saved  6.7%     
+Generated    | 6      | 4      | 0    |    792.10 |    810.40 | saved  6.5%      | saved  7.2%     
+Expanded     | 5      | 5      | 0    |    509.00 |    537.80 | saved 12.1%      | saved  4.8%     
+
+Pair: MxbaeStar_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 4      | 1    |   1147.30 |   1137.50 | saved  3.8%      | saved  5.9%     
+Generated    | 7      | 3      | 0    |    792.10 |    797.70 | saved  3.5%      | saved  5.3%     
+Expanded     | 7      | 3      | 0    |    509.00 |    514.70 | saved  3.9%      | saved  4.7%     
+
+Pair: MG_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |   1190.30 |   1157.00 | saved  7.9%      | saved  8.7%     
+Generated    | 6      | 4      | 0    |    829.60 |    810.40 | saved  5.3%      | saved 11.0%     
+Expanded     | 6      | 4      | 0    |    548.80 |    537.80 | saved  7.9%      | saved 13.1%     
+
+Pair: MG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 3      | 6      | 1    |   1190.30 |   1137.50 | saved  3.4%      | saved  5.4%     
+Generated    | 5      | 5      | 0    |    829.60 |    797.70 | saved  2.7%      | saved  6.0%     
+Expanded     | 4      | 6      | 0    |    548.80 |    514.70 | saved  3.1%      | saved  7.1%     
+
+Pair: DIG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |   1157.00 |   1137.50 | saved  8.5%      | saved  8.9%     
+Generated    | 5      | 5      | 0    |    810.40 |    797.70 | saved  7.7%      | saved  8.4%     
+Expanded     | 4      | 6      | 0    |    537.80 |    514.70 | saved  9.8%      | saved 10.8%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Random - 10 Total Scenarios Sampled):
+ * MxaStar   :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * DIG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * TD_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: WARFRAME | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStar (A) vs MxbaeStar_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    992.70 |    956.90 | saved 28.1%      | saved 65.9%     
+Generated    | 9      | 1      | 0    |    893.40 |    874.10 | saved 28.3%      | saved 66.4%     
+Expanded     | 7      | 2      | 1    |    352.40 |    225.70 | saved 35.3%      | saved 45.8%     
+
+Pair: MxaStar (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    992.70 |    679.50 | saved 13.0%      | saved 60.2%     
+Generated    | 8      | 2      | 0    |    893.40 |    610.10 | saved 11.3%      | saved 57.9%     
+Expanded     | 5      | 2      | 3    |    352.40 |    155.30 | saved 19.2%      | saved 72.5%     
+
+Pair: MxaStar (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    992.70 |    834.00 | saved 38.7%      | saved 27.9%     
+Generated    | 6      | 4      | 0    |    893.40 |    760.50 | saved 37.6%      | saved 26.5%     
+Expanded     | 7      | 3      | 0    |    352.40 |    212.10 | saved 39.4%      | saved 44.0%     
+
+Pair: MxaStar (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    992.70 |    753.60 | saved 20.4%      | saved 53.4%     
+Generated    | 8      | 2      | 0    |    893.40 |    675.10 | saved 18.9%      | saved 52.0%     
+Expanded     | 8      | 2      | 0    |    352.40 |    179.10 | saved 21.9%      | saved 65.6%     
+
+Pair: MxbaeStar_MultiEval (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 1      | 7      | 2    |    956.90 |    679.50 | saved 16.2%      | saved 35.4%     
+Generated    | 1      | 7      | 2    |    874.10 |    610.10 | saved  8.0%      | saved 36.0%     
+Expanded     | 1      | 7      | 2    |    225.70 |    155.30 | saved 22.2%      | saved 38.5%     
+
+Pair: MxbaeStar_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 3      | 7      | 0    |    956.90 |    834.00 | saved 25.5%      | saved 23.6%     
+Generated    | 3      | 7      | 0    |    874.10 |    760.50 | saved 24.3%      | saved 23.5%     
+Expanded     | 5      | 5      | 0    |    225.70 |    212.10 | saved 26.7%      | saved 31.9%     
+
+Pair: MxbaeStar_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 7      | 1    |    956.90 |    753.60 | saved 10.4%      | saved 26.4%     
+Generated    | 2      | 7      | 1    |    874.10 |    675.10 | saved  6.7%      | saved 27.3%     
+Expanded     | 2      | 7      | 1    |    225.70 |    179.10 | saved 13.3%      | saved 26.6%     
+
+Pair: MG_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 7      | 3      | 0    |    679.50 |    834.00 | saved 26.7%      | saved 12.5%     
+Generated    | 7      | 3      | 0    |    610.10 |    760.50 | saved 26.5%      | saved  7.9%     
+Expanded     | 8      | 2      | 0    |    155.30 |    212.10 | saved 30.5%      | saved 10.0%     
+
+Pair: MG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 0      | 1    |    679.50 |    753.60 | saved 10.1%      | -               
+Generated    | 9      | 0      | 1    |    610.10 |    675.10 | saved 10.0%      | -               
+Expanded     | 9      | 0      | 1    |    155.30 |    179.10 | saved 13.4%      | -               
+
+Pair: DIG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |    834.00 |    753.60 | saved 15.8%      | saved 21.8%     
+Generated    | 4      | 6      | 0    |    760.50 |    675.10 | saved 12.7%      | saved 22.1%     
+Expanded     | 4      | 6      | 0    |    212.10 |    179.10 | saved 13.2%      | saved 28.5%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Warframe - 10 Total Scenarios Sampled):
+ * MxaStar   :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * DIG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * TD_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: CITY | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStar (A) vs MxbaeStar_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    438.60 |    767.20 | saved 41.0%      | -               
+Generated    | 10     | 0      | 0    |    429.70 |    751.70 | saved 40.6%      | -               
+Expanded     | 9      | 0      | 1    |    188.10 |    330.30 | saved 46.8%      | -               
+
+Pair: MxaStar (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    438.60 |    499.50 | saved 10.9%      | -               
+Generated    | 10     | 0      | 0    |    429.70 |    485.80 | saved 10.6%      | -               
+Expanded     | 1      | 0      | 9    |    188.10 |    200.70 | saved 32.1%      | -               
+
+Pair: MxaStar (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    438.60 |    791.80 | saved 43.1%      | -               
+Generated    | 10     | 0      | 0    |    429.70 |    774.20 | saved 42.9%      | -               
+Expanded     | 10     | 0      | 0    |    188.10 |    351.70 | saved 44.6%      | -               
+
+Pair: MxaStar (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    438.60 |    745.70 | saved 38.4%      | -               
+Generated    | 10     | 0      | 0    |    429.70 |    734.10 | saved 38.6%      | -               
+Expanded     | 9      | 0      | 1    |    188.10 |    320.30 | saved 43.7%      | -               
+
+Pair: MxbaeStar_MultiEval (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 0      | 9      | 1    |    767.20 |    499.50 | -                | saved 37.3%     
+Generated    | 0      | 9      | 1    |    751.70 |    485.80 | -                | saved 37.2%     
+Expanded     | 1      | 8      | 1    |    330.30 |    200.70 | saved  0.3%      | saved 48.6%     
+
+Pair: MxbaeStar_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 3      | 0      | 7    |    767.20 |    791.80 | saved  9.2%      | -               
+Generated    | 3      | 0      | 7    |    751.70 |    774.20 | saved  9.6%      | -               
+Expanded     | 2      | 0      | 8    |    330.30 |    351.70 | saved 17.9%      | -               
+
+Pair: MxbaeStar_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 1      | 1      | 8    |    767.20 |    745.70 | saved  2.9%      | saved 33.5%     
+Generated    | 1      | 1      | 8    |    751.70 |    734.10 | saved  2.7%      | saved 28.7%     
+Expanded     | 1      | 1      | 8    |    330.30 |    320.30 | saved  8.4%      | saved 39.2%     
+
+Pair: MG_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    499.50 |    791.80 | saved 36.1%      | -               
+Generated    | 10     | 0      | 0    |    485.80 |    774.20 | saved 36.2%      | -               
+Expanded     | 10     | 0      | 0    |    200.70 |    351.70 | saved 42.5%      | -               
+
+Pair: MG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 0      | 1    |    499.50 |    745.70 | saved 34.2%      | -               
+Generated    | 9      | 0      | 1    |    485.80 |    734.10 | saved 34.7%      | -               
+Expanded     | 9      | 0      | 1    |    200.70 |    320.30 | saved 40.5%      | -               
+
+Pair: DIG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 0      | 3      | 7    |    791.80 |    745.70 | -                | saved 19.2%     
+Generated    | 0      | 3      | 7    |    774.20 |    734.10 | -                | saved 18.2%     
+Expanded     | 0      | 3      | 7    |    351.70 |    320.30 | -                | saved 23.0%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (City - 10 Total Scenarios Sampled):
+ * MxaStar   :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * DIG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * TD_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: ROOM | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStar (A) vs MxbaeStar_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    993.10 |   1242.10 | saved 23.0%      | saved  5.0%     
+Generated    | 8      | 2      | 0    |    865.50 |   1090.90 | saved 23.6%      | saved  4.1%     
+Expanded     | 9      | 1      | 0    |    601.40 |    750.80 | saved 19.3%      | saved  8.4%     
+
+Pair: MxaStar (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    993.10 |   1402.20 | saved 30.6%      | saved  1.4%     
+Generated    | 9      | 1      | 0    |    865.50 |   1245.60 | saved 32.0%      | saved  1.2%     
+Expanded     | 9      | 1      | 0    |    601.40 |    937.10 | saved 37.7%      | saved  2.1%     
+
+Pair: MxaStar (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 10     | 0      | 0    |    993.10 |   1524.70 | saved 31.7%      | -               
+Generated    | 10     | 0      | 0    |    865.50 |   1373.50 | saved 33.7%      | -               
+Expanded     | 10     | 0      | 0    |    601.40 |   1057.50 | saved 40.4%      | -               
+
+Pair: MxaStar (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |    993.10 |   1127.20 | saved 12.8%      | saved  6.5%     
+Generated    | 8      | 2      | 0    |    865.50 |    983.90 | saved 12.3%      | saved  5.2%     
+Expanded     | 5      | 4      | 1    |    601.40 |    675.30 | saved 20.4%      | saved 13.4%     
+
+Pair: MxbaeStar_MultiEval (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |   1242.10 |   1402.20 | saved 13.4%      | saved  0.8%     
+Generated    | 9      | 1      | 0    |   1090.90 |   1245.60 | saved 14.6%      | saved  0.9%     
+Expanded     | 10     | 0      | 0    |    750.80 |    937.10 | saved 20.6%      | -               
+
+Pair: MxbaeStar_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 8      | 2      | 0    |   1242.10 |   1524.70 | saved 22.4%      | saved  7.5%     
+Generated    | 8      | 2      | 0    |   1090.90 |   1373.50 | saved 24.2%      | saved  5.1%     
+Expanded     | 9      | 1      | 0    |    750.80 |   1057.50 | saved 30.4%      | saved  1.4%     
+
+Pair: MxbaeStar_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |   1242.10 |   1127.20 | saved  4.0%      | saved 17.6%     
+Generated    | 4      | 6      | 0    |   1090.90 |    983.90 | saved  3.9%      | saved 18.6%     
+Expanded     | 4      | 6      | 0    |    750.80 |    675.30 | saved  4.3%      | saved 21.9%     
+
+Pair: MG_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |   1402.20 |   1524.70 | saved 16.7%      | saved 12.5%     
+Generated    | 6      | 4      | 0    |   1245.60 |   1373.50 | saved 17.7%      | saved 11.6%     
+Expanded     | 6      | 4      | 0    |    937.10 |   1057.50 | saved 21.9%      | saved 14.3%     
+
+Pair: MG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 8      | 0    |   1402.20 |   1127.20 | saved  2.9%      | saved 25.2%     
+Generated    | 2      | 8      | 0    |   1245.60 |    983.90 | saved  2.1%      | saved 26.8%     
+Expanded     | 2      | 8      | 0    |    937.10 |    675.30 | saved  1.1%      | saved 36.6%     
+
+Pair: DIG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 0      | 10     | 0    |   1524.70 |   1127.20 | -                | saved 24.2%     
+Generated    | 0      | 10     | 0    |   1373.50 |    983.90 | -                | saved 26.3%     
+Expanded     | 0      | 10     | 0    |   1057.50 |    675.30 | -                | saved 34.9%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Room - 10 Total Scenarios Sampled):
+ * MxaStar   :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * DIG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * TD_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: DAO | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStar (A) vs MxbaeStar_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    571.70 |    658.30 | saved 26.1%      | saved 43.2%     
+Generated    | 9      | 1      | 0    |    489.30 |    556.90 | saved 25.7%      | saved 47.1%     
+Expanded     | 9      | 1      | 0    |    307.60 |    307.30 | saved 26.7%      | saved 58.8%     
+
+Pair: MxaStar (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    571.70 |    598.80 | saved 14.3%      | saved 38.5%     
+Generated    | 9      | 1      | 0    |    489.30 |    505.60 | saved 15.0%      | saved 42.5%     
+Expanded     | 6      | 2      | 2    |    307.60 |    281.00 | saved 23.2%      | saved 27.7%     
+
+Pair: MxaStar (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    571.70 |    783.10 | saved 30.3%      | saved 28.6%     
+Generated    | 9      | 1      | 0    |    489.30 |    676.80 | saved 31.1%      | saved 31.9%     
+Expanded     | 9      | 1      | 0    |    307.60 |    431.40 | saved 36.3%      | saved 46.3%     
+
+Pair: MxaStar (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    571.70 |    624.10 | saved 17.3%      | saved 36.9%     
+Generated    | 9      | 1      | 0    |    489.30 |    535.20 | saved 19.2%      | saved 39.9%     
+Expanded     | 8      | 1      | 1    |    307.60 |    305.10 | saved 23.3%      | saved 52.6%     
+
+Pair: MxbaeStar_MultiEval (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 7      | 1    |    658.30 |    598.80 | saved  6.9%      | saved 17.1%     
+Generated    | 2      | 7      | 1    |    556.90 |    505.60 | saved  7.8%      | saved 16.7%     
+Expanded     | 2      | 7      | 1    |    307.30 |    281.00 | saved 12.5%      | saved 17.4%     
+
+Pair: MxbaeStar_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    658.30 |    783.10 | saved 19.0%      | saved  8.8%     
+Generated    | 7      | 3      | 0    |    556.90 |    676.80 | saved 17.8%      | saved 10.5%     
+Expanded     | 6      | 2      | 2    |    307.30 |    431.40 | saved 27.7%      | saved 10.3%     
+
+Pair: MxbaeStar_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |    658.30 |    624.10 | saved  4.0%      | saved 18.7%     
+Generated    | 5      | 5      | 0    |    556.90 |    535.20 | saved  5.9%      | saved 16.8%     
+Expanded     | 5      | 5      | 0    |    307.30 |    305.10 | saved  8.5%      | saved 16.2%     
+
+Pair: MG_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 9      | 1      | 0    |    598.80 |    783.10 | saved 20.8%      | saved  1.6%     
+Generated    | 9      | 1      | 0    |    505.60 |    676.80 | saved 21.8%      | saved  2.8%     
+Expanded     | 10     | 0      | 0    |    281.00 |    431.40 | saved 24.1%      | -               
+
+Pair: MG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 7      | 2      | 1    |    598.80 |    624.10 | saved  6.3%      | saved  3.7%     
+Generated    | 7      | 2      | 1    |    505.60 |    535.20 | saved  8.1%      | saved  2.9%     
+Expanded     | 7      | 1      | 2    |    281.00 |    305.10 | saved 11.2%      | saved 13.1%     
+
+Pair: DIG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 8      | 0    |    783.10 |    624.10 | saved  8.4%      | saved 21.7%     
+Generated    | 2      | 8      | 0    |    676.80 |    535.20 | saved 10.4%      | saved 21.6%     
+Expanded     | 2      | 8      | 0    |    431.40 |    305.10 | saved  9.7%      | saved 26.5%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Dao - 10 Total Scenarios Sampled):
+ * MxaStar   :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * DIG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * TD_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+
+====================================================================================================
+Map Type: MAZE | Total Scenarios Sampled: 10
+====================================================================================================
+Pair: MxaStar (A) vs MxbaeStar_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    613.60 |    645.00 | saved 16.2%      | saved 13.1%     
+Generated    | 6      | 4      | 0    |    396.40 |    411.40 | saved 16.1%      | saved 15.6%     
+Expanded     | 6      | 4      | 0    |    295.30 |    316.80 | saved 17.4%      | saved  9.7%     
+
+Pair: MxaStar (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    613.60 |    660.80 | saved 19.3%      | saved 12.7%     
+Generated    | 6      | 4      | 0    |    396.40 |    420.20 | saved 19.0%      | saved 15.3%     
+Expanded     | 7      | 3      | 0    |    295.30 |    347.80 | saved 21.9%      | saved  5.2%     
+
+Pair: MxaStar (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    613.60 |    660.60 | saved 13.7%      | saved  9.7%     
+Generated    | 6      | 4      | 0    |    396.40 |    422.90 | saved 13.5%      | saved 11.1%     
+Expanded     | 6      | 4      | 0    |    295.30 |    345.80 | saved 20.3%      | saved  3.4%     
+
+Pair: MxaStar (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 5      | 5      | 0    |    613.60 |    646.40 | saved 13.2%      | saved  8.5%     
+Generated    | 6      | 4      | 0    |    396.40 |    419.10 | saved 11.9%      | saved 10.4%     
+Expanded     | 6      | 4      | 0    |    295.30 |    320.00 | saved 14.4%      | saved 10.2%     
+
+Pair: MxbaeStar_MultiEval (A) vs MG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 3      | 1    |    645.00 |    660.80 | saved  4.7%      | saved  2.0%     
+Generated    | 6      | 3      | 1    |    411.40 |    420.20 | saved  4.3%      | saved  1.7%     
+Expanded     | 10     | 0      | 0    |    316.80 |    347.80 | saved  8.1%      | -               
+
+Pair: MxbaeStar_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 6      | 4      | 0    |    645.00 |    660.60 | saved  6.0%      | saved  8.7%     
+Generated    | 7      | 2      | 1    |    411.40 |    422.90 | saved  4.8%      | saved 14.4%     
+Expanded     | 8      | 2      | 0    |    316.80 |    345.80 | saved 10.7%      | saved 17.9%     
+
+Pair: MxbaeStar_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 7      | 3      | 0    |    645.00 |    646.40 | saved  3.2%      | saved 13.7%     
+Generated    | 6      | 3      | 1    |    411.40 |    419.10 | saved  4.9%      | saved 11.2%     
+Expanded     | 8      | 2      | 0    |    316.80 |    320.00 | saved  3.9%      | saved 22.3%     
+
+Pair: MG_MultiEval (A) vs DIG_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |    660.80 |    660.60 | saved  4.8%      | saved  6.8%     
+Generated    | 4      | 5      | 1    |    420.20 |    422.90 | saved  5.3%      | saved  7.6%     
+Expanded     | 5      | 5      | 0    |    347.80 |    345.80 | saved  4.2%      | saved 10.1%     
+
+Pair: MG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 2      | 8      | 0    |    660.80 |    646.40 | saved  7.7%      | saved  7.1%     
+Generated    | 2      | 8      | 0    |    420.20 |    419.10 | saved 10.6%      | saved  5.9%     
+Expanded     | 2      | 8      | 0    |    347.80 |    320.00 | saved  4.5%      | saved 12.8%     
+
+Pair: DIG_MultiEval (A) vs TD_MultiEval (B) | Shared Valid Runs: 10
+----------------------------------------------------------------------------------------------------
+Metric       | A Wins | B Wins | Ties | A Mean    | B Mean    | A Avg Margin (%) | B Avg Margin (%)
+----------------------------------------------------------------------------------------------------
+Sensing      | 4      | 6      | 0    |    660.60 |    646.40 | saved  2.2%      | saved  5.0%     
+Generated    | 4      | 6      | 0    |    422.90 |    419.10 | saved  2.9%      | saved  3.3%     
+Expanded     | 1      | 9      | 0    |    345.80 |    320.00 | saved  9.4%      | saved  8.8%     
+
+----------------------------------------------------------------------------------------------------
+Algorithm Status Tally (Maze - 10 Total Scenarios Sampled):
+ * MxaStar   :  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MxbaeStar_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * MG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * DIG_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+ * TD_MultiEval:  10 Succeeded |  0 Timeouts |  0 Suboptimal |  0 Errors
+====================================================================================================
+

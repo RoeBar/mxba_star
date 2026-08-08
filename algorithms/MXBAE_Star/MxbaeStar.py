@@ -239,7 +239,8 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         curr_open, _, _, _ = self.get_lists(self.direction)
         next_best_node = curr_open.peek()
         pruning_bound = next_best_node.f if next_best_node is not None else math.inf
-        pruning_bound = math.inf #pruning_bound
+        # pruning_bound =  pruning_bound
+        pruning_bound =  math.inf
 
         # Run search to find exact cost to goal from v1
         oracle = self.get_low_level()
