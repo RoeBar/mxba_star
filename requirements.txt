@@ -1,3 +1,4 @@
 # CPython 3.11+ (.venv). For PyPy benchmarks use requirements-benchmark.txt instead.
 pygame>=2.6.1
 pebble>=5.2.0
+numpy>=1.26.0

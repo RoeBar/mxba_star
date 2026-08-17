@@ -3,6 +3,7 @@ from typing import List, Tuple, Type
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
+from algorithms.MxaOE.MxaOE import MxaOE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
@@ -24,6 +25,7 @@ ALGORITHM_REGISTRY: List[Tuple[str, Type]] = [
     ("AStar", AStar),
     ("MxaStar", MxaStar),
     ("MxaStarLE", MxaStarLE),
+    ("MxaOE", MxaOE),
     ("MxbaeStar", MxbaeStar),
     ("MxbaeStarLE", MxbaeStarLE),
     ("MxbaeStar_MultiEval", MxbaeStar_MultiEval),

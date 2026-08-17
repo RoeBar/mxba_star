@@ -27,6 +27,7 @@ from core.scen_parser import ScenParser
 # Algorithms
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
+from algorithms.MxaOE.MxaOE import MxaOE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
 from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
@@ -52,6 +53,7 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "AStar": AStar,
     "MxaStar": MxaStar,
     "MxaStarLE": MxaStarLE,
+    "MxaOE": MxaOE,
     "MxbaeStar": MxbaeStar,
     "MxbaeStarLE": MxbaeStarLE,
     "MxbaeStar_MultiEval": MxbaeStar_MultiEval,

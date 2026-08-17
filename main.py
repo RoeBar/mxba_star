@@ -13,6 +13,7 @@ from algorithms.AStar import AStar
 #MXA
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
+from algorithms.MxaOE.MxaOE import MxaOE
 #MXBAE
 from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
 from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
@@ -37,7 +38,7 @@ from core.heuristic_watch import HeuristicWatch
 from core.admissibility_verifier import AdmissibilityVerifier
 
 WATCH_NODE = (14, 21)  # open-as-wall h-drop story cell (see reopen_demo_tiny_story.txt)
-algorithm_class = MxbaeStarLE
+algorithm_class = MxaOE
 # map_file = "maps/debug_trap_10x10.map"
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
@@ -275,7 +276,7 @@ def run_fast_batch():
     scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaStar, MxbaeStar, MxbaeStar_TD, MxbaeMG, MG_MultiEval, MG_MultiEvalLE, MxbaeDIG, MxbaeDIGLE, DIG_MultiEval, DIG_MultiEvalLE]
+    algorithms_to_compare = [MxaOE, MxaStar, MxbaeStar, MxbaeStar_TD, MxbaeMG, MG_MultiEval, MG_MultiEvalLE, MxbaeDIG, MxbaeDIGLE, DIG_MultiEval, DIG_MultiEvalLE]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
