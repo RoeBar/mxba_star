@@ -2,3 +2,8 @@ instance,algorithm,map,start,goal,cost,start_h,time,generated,expanded,expanded_
 1,TD_MultiEval,maps/random/random_map/random512-30-6.map,99_459,99_409,66,50,2.49225,223,127,64,63,81,0,265663,194009,24033,126,304
 2,TD_MultiEval,maps/maze/maze_map/maze512-2-6.map,434_116,446_73,143,55,89.57655,712,558,279,279,402,15,8317619,7592201,611886,587,1113
 3,TD_MultiEval,maps/random/random_map/random512-30-6.map,345_454,399_434,84,74,12.28996,461,296,148,148,176,1,1252916,1031989,97526,297,639
+1,MxaStar,maps/custom/custom_map/custom_small.map,0_0,3_3,6,6,0.00036,9,6,0,0,2,0,23,16,7,0,11
+1,MxbaStar,maps/custom/custom_map/custom_small.map,0_0,3_3,6,6,0.00067,11,7,4,3,3,0,57,42,37,6,13
+1,MxbaStarLE,maps/custom/custom_map/custom_small.map,0_0,3_3,6,6,0.00063,15,7,4,3,3,0,52,40,36,10,11
+1,MxbaMG,maps/custom/custom_map/custom_small.map,0_0,3_3,6,6,0.00081,11,7,4,3,3,0,51,37,20,6,13
+1,MxbaDIG,maps/custom/custom_map/custom_small.map,0_0,3_3,6,6,0.00061,11,6,3,3,2,0,42,30,15,5,12

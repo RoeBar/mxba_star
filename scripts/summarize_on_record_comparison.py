@@ -20,8 +20,8 @@ METRICS = ("sensing", "generated", "expanded")
 ALGO_A = "MxbaeMG"
 ALGO_B = "MxaStar"
 
-MXA_VS_MXBAEMG_ROOT = REPO_ROOT / "tests" / "on_record" / "Mxa_vs_MxbaeMG"
-OUTPUT_FILE = MXA_VS_MXBAEMG_ROOT / "benchmark_summary_MxaStar_vs_MxbaeMG.txt"
+MXA_VS_MXBAMG_ROOT = REPO_ROOT / "tests" / "on_record" / "Mxa_vs_MxbaeMG"
+OUTPUT_FILE = MXA_VS_MXBAMG_ROOT / "benchmark_summary_MxaStar_vs_MxbaeMG.txt"
 
 
 @dataclass
@@ -33,39 +33,39 @@ class MapSource:
     csv_b: Optional[Path] = None
 
 
-MXA_VS_MXBAEMG_SOURCES: List[MapSource] = [
+MXA_VS_MXBAMG_SOURCES: List[MapSource] = [
     MapSource(
         map_type="room",
         label="MxaStar_MxbaeMG_room_5m_30s",
-        paired_csv=MXA_VS_MXBAEMG_ROOT / "MxaStar_MxbaeMG_room_5m_30s" / "benchmark_raw.csv",
+        paired_csv=MXA_VS_MXBAMG_ROOT / "MxaStar_MxbaeMG_room_5m_30s" / "benchmark_raw.csv",
     ),
     MapSource(
         map_type="maze",
         label="MxaStar_MxbaeMG_maze_5m_50s",
-        paired_csv=MXA_VS_MXBAEMG_ROOT / "MxaStar_MxbaeMG_maze_5m_50s" / "benchmark_raw.csv",
+        paired_csv=MXA_VS_MXBAMG_ROOT / "MxaStar_MxbaeMG_maze_5m_50s" / "benchmark_raw.csv",
     ),
     MapSource(
         map_type="dao",
         label="MxaStar_MxbaeMG_dao_min120_max250_5m_50s",
-        paired_csv=MXA_VS_MXBAEMG_ROOT
+        paired_csv=MXA_VS_MXBAMG_ROOT
         / "MxaStar_MxbaeMG_dao_min120_max250_5m_50s"
         / "benchmark_raw.csv",
     ),
     MapSource(
         map_type="city",
         label="MxaStar_MxbaeMG_City_min120_max250_5m_30s",
-        paired_csv=MXA_VS_MXBAEMG_ROOT
+        paired_csv=MXA_VS_MXBAMG_ROOT
         / "MxaStar_MxbaeMG_City_min120_max250_5m_30s"
         / "benchmark_raw.csv",
     ),
     MapSource(
         map_type="warframe",
         label="WARFRAME (MxaStar + MxbaeMG separate runs)",
-        csv_a=MXA_VS_MXBAEMG_ROOT
+        csv_a=MXA_VS_MXBAMG_ROOT
         / "WARFRAME"
         / "MxbaeMG_WARFRAME_min120_max250_5m_50s"
         / "benchmark_raw.csv",
-        csv_b=MXA_VS_MXBAEMG_ROOT
+        csv_b=MXA_VS_MXBAMG_ROOT
         / "WARFRAME"
         / "MxaStar_WARFRAME_min120_max250_5m_50s"
         / "benchmark_raw.csv",
@@ -277,7 +277,7 @@ def write_header(f, sources: List[MapSource]) -> None:
     f.write(f"Generated: {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}\n")
     f.write("\n")
     f.write("Algorithms:\n")
-    f.write("  A - MxbaeMG: Bidirectional MXBAE* with Manhattan-gap opposing-frontier heuristic\n")
+    f.write("  A - MxbaeMG: Bidirectional MXBA* with Manhattan-gap opposing-frontier heuristic\n")
     f.write("  B - MxaStar: Unidirectional MXA* with Oracle (exact lower-bound heuristic)\n")
     f.write("\n")
     f.write("Primary metrics: sensing (grid obstacle queries), generated nodes, expanded nodes\n")
@@ -301,9 +301,9 @@ def main() -> None:
     per_map_stats: List[Tuple[str, ComparisonStats]] = []
 
     with OUTPUT_FILE.open("w", encoding="utf-8") as f:
-        write_header(f, MXA_VS_MXBAEMG_SOURCES)
+        write_header(f, MXA_VS_MXBAMG_SOURCES)
 
-        for source in MXA_VS_MXBAEMG_SOURCES:
+        for source in MXA_VS_MXBAMG_SOURCES:
             scenarios = load_map_scenarios(source)
             map_results.append((source.map_type, scenarios))
             stats = write_map_section(f, source.map_type, scenarios, source.label)

@@ -1,18 +1,18 @@
 import math
 from typing import Tuple, Optional
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MXBAE_TD.LowLevelMxbaeStar_TD import LowLevelMxbaeStar_TD
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
+from algorithms.MXBA_Star.MXBA_TD.LowLevelMxbaStar_TD import LowLevelMxbaStar_TD
 from core.data_structures.Node import Node
 
 
-class MxbaeStar_TD(MxbaeStar):
+class MxbaStar_TD(MxbaStar):
     """
-    MXBAE* TD variant with direction-specific tie-breaking.
+    MXBA* TD variant with direction-specific tie-breaking.
     High-Level: minimum-gap tie-break (populates Node.frontier_gap from the
     Oracle's exact collision gap cost).
-    Low-Level: high-h tie-break (via LowLevelMxbaeStar_TD / OracleNode).
+    Low-Level: high-h tie-break (via LowLevelMxbaStar_TD / OracleNode).
 
-    Inherits all shared bidirectional logic from MxbaeStar; only the methods
+    Inherits all shared bidirectional logic from MxbaStar; only the methods
     that depend on the gap-aware Oracle (and the resulting frontier_gap
     tie-break) are overridden here.
     """
@@ -20,7 +20,7 @@ class MxbaeStar_TD(MxbaeStar):
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list
-        return LowLevelMxbaeStar_TD(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
+        return LowLevelMxbaStar_TD(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
 
     def calc_h(self, v1: Node,v2: Node) -> Tuple[float, Optional[float]]:
 
@@ -161,7 +161,7 @@ class MxbaeStar_TD(MxbaeStar):
         `check_collision` at neighbor-generation time.
 
         Heuristics are computed for every free neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)

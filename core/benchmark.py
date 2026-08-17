@@ -28,22 +28,22 @@ from core.scen_parser import ScenParser
 from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MxaOE.MxaOE import MxaOE
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
-from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEvalLE import MxbaeStar_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE
-from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
-from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIG import MxbaeDIG
-from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIGLE import MxbaeDIGLE
-from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
-from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
-from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TDLE import MxbaeStar_TDLE
-from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
-from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
+from algorithms.MXBA_Star.MxbaStar_MultiEval.MxbaStar_MultiEval import MxbaStar_MultiEval
+from algorithms.MXBA_Star.MxbaStar_MultiEval.MxbaStar_MultiEvalLE import MxbaStar_MultiEvalLE
+from algorithms.MXBA_Star.MXBA_MG.MxbaMG import MxbaMG
+from algorithms.MXBA_Star.MXBA_MG.MxbaMGLE import MxbaMGLE
+from algorithms.MXBA_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
+from algorithms.MXBA_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
+from algorithms.MXBA_Star.MXBA_DIG.MxbaDIG import MxbaDIG
+from algorithms.MXBA_Star.MXBA_DIG.MxbaDIGLE import MxbaDIGLE
+from algorithms.MXBA_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
+from algorithms.MXBA_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
+from algorithms.MXBA_Star.MXBA_TD.MxbaStar_TD import MxbaStar_TD
+from algorithms.MXBA_Star.MXBA_TD.MxbaStar_TDLE import MxbaStar_TDLE
+from algorithms.MXBA_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
+from algorithms.MXBA_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
 # Empirical baseline: avg seconds per algo-run (incl. baseline A*),
 # derived from ~1,080 scenarios across multiple benchmark runs.
 AVG_SECONDS_PER_ALGO_RUN = 30
@@ -54,27 +54,27 @@ ALGORITHM_REGISTRY: Dict[str, Type[Any]] = {
     "MxaStar": MxaStar,
     "MxaStarLE": MxaStarLE,
     "MxaOE": MxaOE,
-    "MxbaeStar": MxbaeStar,
-    "MxbaeStarLE": MxbaeStarLE,
-    "MxbaeStar_MultiEval": MxbaeStar_MultiEval,
-    "MxbaeStar_MultiEvalLE": MxbaeStar_MultiEvalLE,
-    "MxbaeMG": MxbaeMG,
-    "MxbaeMGLE": MxbaeMGLE,
+    "MxbaStar": MxbaStar,
+    "MxbaStarLE": MxbaStarLE,
+    "MxbaStar_MultiEval": MxbaStar_MultiEval,
+    "MxbaStar_MultiEvalLE": MxbaStar_MultiEvalLE,
+    "MxbaMG": MxbaMG,
+    "MxbaMGLE": MxbaMGLE,
     "MG_MultiEval": MG_MultiEval,
     "MG_MultiEvalLE": MG_MultiEvalLE,
-    "MxbaeDIG": MxbaeDIG,
-    "MxbaeDIGLE": MxbaeDIGLE,
+    "MxbaDIG": MxbaDIG,
+    "MxbaDIGLE": MxbaDIGLE,
     "DIG_MultiEval": DIG_MultiEval,
     "DIG_MultiEvalLE": DIG_MultiEvalLE,
-    "MxbaeStar_TD": MxbaeStar_TD,
-    "MxbaeStar_TDLE": MxbaeStar_TDLE,
+    "MxbaStar_TD": MxbaStar_TD,
+    "MxbaStar_TDLE": MxbaStar_TDLE,
     "TD_MultiEval": TD_MultiEval,
     "TD_MultiEvalLE": TD_MultiEvalLE,
 }
 
 
 def resolve_algorithm_names(names_csv: str) -> List[Type[Any]]:
-    """Comma-separated registry keys (e.g. MxaStar,MxbaeMG)."""
+    """Comma-separated registry keys (e.g. MxaStar,MxbaMG)."""
     parts = [p.strip() for p in names_csv.split(",") if p.strip()]
     if not parts:
         raise ValueError("--algorithms must list at least one name.")
@@ -773,9 +773,9 @@ def build_parser() -> argparse.ArgumentParser:
         "Run with the shell working directory set to the repository root so imports "
         "and relative paths (e.g. tests/...) resolve correctly.\n\n"
         "Examples:\n"
-        "  python core/benchmark.py list --list-file tests/my_scenarios.csv --algorithms MxbaeMG\n"
+        "  python core/benchmark.py list --list-file tests/my_scenarios.csv --algorithms MxbaMG\n"
         "  python core/benchmark.py discover --map-types random --maps-per-type 2 --order random "
-        "--algorithms MxbaeMG,MxaStar --scenario-step 10 --max-scenarios-per-map 5"
+        "--algorithms MxbaMG,MxaStar --scenario-step 10 --max-scenarios-per-map 5"
     )
     parser = argparse.ArgumentParser(
         description="Multiprocess pathfinding benchmarks (BenchmarkRunner).",
@@ -786,7 +786,7 @@ def build_parser() -> argparse.ArgumentParser:
     algo_help = "Comma-separated names: " + ", ".join(sorted(ALGORITHM_REGISTRY))
     common.add_argument(
         "--algorithms",
-        default="MxbaeMG",
+        default="MxbaMG",
         metavar="NAMES",
         help=f"{algo_help} (default: %(default)s)",
     )
@@ -940,6 +940,6 @@ def main(argv: Optional[List[str]] = None) -> int:
 
 
 # Examples (programmatic):
-#   BenchmarkRunner(algorithms=[MxbaeMG], map_selection_mode="list", list_file="tests/my_scenarios.csv", ...)
+#   BenchmarkRunner(algorithms=[MxbaMG], map_selection_mode="list", list_file="tests/my_scenarios.csv", ...)
 if __name__ == "__main__":
     raise SystemExit(main())

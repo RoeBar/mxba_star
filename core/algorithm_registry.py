@@ -4,42 +4,42 @@ from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MxaOE.MxaOE import MxaOE
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
-from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEvalLE import MxbaeStar_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
-from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TDLE import MxbaeStar_TDLE
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE, MxbaeMGFullOpenLE
-from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
-from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIG import MxbaeDIG
-from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIGLE import MxbaeDIGLE
-from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
-from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
-from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
-from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
+from algorithms.MXBA_Star.MxbaStar_MultiEval.MxbaStar_MultiEval import MxbaStar_MultiEval
+from algorithms.MXBA_Star.MxbaStar_MultiEval.MxbaStar_MultiEvalLE import MxbaStar_MultiEvalLE
+from algorithms.MXBA_Star.MXBA_TD.MxbaStar_TD import MxbaStar_TD
+from algorithms.MXBA_Star.MXBA_TD.MxbaStar_TDLE import MxbaStar_TDLE
+from algorithms.MXBA_Star.MXBA_MG.MxbaMG import MxbaMG, MxbaMGFullOpen
+from algorithms.MXBA_Star.MXBA_MG.MxbaMGLE import MxbaMGLE, MxbaMGFullOpenLE
+from algorithms.MXBA_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
+from algorithms.MXBA_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
+from algorithms.MXBA_Star.MXBA_DIG.MxbaDIG import MxbaDIG
+from algorithms.MXBA_Star.MXBA_DIG.MxbaDIGLE import MxbaDIGLE
+from algorithms.MXBA_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
+from algorithms.MXBA_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
+from algorithms.MXBA_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
+from algorithms.MXBA_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
 
 ALGORITHM_REGISTRY: List[Tuple[str, Type]] = [
     ("AStar", AStar),
     ("MxaStar", MxaStar),
     ("MxaStarLE", MxaStarLE),
     ("MxaOE", MxaOE),
-    ("MxbaeStar", MxbaeStar),
-    ("MxbaeStarLE", MxbaeStarLE),
-    ("MxbaeStar_MultiEval", MxbaeStar_MultiEval),
-    ("MxbaeStar_MultiEvalLE", MxbaeStar_MultiEvalLE),
-    ("MxbaeStar_TD", MxbaeStar_TD),
-    ("MxbaeStar_TDLE", MxbaeStar_TDLE),
-    ("MxbaeMG", MxbaeMG),
-    ("MxbaeMGFullOpen", MxbaeMGFullOpen),
-    ("MxbaeMGLE", MxbaeMGLE),
-    ("MxbaeMGFullOpenLE", MxbaeMGFullOpenLE),
+    ("MxbaStar", MxbaStar),
+    ("MxbaStarLE", MxbaStarLE),
+    ("MxbaStar_MultiEval", MxbaStar_MultiEval),
+    ("MxbaStar_MultiEvalLE", MxbaStar_MultiEvalLE),
+    ("MxbaStar_TD", MxbaStar_TD),
+    ("MxbaStar_TDLE", MxbaStar_TDLE),
+    ("MxbaMG", MxbaMG),
+    ("MxbaMGFullOpen", MxbaMGFullOpen),
+    ("MxbaMGLE", MxbaMGLE),
+    ("MxbaMGFullOpenLE", MxbaMGFullOpenLE),
     ("MG_MultiEval", MG_MultiEval),
     ("MG_MultiEvalLE", MG_MultiEvalLE),
-    ("MxbaeDIG", MxbaeDIG),
-    ("MxbaeDIGLE", MxbaeDIGLE),
+    ("MxbaDIG", MxbaDIG),
+    ("MxbaDIGLE", MxbaDIGLE),
     ("DIG_MultiEval", DIG_MultiEval),
     ("DIG_MultiEvalLE", DIG_MultiEvalLE),
     ("TD_MultiEval", TD_MultiEval),

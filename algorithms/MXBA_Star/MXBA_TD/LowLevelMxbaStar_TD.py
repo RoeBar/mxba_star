@@ -26,10 +26,10 @@ class OracleNode(Node):
         return self.position < other.position
 
 
-class LowLevelMxbaeStar_TD(AStar):
+class LowLevelMxbaStar_TD(AStar):
     """
-        TD Low-Level Search (Oracle) for MXBAE*.
-        Identical to LowLevelMxbaeStar except:
+        TD Low-Level Search (Oracle) for MXBA*.
+        Identical to LowLevelMxbaStar except:
           - Open-list nodes are wrapped as OracleNode (f asc, h desc tie-break).
           - search() returns a 3-tuple (heuristic_price, path, gap_cost), where
             gap_cost is the exact internal g of the collision node.

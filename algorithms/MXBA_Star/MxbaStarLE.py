@@ -1,18 +1,18 @@
 import math
 from typing import Generator
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
 from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
 
 
-class MxbaeStarLE(MxbaeStar):
+class MxbaStarLE(MxbaStar):
     """
-    MXBAE* LE (Late-Evaluation / Sensing Variant).
+    MXBA* LE (Late-Evaluation / Sensing Variant).
 
-    Inherits all bidirectional logic from MxbaeStar. The only difference is WHEN
+    Inherits all bidirectional logic from MxbaStar. The only difference is WHEN
     a cell is sensed for obstacle status:
-      - MxbaeStar (GC) calls is_wall on every generated neighbor (in expand_d).
-      - MxbaeStarLE defers sensing: is_wall is called only when a node is popped
+      - MxbaStar (GC) calls is_wall on every generated neighbor (in expand_d).
+      - MxbaStarLE defers sensing: is_wall is called only when a node is popped
         for expansion (in search) and when an improving collision is found
         (in check_collision).
 
@@ -46,11 +46,11 @@ class MxbaeStarLE(MxbaeStar):
     def expand_d(self, vn: Node, direction: int) -> None:
         """
         Expand `vn` in the given direction (0 = forward, 1 = backward).
-        Identical to MxbaeStar.expand_d except the is_wall sensing check on each
+        Identical to MxbaStar.expand_d except the is_wall sensing check on each
         neighbor is removed (deferred to expansion time in search()).
 
         Heuristics are computed for every candidate neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)

@@ -4,9 +4,9 @@ from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
 from algorithms.AStar import AStar
 from core.data_structures.Node import Node
 
-class LowLevelMxbaeStar(AStar):
+class LowLevelMxbaStar(AStar):
     """
-        Specialized Low-Level Search (Oracle) for MXBAE*.
+        Specialized Low-Level Search (Oracle) for MXBA*.
         Stops immediately when it intersects any node in the opposing frontier.
     """
 

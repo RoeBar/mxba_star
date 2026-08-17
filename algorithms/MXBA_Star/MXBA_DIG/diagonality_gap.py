@@ -37,7 +37,7 @@ def get_min_diagonality_gap(
     Return the smallest diagonality from ``current_node`` to any node in
     ``opp_min_f_nodes``.
 
-    Used by MXBAE*-DIG as a tie-breaker when multiple nodes share the same
+    Used by MXBA*-DIG as a tie-breaker when multiple nodes share the same
     f-value on the active frontier.
 
     Args:

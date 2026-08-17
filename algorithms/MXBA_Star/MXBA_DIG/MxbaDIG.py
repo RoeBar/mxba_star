@@ -1,13 +1,13 @@
 import math
 from typing import Optional, Tuple
 
-from algorithms.MXBAE_Star.MXBAE_DIG.diagonality_gap import get_min_diagonality_gap
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBA_Star.MXBA_DIG.diagonality_gap import get_min_diagonality_gap
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
 from core.admissibility_verifier import AdmissibilityVerifier
 from core.data_structures.Node import Node
 
 
-class MxbaeDIG(MxbaeStar):
+class MxbaDIG(MxbaStar):
     def calc_h(self, v1: Node, v2: Node) -> Tuple[float, Optional[int]]:
         if len(self.wall_list) == 0:
             self._watch_calc_context(v1, source="manhattan")
@@ -145,7 +145,7 @@ class MxbaeDIG(MxbaeStar):
         `check_collision` at neighbor-generation time.
 
         Heuristics are computed for every free neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)

@@ -6,7 +6,7 @@ $ErrorActionPreference = "Stop"
 if ($args.Count -lt 1 -or [string]::IsNullOrWhiteSpace($args[0])) {
     Write-Host "Usage: .\scripts\run_benchmark_resumable_pypy.ps1 <AlgorithmName> [benchmark flags...]"
     Write-Host ""
-    Write-Host "  AlgorithmName   Registry key (e.g. MxbaeMG, MG_MultiEvalLE)"
+    Write-Host "  AlgorithmName   Registry key (e.g. MxbaMG, MG_MultiEvalLE)"
     Write-Host "  Extra flags     Passed to benchmark_resumable.py (--cores, --timeout, --resume, ...)"
     Write-Host "  --resume        Skip completed CSV rows; retry TIMEOUT scenarios"
     Write-Host ""

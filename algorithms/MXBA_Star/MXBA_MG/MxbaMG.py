@@ -1,13 +1,13 @@
 import math
 from typing import Optional, Tuple
 
-from algorithms.MXBAE_Star.MXBAE_MG.manhattan_gap import get_min_manhattan_gap
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBA_Star.MXBA_MG.manhattan_gap import get_min_manhattan_gap
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
 from core.admissibility_verifier import AdmissibilityVerifier
 from core.data_structures.Node import Node
 
 
-class MxbaeMG(MxbaeStar):
+class MxbaMG(MxbaStar):
     def __init__(
         self,
         grid,
@@ -159,7 +159,7 @@ class MxbaeMG(MxbaeStar):
         `check_collision` at neighbor-generation time.
 
         Heuristics are computed for every free neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)
@@ -192,6 +192,6 @@ class MxbaeMG(MxbaeStar):
             self.check_collision(neighbor, opp_open, opp_closed)
             self.add_to_open_dir(neighbor, direction)
 
-class MxbaeMGFullOpen(MxbaeMG):
+class MxbaMGFullOpen(MxbaMG):
     def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
         super().__init__(grid, start_pos, goal_pos, dimensions, opposing_gap_use_full_open=True)

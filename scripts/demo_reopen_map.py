@@ -2,7 +2,7 @@
 Professor demo: open-as-wall makes h drop when g improves.
 
 Headless contrast on maps/custom/custom_map/reopen_demo_tiny.map:
-  1) Old LowLevelMxbaeStar.is_wall (open nodes as walls) -> reopen / h-drop story
+  1) Old LowLevelMxbaStar.is_wall (open nodes as walls) -> reopen / h-drop story
   2) Known-obstacles-only is_wall -> OK cost=64
 
 Optional graphic debug GUI (--gui):
@@ -34,8 +34,8 @@ REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
-from algorithms.MXBAE_Star.LowLevelMxbaeStar import LowLevelMxbaeStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBA_Star.LowLevelMxbaStar import LowLevelMxbaStar
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
 from core.data_structures.Node import Node
 from core.map_loader import load_map_to_grid
 
@@ -76,11 +76,11 @@ def run_headless() -> int:
     print(f"Map: {MAP_FILE}  size={dims[0]}x{dims[1]}  start={START}  goal={GOAL}")
     print(f"Story: watch v={WATCH_V}  virtual-wall u={STORY_U}")
     print(f"       expected g 14->10, h 36->34 (path through u)")
-    print(f"Algorithm: MxbaeStarLE")
+    print(f"Algorithm: MxbaStarLE")
     print()
 
     print("=== 1) OLD is_wall (open node with worse/equal g treated as wall) ===")
-    cost, err, dt = _run(MxbaeStarLE, grid, dims)
+    cost, err, dt = _run(MxbaStarLE, grid, dims)
     if err and "reopen" in err.lower():
         print(f"REOPEN (as expected)  t={dt:.3f}s")
         print(f"  {err}")
@@ -94,12 +94,12 @@ def run_headless() -> int:
 
     print()
     print("=== 2) FIXED is_wall (known obstacles only) ===")
-    original = LowLevelMxbaeStar.is_wall
-    LowLevelMxbaeStar.is_wall = _known_obstacles_only_is_wall
+    original = LowLevelMxbaStar.is_wall
+    LowLevelMxbaStar.is_wall = _known_obstacles_only_is_wall
     try:
-        cost, err, dt = _run(MxbaeStarLE, grid, dims)
+        cost, err, dt = _run(MxbaStarLE, grid, dims)
     finally:
-        LowLevelMxbaeStar.is_wall = original
+        LowLevelMxbaStar.is_wall = original
 
     if err:
         print(f"FAILED  t={dt:.3f}s")
@@ -146,7 +146,7 @@ def run_gui() -> int:
     )
     runner.load_map(os.path.join(REPO_ROOT, MAP_FILE))
     runner.set_start_goal(START, GOAL)
-    runner.run(MxbaeStarLE)
+    runner.run(MxbaStarLE)
     return 0
 
 

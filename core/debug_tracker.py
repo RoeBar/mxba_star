@@ -12,7 +12,7 @@ are recorded.
 Node-field handling
 -------------------
 Algorithms mutate Node instances in place (e.g. `vn.h = new_h` during the
-lazy heuristic update path of MXBAE*). To make undo/redo restore the
+lazy heuristic update path of MXBA*). To make undo/redo restore the
 exact field values that existed at iteration K, we:
 
 1. Capture the relevant Node's field snapshot at the moment a delta is

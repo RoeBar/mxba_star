@@ -13,7 +13,7 @@ Never use hardcoded absolute Windows paths like `C:\Users\Roe\OneDrive\...` in c
 
 ```python
 # BAD
-map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\random\random512-35-3.map"
+map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\maps\random\random512-35-3.map"
 
 # GOOD
 map_file = "maps/random/random_map/random512-35-3.map"

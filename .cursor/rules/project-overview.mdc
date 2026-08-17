@@ -1,5 +1,5 @@
 ---
-description: Core context about the MXBAE* pathfinding research project
+description: Core context about the MXBA* pathfinding research project
 alwaysApply: true
 ---
 
@@ -12,8 +12,8 @@ This is a **heuristic search research project** for a final degree project, focu
 - **A*** — baseline optimal pathfinder (Manhattan heuristic)
 - **MXA*** — A* with an internal Oracle for exact heuristic computation
 - **MXA* LE** — MXA* with Lazy Evaluation (defers obstacle checks to expansion time)
-- **MXBAE*** — Bidirectional A* with Oracle, using opposing-frontier logic
-- **NewMxbaeStar** — Improved MXBAE* with frontier-aware heuristic and eager collision handling
+- **MXBA*** — Bidirectional A* with Oracle, using opposing-frontier logic
+- **NewMxbaStar** — Improved MXBA* with frontier-aware heuristic and eager collision handling
 
 ## Key Concepts
 

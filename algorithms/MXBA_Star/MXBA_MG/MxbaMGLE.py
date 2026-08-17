@@ -1,28 +1,28 @@
 from typing import Tuple
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBA_Star.MXBA_MG.MxbaMG import MxbaMG
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
 from core.data_structures.Node import Node
 
 
-class MxbaeMGLE(MxbaeMG, MxbaeStarLE):
+class MxbaMGLE(MxbaMG, MxbaStarLE):
     """
-    MXBAE* MG LE (Late-Evaluation / Sensing Variant of MxbaeMG).
+    MXBA* MG LE (Late-Evaluation / Sensing Variant of MxbaMG).
 
-    Resolution order [MxbaeMGLE, MxbaeMG, MxbaeStarLE, MxbaeStar, ...]:
-      - calc_h / get_next_expansion_node (gap-aware) come from MxbaeMG.
-      - search / check_collision (LE sensing) come from MxbaeStarLE.
-    Only expand_d is overridden here: it is MxbaeMG.expand_d minus the is_wall
+    Resolution order [MxbaMGLE, MxbaMG, MxbaStarLE, MxbaStar, ...]:
+      - calc_h / get_next_expansion_node (gap-aware) come from MxbaMG.
+      - search / check_collision (LE sensing) come from MxbaStarLE.
+    Only expand_d is overridden here: it is MxbaMG.expand_d minus the is_wall
     neighbor check (sensing is deferred to expansion time).
     """
 
     def expand_d(self, vn: Node, direction: int) -> None:
         """
         Expand `vn` in the given direction (0 = forward, 1 = backward).
-        Identical to MxbaeMG.expand_d except the is_wall sensing check on each
+        Identical to MxbaMG.expand_d except the is_wall sensing check on each
         neighbor is removed (deferred to expansion time in search()).
 
         Heuristics are computed for every candidate neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)
@@ -55,6 +55,6 @@ class MxbaeMGLE(MxbaeMG, MxbaeStarLE):
             self.add_to_open_dir(neighbor, direction)
 
 
-class MxbaeMGFullOpenLE(MxbaeMGLE):
+class MxbaMGFullOpenLE(MxbaMGLE):
     def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
         super().__init__(grid, start_pos, goal_pos, dimensions, opposing_gap_use_full_open=True)

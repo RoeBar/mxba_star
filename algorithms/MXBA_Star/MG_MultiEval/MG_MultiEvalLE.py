@@ -1,27 +1,27 @@
-from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBA_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
 from core.data_structures.Node import Node
 
 
-class MG_MultiEvalLE(MG_MultiEval, MxbaeStarLE):
+class MG_MultiEvalLE(MG_MultiEval, MxbaStarLE):
     """
     MG_MultiEval LE (Late-Evaluation / Sensing variant of MG_MultiEval).
 
-    Resolution order [MG_MultiEvalLE, MG_MultiEval, MxbaeMG, MxbaeStarLE, MxbaeStar, ...]:
-      - calc_h / get_next_expansion_node come from MG_MultiEval / MxbaeMG.
-      - search / check_collision (LE sensing) come from MxbaeStarLE.
-    Only expand_d is overridden here: it is MxbaeMG.expand_d minus the is_wall
+    Resolution order [MG_MultiEvalLE, MG_MultiEval, MxbaMG, MxbaStarLE, MxbaStar, ...]:
+      - calc_h / get_next_expansion_node come from MG_MultiEval / MxbaMG.
+      - search / check_collision (LE sensing) come from MxbaStarLE.
+    Only expand_d is overridden here: it is MxbaMG.expand_d minus the is_wall
     neighbor check (sensing is deferred to expansion time).
     """
 
     def expand_d(self, vn: Node, direction: int) -> None:
         """
         Expand `vn` in the given direction (0 = forward, 1 = backward).
-        Identical to MxbaeMG.expand_d except the is_wall sensing check on each
+        Identical to MxbaMG.expand_d except the is_wall sensing check on each
         neighbor is removed (deferred to expansion time in search()).
 
         Heuristics are computed for every candidate neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)

@@ -1,13 +1,13 @@
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
 from core.data_structures.Node import Node
 
 
-class MxbaeStar_MultiEval(MxbaeStar):
+class MxbaStar_MultiEval(MxbaStar):
     """
-    MxbaeStar_MultiEval: MxbaeStar with brute-force multi-evaluation at the
+    MxbaStar_MultiEval: MxbaStar with brute-force multi-evaluation at the
     minimum-f tier.
 
-    Inherits cached calc_h and expand_d from MxbaeStar unchanged. Only
+    Inherits cached calc_h and expand_d from MxbaStar unchanged. Only
     get_next_expansion_node differs: instead of popping a single best node with
     lazy re-verification, it pops ALL nodes sharing the current minimum f-value,
     recomputes calc_h for each, selects the winner by key (f, frontier_gap, h),

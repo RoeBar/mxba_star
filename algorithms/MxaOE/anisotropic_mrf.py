@@ -1,13 +1,22 @@
 """
-Interactive Anisotropic MRF wall-probability demo.
+Anisotropic MRF wall-probability model.
 
-Paint known walls on a grid; PCA estimates a local wall direction per cell,
-then directional MRF propagation assigns high probability along that axis.
+2D (dense): paint known walls on a (H, W) grid; PCA estimates a local wall
+direction per cell, then directional MRF propagation assigns high probability
+along that axis. Arrays are indexed [row, col]; vectors store x (col) first.
+
+3D (sparse): operates on a set of (x, y, z) wall positions — never on a dense
+volume (Warframe maps reach ~518M voxels). A local 3x3 covariance tensor per
+wall cell is classified as PLANE (decay along the surface normal) or LINE
+(cylindrical beam around the tangent). Vectors are stored (vx, vy, vz),
+matching position tuple order. The 3D path uses no SciPy; the fallbacks below
+are 2D-only by design and must never receive a 3D array.
 """
 
 from __future__ import annotations
 
-from typing import List, Optional, Tuple
+import math
+from typing import Dict, List, Optional, Set, Tuple
 
 import numpy as np
 
@@ -83,6 +92,39 @@ _PCA_OFFSETS: List[Tuple[int, int]] = [
     for dr in range(-R_PCA, R_PCA + 1)
     for dc in range(-R_PCA, R_PCA + 1)
     if (dr != 0 or dc != 0) and (dr * dr + dc * dc) <= R_PCA * R_PCA
+]
+
+# --- 3D Constants ---
+PLANE = 0
+LINE = 1
+SHAPE_THRESHOLD = 0.3  # Westin-style planarity/linearity cutoff; below = blob (skip)
+_SMOOTH_SIGMA = 1.0  # Matches the 2D structure-tensor blur sigma
+
+# Precomputed 3D offsets (exclude center), Euclidean radius <= R_PCA, (dx, dy, dz)
+_PCA_OFFSETS_3D: List[Tuple[int, int, int]] = [
+    (dx, dy, dz)
+    for dx in range(-R_PCA, R_PCA + 1)
+    for dy in range(-R_PCA, R_PCA + 1)
+    for dz in range(-R_PCA, R_PCA + 1)
+    if (dx or dy or dz) and (dx * dx + dy * dy + dz * dz) <= R_PCA * R_PCA
+]
+
+# Precomputed 3D cast offsets with squared distance, radius <= R_INF
+_INF_OFFSETS_3D: List[Tuple[int, int, int, int]] = [
+    (dx, dy, dz, dx * dx + dy * dy + dz * dz)
+    for dx in range(-R_INF, R_INF + 1)
+    for dy in range(-R_INF, R_INF + 1)
+    for dz in range(-R_INF, R_INF + 1)
+    if (dx or dy or dz) and (dx * dx + dy * dy + dz * dz) <= R_INF * R_INF
+]
+
+# 26-connected neighborhood (3D analog of the 2D 8-connectivity choice)
+_OFFSETS_26: List[Tuple[int, int, int]] = [
+    (dx, dy, dz)
+    for dx in (-1, 0, 1)
+    for dy in (-1, 0, 1)
+    for dz in (-1, 0, 1)
+    if dx or dy or dz
 ]
 
 
@@ -168,6 +210,102 @@ def compute_direction_field(walls: np.ndarray) -> np.ndarray:
     return directions
 
 
+def _label_walls_3d(
+    wall_list: Set[Tuple[int, int, int]],
+) -> Dict[Tuple[int, int, int], int]:
+    """26-connected component labeling over a sparse set of (x, y, z) walls."""
+    labels: Dict[Tuple[int, int, int], int] = {}
+    current_label = 0
+    for pos in wall_list:
+        if pos in labels:
+            continue
+        current_label += 1
+        labels[pos] = current_label
+        stack = [pos]
+        while stack:
+            x, y, z = stack.pop()
+            for dx, dy, dz in _OFFSETS_26:
+                npos = (x + dx, y + dy, z + dz)
+                if npos in wall_list and npos not in labels:
+                    labels[npos] = current_label
+                    stack.append(npos)
+    return labels
+
+
+def compute_direction_field_3d(
+    wall_list: Set[Tuple[int, int, int]],
+    dimensions: Tuple[int, int, int],
+) -> Dict[Tuple[int, int, int], Tuple[int, np.ndarray]]:
+    """Hybrid plane/line direction field over sparse (x, y, z) walls.
+
+    Per wall cell: local 3x3 covariance of same-component neighbors within
+    R_PCA, Gaussian smoothing of the tensors (3D replacement for the 2D
+    double-angle trick), then eigenvalue-ratio classification.
+
+    Returns {pos: (kind, unit_vector)} with vector components (vx, vy, vz):
+    the surface normal for PLANE, the tangent for LINE. Cells with too few
+    neighbors or isotropic (blob) neighborhoods get no entry and cast nothing.
+    `dimensions` is (width, height, depth); wall positions are assumed valid.
+    """
+    del dimensions  # walls are in bounds by construction; kept for API symmetry
+    labels = _label_walls_3d(wall_list)
+
+    # 1. Raw local covariance per wall cell (same-component neighbors only,
+    # preventing parallel walls from cross-contaminating the PCA).
+    raw_tensors: Dict[Tuple[int, int, int], np.ndarray] = {}
+    for pos in wall_list:
+        x, y, z = pos
+        center_label = labels[pos]
+        pts: List[Tuple[int, int, int]] = []
+        for dx, dy, dz in _PCA_OFFSETS_3D:
+            npos = (x + dx, y + dy, z + dz)
+            if labels.get(npos) == center_label:
+                pts.append(npos)
+
+        if len(pts) < MIN_WALLS_FOR_PCA:
+            continue
+
+        arr = np.array(pts, dtype=np.float64)
+        centered = arr - arr.mean(axis=0)
+        # For exactly 2 points this is rank-1 along their connecting line,
+        # so classification below yields LINE (the 2D two-point special case).
+        raw_tensors[pos] = centered.T @ centered / (len(pts) - 1)
+
+    # 2. Tensor smoothing: Gaussian-average the 6 unique covariance components
+    # over same-component neighbors. Sign-invariant by construction; smooths
+    # stair-step jitter like the 2D structure-tensor blur.
+    two_sigma_sq = 2.0 * _SMOOTH_SIGMA * _SMOOTH_SIGMA
+    smoothed: Dict[Tuple[int, int, int], np.ndarray] = {}
+    for pos, cov in raw_tensors.items():
+        x, y, z = pos
+        center_label = labels[pos]
+        acc = cov.copy()  # center weight exp(0) = 1
+        for dx, dy, dz in _PCA_OFFSETS_3D:
+            npos = (x + dx, y + dy, z + dz)
+            neighbor_cov = raw_tensors.get(npos)
+            if neighbor_cov is None or labels.get(npos) != center_label:
+                continue
+            wgt = math.exp(-(dx * dx + dy * dy + dz * dz) / two_sigma_sq)
+            acc = acc + neighbor_cov * wgt
+        smoothed[pos] = acc
+
+    # 3. Classification via eigenvalue ratios (eigh: ascending l1 <= l2 <= l3).
+    field: Dict[Tuple[int, int, int], Tuple[int, np.ndarray]] = {}
+    for pos, tensor in smoothed.items():
+        evals, evecs = np.linalg.eigh(tensor)
+        lam3 = float(evals[2])
+        if lam3 <= V_EPS:
+            continue
+        c_planar = (float(evals[1]) - float(evals[0])) / lam3
+        c_linear = (lam3 - float(evals[1])) / lam3
+        if c_planar >= c_linear and c_planar >= SHAPE_THRESHOLD:
+            field[pos] = (PLANE, evecs[:, 0].astype(np.float32))  # surface normal
+        elif c_linear > c_planar and c_linear >= SHAPE_THRESHOLD:
+            field[pos] = (LINE, evecs[:, 2].astype(np.float32))  # tangent
+        # else: isotropic blob — no cast, matching 2D's undefined-direction skip
+    return field
+
+
 def compute_mrf_probabilities(
     walls: np.ndarray,
 ) -> np.ndarray:
@@ -222,3 +360,51 @@ def compute_mrf_probabilities(
     prob = 1.0 - p_free
     prob = np.where(free_mask, np.minimum(prob, PROB_DISPLAY_CAP), 0.0)
     return prob.astype(np.float32)
+
+
+def compute_mrf_probabilities_3d(
+    wall_list: Set[Tuple[int, int, int]],
+    dimensions: Tuple[int, int, int],
+) -> Dict[Tuple[int, int, int], float]:
+    """Sparse anisotropic MRF over (x, y, z) walls: product-of-factors.
+
+    PLANE cells cast a slab decaying along the surface normal (probability
+    spreads across the tangent plane within R_INF); LINE cells cast a
+    cylindrical beam decaying with perpendicular distance to the tangent —
+    the literal 3D analog of the 2D formula.
+
+    Returns {free_pos: probability}; positions absent from the dict have
+    probability 0. `dimensions` is (width, height, depth).
+    """
+    width, height, depth = dimensions
+    directions = compute_direction_field_3d(wall_list, dimensions)
+
+    p_free: Dict[Tuple[int, int, int], float] = {}
+    two_sigma_sq = 2.0 * SIGMA * SIGMA
+    for (x, y, z), (kind, vec) in directions.items():
+        vx, vy, vz = float(vec[0]), float(vec[1]), float(vec[2])
+        for dx, dy, dz, dist_sq in _INF_OFFSETS_3D:
+            nx, ny, nz = x + dx, y + dy, z + dz
+            if not (0 <= nx < width and 0 <= ny < height and 0 <= nz < depth):
+                continue
+            npos = (nx, ny, nz)
+            if npos in wall_list:
+                continue
+
+            # Displacement from wall to cell projected onto the stored vector
+            dot = dx * vx + dy * vy + dz * vz
+            if kind == PLANE:
+                # Decay along the normal only: constant-probability slab
+                weight = math.exp(-(dot * dot) / two_sigma_sq)
+            else:
+                # Decay with perpendicular distance to the tangent line
+                d_perp_sq = max(0.0, dist_sq - dot * dot)
+                weight = math.exp(-d_perp_sq / two_sigma_sq)
+
+            factor = 1.0 - ALPHA * weight
+            p_free[npos] = p_free.get(npos, 1.0) * factor
+
+    return {
+        pos: min(1.0 - pf, PROB_DISPLAY_CAP)
+        for pos, pf in p_free.items()
+    }

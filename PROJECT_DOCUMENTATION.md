@@ -1,4 +1,4 @@
-# MXBAE* Project Documentation
+# MXBA* Project Documentation
 
 ## Table of Contents
 
@@ -21,8 +21,8 @@
    - 5.4 [MXA*](#54-mxa)
    - 5.5 [MXA* LE (Late Evaluation)](#55-mxa-le-late-evaluation)
    - 5.6 [LowLevelSearch (MXA* Oracle)](#56-lowlevelsearch-mxa-oracle)
-   - 5.7 [MXBAE*](#57-mxbae)
-   - 5.8 [LowLevelMxbaeStar (MXBAE* Oracle)](#58-lowlevelmxbaestar-mxbae-oracle)
+   - 5.7 [MXBA*](#57-mxba)
+   - 5.8 [LowLevelMxbaStar (MXBA* Oracle)](#58-lowlevelmxbastar-mxba-oracle)
 6. [GUI Visualization](#6-gui-visualization)
 7. [Entry Point (main.py)](#7-entry-point-mainpy)
 8. [Class Hierarchy Diagram](#8-class-hierarchy-diagram)
@@ -32,7 +32,7 @@
 
 ## 1. Project Overview
 
-This project implements and benchmarks a family of heuristic search algorithms for optimal pathfinding on grid-based maps. The central contribution is **MXBAE\*** (Bidirectional A\* with Exact heuristic), a bidirectional search algorithm that uses an internal "Oracle" sub-search to compute exact heuristic values, combined with lazy evaluation to avoid redundant computation.
+This project implements and benchmarks a family of heuristic search algorithms for optimal pathfinding on grid-based maps. The central contribution is **MXBA\*** (Bidirectional A\* with Exact heuristic), a bidirectional search algorithm that uses an internal "Oracle" sub-search to compute exact heuristic values, combined with lazy evaluation to avoid redundant computation.
 
 The project supports both **2D grid maps** (Moving AI Lab `.map` format) and **3D voxel maps** (`.3dmap` format), and provides three execution modes:
 
@@ -49,14 +49,14 @@ The project supports both **2D grid maps** (Moving AI Lab `.map` format) and **3
 | **A\*** | Unidirectional | No | Standard baseline with Manhattan distance heuristic |
 | **MXA\*** | Unidirectional | Yes | Lazy evaluation with exact heuristic via internal A\* sub-search |
 | **MXA\* LE** | Unidirectional | Yes | MXA\* variant that defers wall sensing to expansion time (Late Evaluation) |
-| **MXBAE\*** | Bidirectional | Yes | Bidirectional MXA\* with forward/backward frontiers, collision detection, and a frontier-aware Oracle heuristic |
+| **MXBA\*** | Bidirectional | Yes | Bidirectional MXA\* with forward/backward frontiers, collision detection, and a frontier-aware Oracle heuristic |
 
 ---
 
 ## 2. Project Structure
 
 ```
-mxbae_star02/
+mxba_star/
 ├── main.py                          # Entry point: GUI, fast-single, and batch modes
 │
 ├── algorithms/
@@ -69,9 +69,9 @@ mxbae_star02/
 │   │   ├── MxaStarLE.py             # MXA* LE — Late Evaluation variant
 │   │   └── LowLevelSearch.py        # Oracle (low-level A*) for MXA*
 │   │
-│   └── MXBAE_Star/
-│       ├── MxbaeStar.py             # MXBAE* — Bidirectional MXA* with Early Evaluation
-│       └── LowLevelMxbaeStar.py     # Oracle for MXBAE* with frontier-aware heuristic
+│   └── MXBA_Star/
+│       ├── MxbaStar.py             # MXBA* — Bidirectional MXA* with Early Evaluation
+│       └── LowLevelMxbaStar.py     # Oracle for MXBA* with frontier-aware heuristic
 │
 ├── core/
 │   ├── data_structures/
@@ -512,9 +512,9 @@ Runs a bounded A\* search:
 
 ---
 
-### 5.7 MXBAE*
+### 5.7 MXBA*
 
-**File:** `algorithms/MXBAE_Star/MxbaeStar.py`
+**File:** `algorithms/MXBA_Star/MxbaStar.py`
 
 The main bidirectional algorithm. Extends `BidirectionalSearchAlgorithm` with Oracle-based exact heuristics, lazy evaluation, and collision detection between frontiers.
 
@@ -564,11 +564,11 @@ The most complex method — combines termination checking, direction selection, 
 
 ---
 
-### 5.8 LowLevelMxbaeStar (MXBAE* Oracle)
+### 5.8 LowLevelMxbaStar (MXBA* Oracle)
 
-**File:** `algorithms/MXBAE_Star/LowLevelMxbaeStar.py`
+**File:** `algorithms/MXBA_Star/LowLevelMxbaStar.py`
 
-The Oracle for MXBAE\*, extending the base MXA\* Oracle with opposing-frontier awareness. It combines eager collision detection with a frontier-aware heuristic override.
+The Oracle for MXBA\*, extending the base MXA\* Oracle with opposing-frontier awareness. It combines eager collision detection with a frontier-aware heuristic override.
 
 #### Additional Constructor Parameters
 
@@ -662,7 +662,7 @@ Reads a `.scen` file and runs a list of algorithms on every scenario in sequence
 The algorithm and map are selected at the top of the file:
 
 ```python
-algorithm_class = MxbaeStar   # Change to AStar, MxaStar, MxaStarLE, MxbaeStar
+algorithm_class = MxbaStar   # Change to AStar, MxaStar, MxaStarLE, MxbaStar
 map_file = "path/to/map"
 start_pos = (row, col)        # 2D, or (x, y, z) for 3D
 goal_pos = (row, col)
@@ -678,13 +678,13 @@ SearchAlgorithm                          (Abstract base — grid, walls, sensing
 │   ├── MxaStar                          (MXA* — Oracle + Lazy Evaluation)
 │   │   └── MxaStarLE                    (MXA* Late Evaluation variant)
 │   ├── LowLevelSearch                   (Oracle for MXA*)
-│   └── LowLevelMxbaeStar               (Oracle for MXBAE*)
+│   └── LowLevelMxbaStar               (Oracle for MXBA*)
 │
 └── BidirectionalSearchAlgorithm         (Abstract base — dual frontiers, UP/LB, collision)
-    └── MxbaeStar                        (MXBAE* — Bidirectional + Oracle)
+    └── MxbaStar                        (MXBA* — Bidirectional + Oracle)
 ```
 
-Note: Both Oracle classes (`LowLevelSearch`, `LowLevelMxbaeStar`) inherit from `AStar` because they are themselves A\* searches operating within the context of the high-level algorithm.
+Note: Both Oracle classes (`LowLevelSearch`, `LowLevelMxbaStar`) inherit from `AStar` because they are themselves A\* searches operating within the context of the high-level algorithm.
 
 ---
 
@@ -714,4 +714,4 @@ In bidirectional search:
 When the forward search generates a node that the backward search has already explored (or vice versa), the two partial paths can be stitched together. The combined cost `g_forward + g_backward` is a candidate for the upper bound.
 
 ### Direction Selection
-MXBAE\* must decide which frontier to expand at each step. The strategy prioritizes: the direction with the lower minimum `f`-score, then the smaller open list, then momentum (staying with the current direction).
+MXBA\* must decide which frontier to expand at each step. The strategy prioritizes: the direction with the lower minimum `f`-score, then the smaller open list, then momentum (staying with the current direction).

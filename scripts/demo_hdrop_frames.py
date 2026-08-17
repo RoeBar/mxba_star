@@ -30,7 +30,7 @@ os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
 
 import pygame
 
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
 from core.data_structures.Node import Node
 from core.map_loader import load_map_to_grid
 from gui.visualization_runner import COLORS
@@ -61,7 +61,7 @@ def _closed_positions(closed) -> Set[Pos]:
     return set(closed.keys())
 
 
-class FrameCaptureLE(MxbaeStarLE):
+class FrameCaptureLE(MxbaStarLE):
     """Records oracle snapshots for watched v until Frame A and B are found."""
 
     def __init__(self, *args, watch_v: Pos = WATCH_V, story_x: Pos = STORY_X, **kwargs):

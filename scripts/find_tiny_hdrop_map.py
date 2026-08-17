@@ -26,7 +26,7 @@ if REPO_ROOT not in sys.path:
     sys.path.insert(0, REPO_ROOT)
 
 from algorithms.AStar import AStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
 from core.data_structures.Node import Node
 from core.map_loader import load_map_to_grid
 
@@ -34,7 +34,7 @@ Grid = List[List[int]]
 Pos = Tuple[int, int]
 
 
-class TracingLE(MxbaeStarLE):
+class TracingLE(MxbaStarLE):
     """Records every live oracle call (skips cache/manhattan) for story mining."""
 
     def __init__(self, *args, **kwargs):

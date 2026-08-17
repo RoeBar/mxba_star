@@ -10,10 +10,10 @@ in-memory (no CSV logging). For each scenario it:
 
 Usage (from repo root, CPython or PyPy):
     python scripts/check_reopen.py --list-file tests/scenario_lists/no_reopen_error.csv \
-        --algorithms MxbaeStar,MxbaeStarLE,MxbaeStar_MultiEval,MxbaeStar_MultiEvalLE
+        --algorithms MxbaStar,MxbaStarLE,MxbaStar_MultiEval,MxbaStar_MultiEvalLE
 
     pypy scripts/check_reopen.py --list-file tests/scenario_lists/no_reopen_test.csv \
-        --algorithms MxbaeStar_MultiEval,MxbaeStar_MultiEvalLE --output out.csv
+        --algorithms MxbaStar_MultiEval,MxbaStar_MultiEvalLE --output out.csv
 
 Exit code is 0 when every run succeeds with an optimal cost, 1 otherwise.
 """

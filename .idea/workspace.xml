@@ -30,7 +30,7 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/RoeBar/mxbae_star02.git&quot;,
+    &quot;url&quot;: &quot;https://github.com/RoeBar/mxba_star.git&quot;,
     &quot;accountId&quot;: &quot;b14ddd88-ac7a-4d83-9fe3-cd4040ea6374&quot;
   }
 }</component>
@@ -56,7 +56,7 @@
   &quot;keyToString&quot;: {
     &quot;Python.  benchmark_list.executor&quot;: &quot;Run&quot;,
     &quot;Python.1111.executor&quot;: &quot;Run&quot;,
-    &quot;Python.MxbaeStar.executor&quot;: &quot;Run&quot;,
+    &quot;Python.MxbaStar.executor&quot;: &quot;Run&quot;,
     &quot;Python.Open_list.executor&quot;: &quot;Run&quot;,
     &quot;Python.benchmark (1).executor&quot;: &quot;Run&quot;,
     &quot;Python.benchmark.executor&quot;: &quot;Run&quot;,
@@ -75,30 +75,30 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;datagrid.heatmap.switchedByDefault&quot;: &quot;false&quot;,
     &quot;git-widget-placeholder&quot;: &quot;main&quot;,
-    &quot;last_opened_file_path&quot;: &quot;C:/Users/Roe/OneDrive/Desktop/Final degree project/mxbae_star02&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/Roe/OneDrive/Desktop/Final degree project/mxba_star&quot;,
     &quot;run.code.analysis.last.selected.profile&quot;: &quot;pProject Default&quot;,
     &quot;settings.editor.selected.configurable&quot;: &quot;com.jetbrains.python.configuration.PyActiveSdkModuleConfigurable&quot;
   }
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\scenario_lists" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\final_scens_for_book" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\test_3" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms\new_MXBAE_Star" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\algorithms" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\scenario_lists" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\on_record\final_scens_for_book" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\on_record\test_3" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\algorithms\new_MXBA_Star" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\algorithms" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\big_maze_test" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\temp" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\scenario_lists\old" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\test_3\LE" />
-      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\tests\on_record\test_3\none_LE" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\on_record\big_maze_test" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\on_record\temp" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\scenario_lists\old" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\on_record\test_3\LE" />
+      <recent name="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\tests\on_record\test_3\none_LE" />
     </key>
   </component>
   <component name="RunManager" selected="Python.main">
     <configuration name="benchmark" type="PythonConfigurationType" factoryName="Python">
-      <module name="mxbae_star02" />
+      <module name="mxba_star" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -106,13 +106,13 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark.py" />
-      <option name="PARAMETERS" value="discover --map-types random --maps-per-type 80 --order random --algorithms MxbaeMG --scenario-step 8 --max-scenarios-per-map 30 --min-cost-threshold 150 --cores 6 --timeout 400 --run-name benchmark_MXBAE" />
+      <option name="PARAMETERS" value="discover --map-types random --maps-per-type 80 --order random --algorithms MxbaMG --scenario-step 8 --max-scenarios-per-map 30 --min-cost-threshold 150 --cores 6 --timeout 400 --run-name benchmark_MXBA" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -121,7 +121,7 @@
       <method v="2" />
     </configuration>
     <configuration name="benchmark_resumable" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
-      <module name="mxbae_star02" />
+      <module name="mxba_star" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -129,13 +129,13 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\core" />
       <option name="IS_MODULE_SDK" value="true" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--list-file tests/scenario_lists/my_scenarios.csv --algorithms MxbaeMG --cores 6 --timeout 600 --max-cost 250 --run-name my_scenarios_MxbaeMG" />
+      <option name="PARAMETERS" value="--list-file tests/scenario_lists/my_scenarios.csv --algorithms MxbaMG --cores 6 --timeout 600 --max-cost 250 --run-name my_scenarios_MxbaMG" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -144,7 +144,7 @@
       <method v="2" />
     </configuration>
     <configuration name="benchmark_resumable_--resume " type="PythonConfigurationType" factoryName="Python">
-      <module name="mxbae_star02" />
+      <module name="mxba_star" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -152,13 +152,13 @@
         <env name="PYTHONUNBUFFERED" value="1" />
       </envs>
       <option name="SDK_HOME" value="" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
       <option name="RUN_TOOL" value="" />
       <option name="SCRIPT_NAME" value="$PROJECT_DIR$/core/benchmark_resumable.py" />
-      <option name="PARAMETERS" value="--resume --list-file tests/scenario_lists/scenarios_random_min120_max250_5m_50s.csv --map-type random --algorithms MxaStar,MxbaeMG --cores 6 --timeout 300 --max-cost 250 --run-name MxbaeMG_Mxa_5m_50S_random" />
+      <option name="PARAMETERS" value="--resume --list-file tests/scenario_lists/scenarios_random_min120_max250_5m_50s.csv --map-type random --algorithms MxaStar,MxbaMG --cores 6 --timeout 300 --max-cost 250 --run-name MxbaMG_Mxa_5m_50S_random" />
       <option name="SHOW_COMMAND_LINE" value="false" />
       <option name="EMULATE_TERMINAL" value="false" />
       <option name="MODULE_MODE" value="false" />
@@ -167,7 +167,7 @@
       <method v="2" />
     </configuration>
     <configuration name="generate_scenario_list" type="PythonConfigurationType" factoryName="Python" nameIsGenerated="true">
-      <module name="mxbae_star02" />
+      <module name="mxba_star" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />
@@ -176,7 +176,7 @@
       </envs>
       <option name="SDK_HOME" value="" />
       <option name="SDK_NAME" value="Python 3.13" />
-      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\core" />
+      <option name="WORKING_DIRECTORY" value="C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\core" />
       <option name="IS_MODULE_SDK" value="false" />
       <option name="ADD_CONTENT_ROOTS" value="true" />
       <option name="ADD_SOURCE_ROOTS" value="true" />
@@ -191,7 +191,7 @@
       <method v="2" />
     </configuration>
     <configuration name="main" type="PythonConfigurationType" factoryName="Python" temporary="true" nameIsGenerated="true">
-      <module name="mxbae_star02" />
+      <module name="mxba_star" />
       <option name="ENV_FILES" value="" />
       <option name="INTERPRETER_OPTIONS" value="" />
       <option name="PARENT_ENVS" value="true" />

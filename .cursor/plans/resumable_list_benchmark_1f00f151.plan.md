@@ -30,8 +30,8 @@ isProject: false
 New file: [`core/benchmark_resumable.py`](core/benchmark_resumable.py) — runnable as:
 
 ```bash
-python core/benchmark_resumable.py --list-file tests/my_scenarios.csv --map-type random --algorithms MxbaeMG,MxbaeMGFullOpen --cores 8 --timeout 300 --run-name benchmark_list
-python core/benchmark_resumable.py --resume --run-name benchmark_list --list-file tests/my_scenarios.csv --map-type random --algorithms MxbaeMG,MxbaeMGFullOpen
+python core/benchmark_resumable.py --list-file tests/my_scenarios.csv --map-type random --algorithms MxbaMG,MxbaMGFullOpen --cores 8 --timeout 300 --run-name benchmark_list
+python core/benchmark_resumable.py --resume --run-name benchmark_list --list-file tests/my_scenarios.csv --map-type random --algorithms MxbaMG,MxbaMGFullOpen
 ```
 
 [`core/benchmark.py`](core/benchmark.py) remains **unchanged**.
@@ -74,7 +74,7 @@ flowchart TD
 |----------|----------|----------|
 | `--list-file` | yes | CSV with `map_file,start,goal` (same as today) |
 | `--map-type` | yes | After parsing `map_type` from path segment `maps/<map_type>/...`, **strict equality**; non-matching rows are skipped but **row `id` still advances** so `instance` IDs stay stable vs prior runs |
-| `--algorithms` | no (default `MxbaeStarLE`) | Comma-separated registry keys |
+| `--algorithms` | no (default `MxbaStarLE`) | Comma-separated registry keys |
 | `--cores` | no (default 2) | `pebble.ProcessPool(max_workers=...)` |
 | `--timeout` | no (default 300) | Per-algo + pool schedule timeout `timeout + 2` |
 | `--run-name` | no on fresh run; **required with `--resume`** | Output dir `tests/<run-name>/` |

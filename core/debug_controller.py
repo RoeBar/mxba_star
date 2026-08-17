@@ -1,7 +1,7 @@
 """
 Time-travel debug controller.
 
-Drives a search algorithm (bidirectional MXBAE* or unidirectional MXA*/A*)
+Drives a search algorithm (bidirectional MXBA* or unidirectional MXA*/A*)
 one EXP iteration at a time and records each iteration's mutations as deltas.
 Supports forward and backward stepping. The algorithm's grid is never copied;
 only delta records of frontier and scalar mutations are stored.

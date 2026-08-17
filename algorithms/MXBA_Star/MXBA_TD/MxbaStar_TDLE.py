@@ -1,29 +1,29 @@
-from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
+from algorithms.MXBA_Star.MXBA_TD.MxbaStar_TD import MxbaStar_TD
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
 from core.data_structures.Node import Node
 
 
-class MxbaeStar_TDLE(MxbaeStar_TD, MxbaeStarLE):
+class MxbaStar_TDLE(MxbaStar_TD, MxbaStarLE):
     """
-    MXBAE* TD LE (Late-Evaluation / Sensing Variant of MxbaeStar_TD).
+    MXBA* TD LE (Late-Evaluation / Sensing Variant of MxbaStar_TD).
 
-    Resolution order [MxbaeStar_TDLE, MxbaeStar_TD, MxbaeStarLE,
-    MxbaeStar, ...]:
+    Resolution order [MxbaStar_TDLE, MxbaStar_TD, MxbaStarLE,
+    MxbaStar, ...]:
       - calc_h / get_next_expansion_node / get_low_level (gap-aware) come from
-        MxbaeStar_TD.
-      - search / check_collision (LE sensing) come from MxbaeStarLE.
-    Only expand_d is overridden here: it is MxbaeStar_TD.expand_d minus
+        MxbaStar_TD.
+      - search / check_collision (LE sensing) come from MxbaStarLE.
+    Only expand_d is overridden here: it is MxbaStar_TD.expand_d minus
     the is_wall neighbor check (sensing is deferred to expansion time).
     """
 
     def expand_d(self, vn: Node, direction: int) -> None:
         """
         Expand `vn` in the given direction (0 = forward, 1 = backward).
-        Identical to MxbaeStar_TD.expand_d except the is_wall sensing check
+        Identical to MxbaStar_TD.expand_d except the is_wall sensing check
         on each neighbor is removed (deferred to expansion time in search()).
 
         Heuristics are computed for every candidate neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)

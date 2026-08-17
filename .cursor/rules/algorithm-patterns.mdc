@@ -11,7 +11,7 @@ alwaysApply: false
 All search algorithms extend one of two base classes:
 
 - `SearchAlgorithm` — for unidirectional searches (A*, MXA*, Oracles)
-- `BidirectionalSearchAlgorithm` — for bidirectional searches (MXBAE*, NewMxbaeStar)
+- `BidirectionalSearchAlgorithm` — for bidirectional searches (MXBA*, NewMxbaStar)
 
 ## Required Overrides
 
@@ -50,7 +50,7 @@ Every call to check a grid cell for obstacle status must increment `self.sensing
 
 ## Oracle Pattern
 
-Oracle classes (e.g., `LowLevelSearch`, `NewLowLevelMxbaeStar`) inherit from `AStar` and run on an obstacle-free copy of the grid to compute exact shortest-path heuristics for the high-level search.
+Oracle classes (e.g., `LowLevelSearch`, `NewLowLevelMxbaStar`) inherit from `AStar` and run on an obstacle-free copy of the grid to compute exact shortest-path heuristics for the high-level search.
 
 ## Bidirectional Algorithms
 

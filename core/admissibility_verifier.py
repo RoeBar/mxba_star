@@ -5,7 +5,7 @@ For a node v with target t, an admissible heuristic must satisfy
     reported_h(v, t) <= true_cost(v, t)
 where true_cost is the real shortest-path distance on the actual map.
 
-The MXBAE* Oracle can violate this because it (a) stops at the opposing
+The MXBA* Oracle can violate this because it (a) stops at the opposing
 frontier and returns a meeting-cost estimate (vn.g + opp_node.g) instead of the
 true distance, and (b) treats high-level open-list / closed cells as "virtual
 walls", inflating the computed distance. Either effect can push reported_h above

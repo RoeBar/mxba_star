@@ -27,7 +27,7 @@ def get_min_manhattan_gap(
     Return the smallest Manhattan distance from ``current_node`` to any node in
     ``opp_min_f_nodes``.
 
-    Used by MXBAE*-MHT as a tie-breaker when multiple nodes share the same
+    Used by MXBA*-MHT as a tie-breaker when multiple nodes share the same
     f-value on the active frontier.
 
     Args:

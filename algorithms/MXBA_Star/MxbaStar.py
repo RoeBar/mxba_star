@@ -1,17 +1,17 @@
 import math
 from typing import Generator, Tuple
 from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
-from algorithms.MXBAE_Star.LowLevelMxbaeStar import LowLevelMxbaeStar
+from algorithms.MXBA_Star.LowLevelMxbaStar import LowLevelMxbaStar
 from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
 from core.heuristic_watch import HeuristicWatch
 from core.admissibility_verifier import AdmissibilityVerifier
 
 
-class MxbaeStar(BidirectionalSearchAlgorithm):
+class MxbaStar(BidirectionalSearchAlgorithm):
     """
-    MXBAE* GC (Generation Collision Variant)
-    Identical to MXBAE* except check_collision is called at neighbor-generation
+    MXBA* GC (Generation Collision Variant)
+    Identical to MXBA* except check_collision is called at neighbor-generation
     time rather than at expansion time.
     """
     def __init__(self, grid, start_pos, goal_pos, dimensions: Tuple = None):
@@ -192,7 +192,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list
-        return LowLevelMxbaeStar(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
+        return LowLevelMxbaStar(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
 
     def _watch_calc_context(self, v1: Node, source: str, oracle=None, oracle_result=None) -> None:
         """Stash calc_h context for the watched cell (no-op when not watching)."""
@@ -373,7 +373,7 @@ class MxbaeStar(BidirectionalSearchAlgorithm):
         `check_collision` at neighbor-generation time.
 
         Heuristics are computed for every free neighbor before any of them
-        is inserted into open. Inserting mid-loop lets LowLevelMxbaeStar's
+        is inserted into open. Inserting mid-loop lets LowLevelMxbaStar's
         open-list pruning treat a sibling as a wall and falsely return h=inf.
         """
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(direction)
