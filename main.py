@@ -14,23 +14,23 @@ from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MxaOE.MxaOE import MxaOE
-#MXBAE
-from algorithms.MXBAE_Star.MxbaeStar import MxbaeStar
-from algorithms.MXBAE_Star.MxbaeStarLE import MxbaeStarLE
-from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEval import MxbaeStar_MultiEval
-from algorithms.MXBAE_Star.MxbaeStar_MultiEval.MxbaeStar_MultiEvalLE import MxbaeStar_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TD import MxbaeStar_TD
-from algorithms.MXBAE_Star.MXBAE_TD.MxbaeStar_TDLE import MxbaeStar_TDLE
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMG import MxbaeMG, MxbaeMGFullOpen
-from algorithms.MXBAE_Star.MXBAE_MG.MxbaeMGLE import MxbaeMGLE, MxbaeMGFullOpenLE
-from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
-from algorithms.MXBAE_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
-from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIG import MxbaeDIG
-from algorithms.MXBAE_Star.MXBAE_DIG.MxbaeDIGLE import MxbaeDIGLE
-from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
-from algorithms.MXBAE_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
-from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
-from algorithms.MXBAE_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
+#MXBA
+from algorithms.MXBA_Star.MxbaStar import MxbaStar
+from algorithms.MXBA_Star.MxbaStarLE import MxbaStarLE
+from algorithms.MXBA_Star.MxbaStar_MultiEval.MxbaStar_MultiEval import MxbaStar_MultiEval
+from algorithms.MXBA_Star.MxbaStar_MultiEval.MxbaStar_MultiEvalLE import MxbaStar_MultiEvalLE
+from algorithms.MXBA_Star.MXBA_TD.MxbaStar_TD import MxbaStar_TD
+from algorithms.MXBA_Star.MXBA_TD.MxbaStar_TDLE import MxbaStar_TDLE
+from algorithms.MXBA_Star.MXBA_MG.MxbaMG import MxbaMG, MxbaMGFullOpen
+from algorithms.MXBA_Star.MXBA_MG.MxbaMGLE import MxbaMGLE, MxbaMGFullOpenLE
+from algorithms.MXBA_Star.MG_MultiEval.MG_MultiEval import MG_MultiEval
+from algorithms.MXBA_Star.MG_MultiEval.MG_MultiEvalLE import MG_MultiEvalLE
+from algorithms.MXBA_Star.MXBA_DIG.MxbaDIG import MxbaDIG
+from algorithms.MXBA_Star.MXBA_DIG.MxbaDIGLE import MxbaDIGLE
+from algorithms.MXBA_Star.DIG_MultiEval.DIG_MultiEval import DIG_MultiEval
+from algorithms.MXBA_Star.DIG_MultiEval.DIG_MultiEvalLE import DIG_MultiEvalLE
+from algorithms.MXBA_Star.TD_MultiEval.TD_MultiEval import TD_MultiEval
+from algorithms.MXBA_Star.TD_MultiEval.TD_MultiEvalLE import TD_MultiEvalLE
 # Temporary debug tool: watch high-level h changes for a single (row, col).
 # Set to None to disable.
 from core.data_structures.Node import Node
@@ -43,11 +43,11 @@ algorithm_class = MxaOE
 # start_pos = (4, 1)
 # goal_pos = (4, 7)
 
-# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\den009d.map"
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\maps\dao\dao_maps\den009d.map"
 # start_pos = (2, 5)
 # goal_pos = (2, 27)
 
-# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_maps\lak304d.map"
+# map_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\maps\dao\dao_maps\lak304d.map"
 # start_pos = (68, 21)
 # goal_pos = (150, 147)
 
@@ -89,7 +89,7 @@ algorithm_class = MxaOE
 # start_pos = (416, 507) # open return (401,457) but need (405,460) # when (405, 461) expand , (405, 460) not go to open.
 # goal_pos = (377, 353)  # in close see (401, 457) but return (405, 463)
 
-# MxbaeMG not optimal.
+# MxbaMG not optimal.
 # map_file = r"maps/random/random_map/random512-30-1.map"
 # start_pos =(4,407) # optimal 194
 # goal_pos =(140,385)
@@ -163,7 +163,7 @@ goal_pos = (39, 46)
 # goal_pos = (270, 157, 135)
 
 # map_file = "maps/maze/maze_map/maze512-2-9.map"
-# start_pos = (148,145)       # MxbaeStar_MultiEval and mxbaele reopen error
+# start_pos = (148,145)       # MxbaStar_MultiEval and mxbale reopen error
 # goal_pos = (158,145)
 
 # map_file = "maps/maze/maze_map/maze512-2-9.map"
@@ -271,12 +271,11 @@ def run_admissibility_mode():
     finally:
         AdmissibilityVerifier.disable()
 
-
 def run_fast_batch():
-    scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxbae_star02\maps\dao\dao_scan\lak304d.map.scen"
+    scen_file = r"C:\Users\Roe\OneDrive\Desktop\Final degree project\mxba_star\maps\dao\dao_scan\lak304d.map.scen"
     maps_dir = "maps/"
 
-    algorithms_to_compare = [MxaOE, MxaStar, MxbaeStar, MxbaeStar_TD, MxbaeMG, MG_MultiEval, MG_MultiEvalLE, MxbaeDIG, MxbaeDIGLE, DIG_MultiEval, DIG_MultiEvalLE]
+    algorithms_to_compare = [MxaOE, MxaStar, MxbaStar, MxbaStar_TD, MxbaMG, MG_MultiEval, MG_MultiEvalLE, MxbaDIG, MxbaDIGLE, DIG_MultiEval, DIG_MultiEvalLE]
 
     runner = FastRunner(csv_filename="tests/results.csv", timeout_seconds=600)
     runner.run_batch(scen_file, maps_dir, algorithms_to_compare)
