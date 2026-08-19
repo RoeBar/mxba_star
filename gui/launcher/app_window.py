@@ -7,10 +7,18 @@ from typing import Any, Dict, Optional, Tuple
 import pygame
 
 from core.launcher.app import LaunchRequest
+from core.launcher.benchmark_control import BenchmarkConfig, BenchmarkProcess
 from core.launcher.library import Library, Scenario, save_library
 from core.launcher.runners import fast_single, gui_mode
 from core.launcher.scen_browser import MapInfo
 from gui.launcher import theme as T
+from gui.launcher.benchmark_screens import (
+    BenchNewListScreen,
+    BenchPickScreen,
+    BenchRunningScreen,
+    BenchSetupScreen,
+    BenchStatsScreen,
+)
 from gui.launcher.screens import (
     ErrorScreen,
     HomeScreen,
@@ -36,6 +44,12 @@ class Session:
     library_dirty: bool = False
     stored_index: int = 0
     modal_rects: Tuple[pygame.Rect, pygame.Rect] = field(default_factory=lambda: (pygame.Rect(0, 0, 0, 0), pygame.Rect(0, 0, 0, 0)))
+    bench_config: Optional[BenchmarkConfig] = None
+    bench_process: Optional[BenchmarkProcess] = None
+    bench_resume: bool = False
+    bench_list_file: str = ""
+    bench_pick_banner: str = ""
+    bench_pick_banner_kind: str = "info"
 
 
 class AppWindow:
@@ -61,6 +75,11 @@ class AppWindow:
             "run_done": RunDoneScreen(self),
             "stats": StatsScreen(self),
             "error": ErrorScreen(self),
+            "bench_pick": BenchPickScreen(self),
+            "bench_new_list": BenchNewListScreen(self),
+            "bench_setup": BenchSetupScreen(self),
+            "bench_running": BenchRunningScreen(self),
+            "bench_stats": BenchStatsScreen(self),
         }
 
     def save_library(self) -> None:
@@ -161,9 +180,20 @@ class AppWindow:
                         self.goto(nxt)
                 if not self.running:
                     break
+                tick = getattr(self.screens[self.current], "tick", None)
+                if tick:
+                    nxt = tick()
+                    if nxt:
+                        self.goto(nxt)
                 self._draw_frame()
                 self.clock.tick(60)
         finally:
+            proc = self.session.bench_process
+            if proc is not None:
+                try:
+                    proc.stop()
+                except Exception:
+                    pass
             if self.current == "stored":
                 try:
                     self.screens["stored"].leave()

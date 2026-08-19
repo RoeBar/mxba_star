@@ -9,3 +9,8 @@ __pycache__/
 # IDE / editor tooling
 .idea/
 .ai/
+
+# Regenerated run artifacts (tests/on_record/ stays tracked)
+tests/results.csv
+tests/admissibility_violations.csv
+tests/benchmark_runs/

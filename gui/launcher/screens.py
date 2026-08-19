@@ -89,9 +89,10 @@ class HomeScreen:
         bw, bh = 360, 48
         count = len(self.win.library.scenarios)
         self.buttons = [
-            Button(pygame.Rect(cx - bw // 2, cy - 40, bw, bh), f"Stored scenarios ({count})", "S", "primary"),
-            Button(pygame.Rect(cx - bw // 2, cy + 20, bw, bh), "New scenario", "N", "primary"),
-            Button(pygame.Rect(cx - bw // 2, cy + 80, bw, bh), "Quit", "Esc"),
+            Button(pygame.Rect(cx - bw // 2, cy - 90, bw, bh), f"Stored scenarios ({count})", "S", "primary"),
+            Button(pygame.Rect(cx - bw // 2, cy - 30, bw, bh), "New scenario", "N", "primary"),
+            Button(pygame.Rect(cx - bw // 2, cy + 30, bw, bh), "Benchmark", "B", "primary"),
+            Button(pygame.Rect(cx - bw // 2, cy + 90, bw, bh), "Quit", "Esc"),
         ]
 
     def handle_event(self, event: pygame.event.Event) -> Optional[str]:
@@ -100,15 +101,17 @@ class HomeScreen:
         if self.buttons[1].handle_event(event):
             return "pick_map"
         if self.buttons[2].handle_event(event):
+            return "bench_pick"
+        if self.buttons[3].handle_event(event):
             return "quit"
         return None
 
     def draw(self, surface: pygame.Surface) -> None:
         fonts = self.win.fonts
         title = fonts["hero"].render("MXBA* Launcher", True, T.TEXT)
-        sub = fonts["body"].render("Pick a stored scenario, or build a new one from a map.", True, T.MUTED)
-        surface.blit(title, title.get_rect(center=(self.win.width // 2, 180)))
-        surface.blit(sub, sub.get_rect(center=(self.win.width // 2, 220)))
+        sub = fonts["body"].render("Pick a stored scenario, build a new one, or run a batch benchmark.", True, T.MUTED)
+        surface.blit(title, title.get_rect(center=(self.win.width // 2, 150)))
+        surface.blit(sub, sub.get_rect(center=(self.win.width // 2, 190)))
         for b in self.buttons:
             b.draw(surface, fonts["body"])
 
