@@ -8,6 +8,7 @@ __pycache__/
 
 # IDE / editor tooling
 .idea/
+.cursor/
 .ai/
 
 # Regenerated run artifacts (tests/on_record/ stays tracked)
