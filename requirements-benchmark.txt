@@ -1,2 +1,0 @@
-# Headless benchmarks only (PyPy-friendly; no pygame).
-pebble>=5.2.0

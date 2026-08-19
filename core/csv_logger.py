@@ -14,11 +14,6 @@ class CSVLogger:
             'local_walls', 'direction_flip_count', 'sensing'
         ]
 
-        # Create file and write headers if it doesn't exist yet
-        if not os.path.exists(self.filename):
-            with open(self.filename, mode='w', newline='') as f:
-                writer = csv.writer(f)
-                writer.writerow(self.headers)
         directory = os.path.dirname(self.filename)
         if directory:
             os.makedirs(directory, exist_ok=True)
@@ -28,6 +23,7 @@ class CSVLogger:
             with open(self.filename, mode='w', newline='') as f:
                 writer = csv.writer(f)
                 writer.writerow(self.headers)
+
     def log_result(self, data: dict):
         # Extract data in the exact order of headers, default to 0 if missing
         row = [data.get(h, 0) for h in self.headers]

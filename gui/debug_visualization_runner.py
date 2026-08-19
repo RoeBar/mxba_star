@@ -15,8 +15,8 @@ from typing import List, Optional, Tuple
 import pygame
 
 from core.data_structures.Node import Node
-from core.debug_controller import DebugController
-from core.heuristic_watch import HeuristicWatch
+from core.debug.debug_controller import DebugController
+from core.debug.heuristic_watch import HeuristicWatch
 from gui.visualization_runner import VisualizationRunner, COLORS
 
 

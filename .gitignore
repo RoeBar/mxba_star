@@ -6,5 +6,6 @@
 __pycache__/
 *.py[cod]
 
-# IDE
-.idea/workspace.xml
+# IDE / editor tooling
+.idea/
+.ai/

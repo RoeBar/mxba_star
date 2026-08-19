@@ -1,4 +1,5 @@
-# CPython 3.11+ (.venv). For PyPy benchmarks use requirements-benchmark.txt instead.
-pygame>=2.6.1
+# CPython 3.11+ (.venv) for the GUI; PyPy 3.11 (.venv-pypy) for headless benchmarks.
+# pygame is GUI-only and is skipped automatically on PyPy via the marker below.
 pebble>=5.2.0
 numpy>=1.26.0
+pygame>=2.6.1; platform_python_implementation == "CPython"

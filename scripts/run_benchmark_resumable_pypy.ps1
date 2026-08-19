@@ -1,4 +1,4 @@
-# Run core/benchmark_resumable.py with PyPy for final-project scenario benchmarks.
+# Run core/benchmark/resumable.py with PyPy for final-project scenario benchmarks.
 # Usage: .\scripts\run_benchmark_resumable_pypy.ps1 <AlgorithmName> [--cores N] [--timeout SEC] [--resume] ...
 # --resume skips completed rows but retries TIMEOUT scenarios.
 $ErrorActionPreference = "Stop"
@@ -7,7 +7,7 @@ if ($args.Count -lt 1 -or [string]::IsNullOrWhiteSpace($args[0])) {
     Write-Host "Usage: .\scripts\run_benchmark_resumable_pypy.ps1 <AlgorithmName> [benchmark flags...]"
     Write-Host ""
     Write-Host "  AlgorithmName   Registry key (e.g. MxbaMG, MG_MultiEvalLE)"
-    Write-Host "  Extra flags     Passed to benchmark_resumable.py (--cores, --timeout, --resume, ...)"
+    Write-Host "  Extra flags     Passed to core/benchmark/resumable.py (--cores, --timeout, --resume, ...)"
     Write-Host "  --resume        Skip completed CSV rows; retry TIMEOUT scenarios"
     Write-Host ""
     Write-Host "Output:"
@@ -38,11 +38,11 @@ if (-not (Test-Path $Pypy)) {
     $Pypy = Join-Path $Root ".venv-pypy\Scripts\python.exe"
 }
 if (-not (Test-Path $Pypy)) {
-    Write-Error "Missing .venv-pypy. See PYTHON_SETUP.md"
+    Write-Error "Missing .venv-pypy. See the Setup section in README.md"
 }
 
 Set-Location $Root
-& $Pypy core/benchmark_resumable.py `
+& $Pypy core/benchmark/resumable.py `
     --list-file $ListFile `
     --algorithms $AlgorithmName `
     --run-name $RunName `

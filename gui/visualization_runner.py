@@ -6,7 +6,7 @@ import traceback
 from typing import List, Optional
 from algorithms.SearchAlgorithm import SearchAlgorithm
 from core.csv_logger import CSVLogger
-from core.heuristic_watch import HeuristicWatch
+from core.debug.heuristic_watch import HeuristicWatch
 
 # --- COLOR PALETTE ---
 COLORS = {

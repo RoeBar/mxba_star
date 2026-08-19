@@ -31,7 +31,7 @@ def write_scenario_csv(
     scenarios: List[ScenarioPair],
     output_path: str,
 ) -> None:
-    """Write a map-specific scenario list CSV for BenchmarkRunner list mode."""
+    """Write a map-specific scenario list CSV for the resumable benchmark runner."""
     if not scenarios:
         raise ValueError("At least one scenario is required.")
 
@@ -42,7 +42,7 @@ def write_scenario_csv(
     map_rel_path = map_rel_path.replace("\\", "/")
 
     with open(output_path, "w", newline="", encoding="utf-8") as f:
-        f.write("# Custom scenario list for BenchmarkRunner map_selection_mode=\"list\"\n")
+        f.write("# Custom scenario list for core/benchmark/resumable.py --list-file\n")
         f.write("# Format: map_file,start,goal\n")
         f.write("# - map_file: relative path from repo root\n")
         f.write("# - start/goal: underscore-separated coordinates (row_col for 2D)\n")

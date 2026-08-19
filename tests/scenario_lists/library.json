@@ -1,0 +1,540 @@
+{
+  "scenarios": [
+    {
+      "name": "lak304d main demo",
+      "map_file": "maps/dao/dao_maps/lak304d.map",
+      "start": [
+        68,
+        21
+      ],
+      "goal": [
+        150,
+        147
+      ],
+      "algorithm": "MxaOE",
+      "watch_node": null,
+      "note": "Primary demo scenario, long crossing of lak304d."
+    },
+    {
+      "name": "reopen demo tiny (h-drop story)",
+      "map_file": "maps/custom/custom_map/reopen_demo_tiny.map",
+      "start": [
+        15,
+        12
+      ],
+      "goal": [
+        25,
+        12
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": [
+        14,
+        21
+      ],
+      "note": "Open-as-wall demo: watch (14,21), virtual wall (13,21). Tiny map, good for step-through."
+    },
+    {
+      "name": "debug trap 10x10",
+      "map_file": "maps/debug_trap_10x10.map",
+      "start": [
+        4,
+        1
+      ],
+      "goal": [
+        4,
+        7
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Minimal trap map for quick debugging."
+    },
+    {
+      "name": "custom small 4x4",
+      "map_file": "maps/custom/custom_map/custom_small.map",
+      "start": [
+        0,
+        0
+      ],
+      "goal": [
+        3,
+        3
+      ],
+      "algorithm": "AStar",
+      "watch_node": null,
+      "note": "Smallest sanity-check map."
+    },
+    {
+      "name": "den009d short",
+      "map_file": "maps/dao/dao_maps/den009d.map",
+      "start": [
+        6,
+        9
+      ],
+      "goal": [
+        10,
+        40
+      ],
+      "algorithm": "AStar",
+      "watch_node": null,
+      "note": "Short corridor run on den009d."
+    },
+    {
+      "name": "lak304d long diagonal",
+      "map_file": "maps/dao/dao_maps/lak304d.map",
+      "start": [
+        185,
+        82
+      ],
+      "goal": [
+        1,
+        80
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Full-height traverse."
+    },
+    {
+      "name": "lak304d long diagonal reversed",
+      "map_file": "maps/dao/dao_maps/lak304d.map",
+      "start": [
+        1,
+        80
+      ],
+      "goal": [
+        185,
+        82
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Reverse of the full-height traverse, useful for direction-selection comparisons."
+    },
+    {
+      "name": "lak304d mid",
+      "map_file": "maps/dao/dao_maps/lak304d.map",
+      "start": [
+        45,
+        117
+      ],
+      "goal": [
+        74,
+        143
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Medium-length run on lak304d."
+    },
+    {
+      "name": "random512-35-4",
+      "map_file": "maps/random/random_map/random512-35-4.map",
+      "start": [
+        374,
+        72
+      ],
+      "goal": [
+        297,
+        23
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 297"
+    },
+    {
+      "name": "random512-35-9",
+      "map_file": "maps/random/random_map/random512-35-9.map",
+      "start": [
+        114,
+        35
+      ],
+      "goal": [
+        124,
+        149
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 168"
+    },
+    {
+      "name": "random512-15-6",
+      "map_file": "maps/random/random_map/random512-15-6.map",
+      "start": [
+        324,
+        57
+      ],
+      "goal": [
+        485,
+        56
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 176"
+    },
+    {
+      "name": "random512-25-0",
+      "map_file": "maps/random/random_map/random512-25-0.map",
+      "start": [
+        410,
+        314
+      ],
+      "goal": [
+        443,
+        188
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 167"
+    },
+    {
+      "name": "random512-35-3",
+      "map_file": "maps/random/random_map/random512-35-3.map",
+      "start": [
+        386,
+        281
+      ],
+      "goal": [
+        397,
+        397
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 171"
+    },
+    {
+      "name": "random512-20-8 open-return bug",
+      "map_file": "maps/random/random_map/random512-20-8.map",
+      "start": [
+        416,
+        507
+      ],
+      "goal": [
+        377,
+        353
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 197. open returns (401,457) but needs (405,460); when (405,461) expands, (405,460) does not go to open. In closed it sees (401,457) but returns (405,463)."
+    },
+    {
+      "name": "random512-30-1 MxbaMG not optimal",
+      "map_file": "maps/random/random_map/random512-30-1.map",
+      "start": [
+        4,
+        407
+      ],
+      "goal": [
+        140,
+        385
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 194. MxbaMG returns a non-optimal cost here."
+    },
+    {
+      "name": "random512-40-9",
+      "map_file": "maps/random/random_map/random512-40-9.map",
+      "start": [
+        226,
+        424
+      ],
+      "goal": [
+        269,
+        334
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "High-density random map."
+    },
+    {
+      "name": "random512-20-5",
+      "map_file": "maps/random/random_map/random512-20-5.map",
+      "start": [
+        414,
+        356
+      ],
+      "goal": [
+        381,
+        256
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 139"
+    },
+    {
+      "name": "random512-30-8",
+      "map_file": "maps/random/random_map/random512-30-8.map",
+      "start": [
+        219,
+        60
+      ],
+      "goal": [
+        221,
+        173
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 143, watch (216,126)"
+    },
+    {
+      "name": "random512-30-6",
+      "map_file": "maps/random/random_map/random512-30-6.map",
+      "start": [
+        355,
+        210
+      ],
+      "goal": [
+        271,
+        231
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 143, watch (216,126)"
+    },
+    {
+      "name": "maze512-1-8 short",
+      "map_file": "maps/maze/maze_map/maze512-1-8.map",
+      "start": [
+        379,
+        225
+      ],
+      "goal": [
+        357,
+        217
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 98"
+    },
+    {
+      "name": "maze512-1-8 very short",
+      "map_file": "maps/maze/maze_map/maze512-1-8.map",
+      "start": [
+        327,
+        95
+      ],
+      "goal": [
+        333,
+        85
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 76"
+    },
+    {
+      "name": "maze512-1-8 corner",
+      "map_file": "maps/maze/maze_map/maze512-1-8.map",
+      "start": [
+        455,
+        339
+      ],
+      "goal": [
+        439,
+        323
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Short maze hop near the lower-right corner."
+    },
+    {
+      "name": "maze512-32-3 reopen bug",
+      "map_file": "maps/maze/maze_map/maze512-32-3.map",
+      "start": [
+        109,
+        367
+      ],
+      "goal": [
+        172,
+        451
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 76. Reopen bug at (167,453)."
+    },
+    {
+      "name": "maze512-32-3 snapshot scaled reopen",
+      "map_file": "maps/custom/custom_map/maze512-32-3_snapshot_scaled2.map",
+      "start": [
+        8,
+        4
+      ],
+      "goal": [
+        39,
+        46
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Downscaled snapshot of the reopen bug above; reopen at (38,48). Small enough to step through."
+    },
+    {
+      "name": "maze512-2-6 short",
+      "map_file": "maps/maze/maze_map/maze512-2-6.map",
+      "start": [
+        142,
+        243
+      ],
+      "goal": [
+        122,
+        266
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 76, watch (167,453)"
+    },
+    {
+      "name": "maze512-2-6 TD_MultiEval reopen",
+      "map_file": "maps/maze/maze_map/maze512-2-6.map",
+      "start": [
+        434,
+        116
+      ],
+      "goal": [
+        446,
+        73
+      ],
+      "algorithm": "TD_MultiEval",
+      "watch_node": null,
+      "note": "optimal 143. Reopen in TD_MultiEval at (449,76)."
+    },
+    {
+      "name": "maze512-2-6 reopen 506-124",
+      "map_file": "maps/maze/maze_map/maze512-2-6.map",
+      "start": [
+        490,
+        149
+      ],
+      "goal": [
+        501,
+        112
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 104. Reopen at (506,124)."
+    },
+    {
+      "name": "maze512-2-6 upper left",
+      "map_file": "maps/maze/maze_map/maze512-2-6.map",
+      "start": [
+        203,
+        4
+      ],
+      "goal": [
+        172,
+        12
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Short run along the left edge."
+    },
+    {
+      "name": "maze512-2-9 MultiEval reopen error",
+      "map_file": "maps/maze/maze_map/maze512-2-9.map",
+      "start": [
+        148,
+        145
+      ],
+      "goal": [
+        158,
+        145
+      ],
+      "algorithm": "MxbaStar_MultiEval",
+      "watch_node": null,
+      "note": "MxbaStar_MultiEval and MxbaStarLE reopen error."
+    },
+    {
+      "name": "maze512-2-9 vertical",
+      "map_file": "maps/maze/maze_map/maze512-2-9.map",
+      "start": [
+        104,
+        152
+      ],
+      "goal": [
+        105,
+        113
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Vertical maze run."
+    },
+    {
+      "name": "32room_002",
+      "map_file": "maps/room/room_map/32room_002.map",
+      "start": [
+        444,
+        468
+      ],
+      "goal": [
+        418,
+        365
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "Room map, watch (167,453)"
+    },
+    {
+      "name": "warframe FA1 3D",
+      "map_file": "maps/warframe/warframe_map/FA1.3dmap",
+      "start": [
+        267,
+        235,
+        476
+      ],
+      "goal": [
+        241,
+        273,
+        374
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "optimal 166. 3D voxel map, no 2D preview."
+    },
+    {
+      "name": "warframe FA1 3D TD_MultiEvalLE a",
+      "map_file": "maps/warframe/warframe_map/FA1.3dmap",
+      "start": [
+        192,
+        254,
+        307
+      ],
+      "goal": [
+        260,
+        248,
+        383
+      ],
+      "algorithm": "TD_MultiEvalLE",
+      "watch_node": null,
+      "note": "TD_MultiEvalLE case on FA1."
+    },
+    {
+      "name": "warframe FA1 3D TD_MultiEvalLE b",
+      "map_file": "maps/warframe/warframe_map/FA1.3dmap",
+      "start": [
+        328,
+        301,
+        412
+      ],
+      "goal": [
+        334,
+        230,
+        300
+      ],
+      "algorithm": "TD_MultiEvalLE",
+      "watch_node": null,
+      "note": "Second TD_MultiEvalLE case on FA1."
+    },
+    {
+      "name": "warframe A2 3D",
+      "map_file": "maps/warframe/warframe_map/A2.3dmap",
+      "start": [
+        267,
+        125,
+        147
+      ],
+      "goal": [
+        270,
+        157,
+        135
+      ],
+      "algorithm": "MxbaMG",
+      "watch_node": null,
+      "note": "3D voxel map, short run."
+    }
+  ]
+}

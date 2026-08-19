@@ -1,7 +1,7 @@
-# Custom scenario list for BenchmarkRunner map_selection_mode="list"
+# Custom scenario list for core/benchmark/resumable.py --list-file
 # Format: map_file,start,goal
 # - map_file: relative path from repo root
-# - start/goal: underscore-separated coordinates (row_col for 2D, col_row_z for 3D — see core/benchmark.py _parse_list_file)
+# - start/goal: underscore-separated coordinates (row_col for 2D, col_row_z for 3D — see core/benchmark/resumable.py _parse_list_file)
 # - Lines starting with # are comments and will be skipped
 map_file,start,goal
  maps/random/random_map/random512-35-0.map,347_448,350_334

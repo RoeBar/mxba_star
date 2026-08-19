@@ -1,9 +1,5 @@
 import time
 from core.csv_logger import CSVLogger
-from core.scen_parser import ScenParser
-# 1. Imported the 3D loader!
-from core.map_loader import load_map_to_grid, load_3d_vxl_to_1d_array
-import os
 
 class FastRunner:
     def __init__(self, csv_filename="results.csv", timeout_seconds=600):
@@ -88,58 +84,3 @@ class FastRunner:
         print(f" Done ({elapsed_time:.3f}s) | {status}")
 
         return data
-
-    def run_batch(self, scen_file_path, maps_directory, algorithms_to_test: list):
-        """
-        Reads a .scen file and runs a list of algorithms on every scenario.
-        Automatically handles 2D and 3D scenarios.
-        """
-        print(f"--- Starting Batch Run: {scen_file_path} ---")
-        scenarios = ScenParser.parse(scen_file_path)
-        print(f"Found {len(scenarios)} scenarios.")
-
-        map_cache = {}  # Cache maps to avoid disk I/O bottlenecks
-
-        for scen in scenarios:
-            map_name = scen['map_file']
-            map_path = os.path.join(maps_directory, map_name)
-            is_3d = scen.get('is_3d', False)
-
-            # 5. Load map dynamically based on dimension
-            if map_name not in map_cache:
-                try:
-                    if is_3d:
-                        grid, dims = load_3d_vxl_to_1d_array(map_path)
-                        map_cache[map_name] = (grid, dims)
-                    else:
-                        grid = load_map_to_grid(map_path)
-                        dims = (len(grid[0]) if grid else 0, len(grid))
-                        map_cache[map_name] = (grid, dims)
-                except FileNotFoundError:
-                    print(f"Skipping scenario {scen['id']} - Map {map_name} not found.")
-                    continue
-
-            grid_map, dimensions = map_cache[map_name]
-
-            # 6. Extract Start/Goal positions dynamically
-            if is_3d:
-                start_pos = (scen['start_col'], scen['start_row'], scen['start_z'])
-                goal_pos = (scen['goal_col'], scen['goal_row'], scen['goal_z'])
-            else:
-                start_pos = (scen['start_col'], scen['start_row'])
-                goal_pos = (scen['goal_col'], scen['goal_row'])
-
-            print(
-                f"\n[Scenario {scen['id']}] Map: {map_name} | Start: {start_pos} | Goal: {goal_pos} | Optimal: {scen['optimal_cost']}")
-
-            # Run every algorithm on this specific scenario
-            for AlgoClass in algorithms_to_test:
-                self.run_single(
-                    instance_id=scen['id'],
-                    map_name=map_name,
-                    grid_map=grid_map,
-                    start_pos=start_pos,
-                    goal_pos=goal_pos,
-                    AlgorithmClass=AlgoClass,
-                    dimensions=dimensions # Pass the dimensions down!
-                )
