@@ -87,7 +87,7 @@ back one screen, and only **Quit** on the home screen (or closing the window) ex
 | Stored | Del delete (confirm with `Y`) |
 | Run setup | `V` visualize, `F` fast run |
 | Report | `R` run again, `Q` quit |
-| Benchmark pick | `N` new list, Enter start, `R` resume |
+| Benchmark pick | `N` new list, Enter start, `R` resume, `T` retry timeouts |
 | Benchmark run | `S` stop, `C` continue |
 
 **Visualize** opens the time-travel debug view: the search is paused at step zero and you

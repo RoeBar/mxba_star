@@ -15,6 +15,7 @@ from gui.launcher import theme as T
 from gui.launcher.benchmark_screens import (
     BenchNewListScreen,
     BenchPickScreen,
+    BenchRetryTimeoutScreen,
     BenchRunningScreen,
     BenchSetupScreen,
     BenchStatsScreen,
@@ -50,6 +51,7 @@ class Session:
     bench_list_file: str = ""
     bench_pick_banner: str = ""
     bench_pick_banner_kind: str = "info"
+    bench_retry_run: str = ""
 
 
 class AppWindow:
@@ -78,6 +80,7 @@ class AppWindow:
             "bench_pick": BenchPickScreen(self),
             "bench_new_list": BenchNewListScreen(self),
             "bench_setup": BenchSetupScreen(self),
+            "bench_retry": BenchRetryTimeoutScreen(self),
             "bench_running": BenchRunningScreen(self),
             "bench_stats": BenchStatsScreen(self),
         }

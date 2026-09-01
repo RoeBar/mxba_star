@@ -8,12 +8,14 @@ import pygame
 
 from core.algorithm_registry import ALGORITHM_REGISTRY
 from core.launcher.benchmark_control import (
+    RAW_NAME,
     RUNS_DIR,
     BenchmarkConfig,
     BenchmarkProcess,
     ListInfo,
     RunInfo,
     aggregate_raw_csv,
+    count_timeout_pairs,
     find_benchmark_python,
     generate_list,
     list_runs,
@@ -128,10 +130,11 @@ class BenchPickScreen:
                     self.list_view._clamp_scroll()
                     break
         self.buttons = [
-            Button(pygame.Rect(T.SPACE, h - 52, 120, T.BUTTON_HEIGHT), "Back", "Esc"),
-            Button(pygame.Rect(140, h - 52, 140, T.BUTTON_HEIGHT), "New list", "N", "primary"),
-            Button(pygame.Rect(300, h - 52, 280, T.BUTTON_HEIGHT), "Start with selected list", "Enter", "primary"),
-            Button(pygame.Rect(600, h - 52, 240, T.BUTTON_HEIGHT), "Resume selected run", "R"),
+            Button(pygame.Rect(T.SPACE, h - 52, 110, T.BUTTON_HEIGHT), "Back", "Esc"),
+            Button(pygame.Rect(126, h - 52, 140, T.BUTTON_HEIGHT), "New list", "N", "primary"),
+            Button(pygame.Rect(274, h - 52, 180, T.BUTTON_HEIGHT), "Start list", "Enter", "primary"),
+            Button(pygame.Rect(462, h - 52, 130, T.BUTTON_HEIGHT), "Resume", "R"),
+            Button(pygame.Rect(600, h - 52, 200, T.BUTTON_HEIGHT), "Retry timeouts", "T"),
         ]
         self.status = getattr(self.win.session, "bench_pick_banner", "") or ""
         self.status_kind = getattr(self.win.session, "bench_pick_banner_kind", "info") or "info"
@@ -158,6 +161,8 @@ class BenchPickScreen:
             return self._start_list()
         if self.buttons[3].handle_event(event):
             return self._resume_run()
+        if self.buttons[4].handle_event(event):
+            return self._retry_timeouts()
         return None
 
     def _selected_list(self) -> Optional[ListInfo]:
@@ -204,6 +209,17 @@ class BenchPickScreen:
         self.win.session.bench_resume = True
         return _launch(self.win, config)
 
+    def _retry_timeouts(self) -> Optional[str]:
+        run = self._selected_run()
+        if run is None:
+            self.status, self.status_kind = "Select a previous run first", "error"
+            return None
+        if not run.resumable:
+            self.status, self.status_kind = "That run has no launcher_config.json (external run)", "error"
+            return None
+        self.win.session.bench_retry_run = run.run_name
+        return "bench_retry"
+
     def draw(self, surface: pygame.Surface) -> None:
         fonts = self.win.fonts
         draw_title(surface, "Benchmark", fonts["title"])
@@ -216,7 +232,7 @@ class BenchPickScreen:
             b.draw(surface, fonts["body"])
         draw_status(
             surface,
-            pygame.Rect(860, self.win.height - 52, self.win.width - 876, T.BUTTON_HEIGHT),
+            pygame.Rect(816, self.win.height - 52, self.win.width - 832, T.BUTTON_HEIGHT),
             self.status, self.status_kind, fonts["small"],
         )
 
@@ -695,3 +711,137 @@ class BenchStatsScreen:
             )
         for b in self.buttons:
             b.draw(surface, fonts["body"])
+
+
+class BenchRetryTimeoutScreen:
+    """Re-run TIMEOUT pairs from a previous run with a new timeout threshold."""
+
+    def __init__(self, win) -> None:
+        self.win = win
+        self.config: Optional[BenchmarkConfig] = None
+        self.timeout_input: Optional[TextInput] = None
+        self.buttons: List[Button] = []
+        self.status = ""
+        self.status_kind = "info"
+        self.run_name = ""
+        self.algo_caption = ""
+        self.current_timeout = 0
+        self.timeout_count = 0
+        self.exe_caption = ""
+        self.is_pypy = True
+
+    def enter(self) -> None:
+        h = self.win.height
+        self.run_name = getattr(self.win.session, "bench_retry_run", "") or ""
+        self.config = None
+        self.status = ""
+        self.status_kind = "info"
+        self.algo_caption = ""
+        self.current_timeout = 0
+        self.timeout_count = 0
+
+        exe, is_pypy = find_benchmark_python()
+        self.is_pypy = is_pypy
+        if is_pypy:
+            self.exe_caption = f"PyPy: {exe}"
+        else:
+            self.exe_caption = f"CPython fallback (slower): {exe}"
+            self.status = "No .venv-pypy found — the run will use CPython"
+            self.status_kind = "error"
+
+        try:
+            self.config = load_config(os.path.join(RUNS_DIR, self.run_name))
+        except Exception as exc:
+            self.status, self.status_kind = f"Could not load config: {exc}", "error"
+
+        if self.config is not None:
+            self.algo_caption = ", ".join(self.config.algorithms)
+            self.current_timeout = self.config.timeout
+            raw = os.path.join(run_dir_for(self.config.run_name), RAW_NAME)
+            self.timeout_count = count_timeout_pairs(raw)
+            self.timeout_input = TextInput(
+                pygame.Rect(T.SPACE * 2, 190, 160, T.INPUT_HEIGHT),
+                str(self.config.timeout),
+            )
+        else:
+            self.timeout_input = TextInput(
+                pygame.Rect(T.SPACE * 2, 190, 160, T.INPUT_HEIGHT),
+                "300",
+            )
+
+        self.buttons = [
+            Button(pygame.Rect(T.SPACE, h - 52, 120, T.BUTTON_HEIGHT), "Back", "Esc"),
+            Button(pygame.Rect(148, h - 52, 240, T.BUTTON_HEIGHT), "Retry timeouts", "Enter", "primary"),
+        ]
+
+    def handle_event(self, event: pygame.event.Event) -> Optional[str]:
+        typing = _typing([self.timeout_input])
+        if self.timeout_input is not None:
+            self.timeout_input.handle_event(event)
+        if typing and event.type == pygame.KEYDOWN:
+            if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
+                return self._start()
+            return None
+        if self.buttons[0].handle_event(event):
+            return "bench_pick"
+        if self.buttons[1].handle_event(event):
+            return self._start()
+        return None
+
+    def _start(self) -> Optional[str]:
+        if self.config is None:
+            self.status, self.status_kind = "No run config to retry", "error"
+            return None
+        try:
+            timeout = int((self.timeout_input.value if self.timeout_input else "").strip())
+        except ValueError:
+            self.status, self.status_kind = "Timeout must be a number", "error"
+            return None
+        if timeout < 1:
+            self.status, self.status_kind = "Timeout must be >= 1", "error"
+            return None
+        config = BenchmarkConfig(
+            list_file=self.config.list_file,
+            algorithms=list(self.config.algorithms),
+            cores=self.config.cores,
+            timeout=timeout,
+            max_cost=self.config.max_cost,
+            run_name=self.config.run_name,
+        )
+        self.win.session.bench_list_file = config.list_file
+        self.win.session.bench_resume = True
+        return _launch(self.win, config)
+
+    def draw(self, surface: pygame.Surface) -> None:
+        fonts = self.win.fonts
+        draw_title(surface, "Retry timeouts", fonts["title"])
+        draw_breadcrumb(surface, "Home  >  Benchmark  >  Retry timeouts", fonts["small"], 36)
+
+        x0 = T.SPACE * 2
+        y = 68
+        surface.blit(fonts["body"].render(self.run_name or "(no run)", True, T.ACCENT), (x0, y))
+        y += 28
+        if self.algo_caption:
+            surface.blit(fonts["small"].render(f"Algorithms: {self.algo_caption}", True, T.TEXT), (x0, y))
+            y += 22
+        surface.blit(
+            fonts["small"].render(
+                f"Current timeout: {self.current_timeout}s    TIMEOUT pairs: {self.timeout_count}",
+                True,
+                T.TEXT,
+            ),
+            (x0, y),
+        )
+        surface.blit(fonts["small"].render("New timeout (seconds)", True, T.MUTED), (x0, 172))
+        if self.timeout_input is not None:
+            self.timeout_input.draw(surface, fonts["small"])
+        cap_color = T.TEXT if self.is_pypy else T.ERROR
+        surface.blit(fonts["small"].render(self.exe_caption, True, cap_color), (x0, 240))
+
+        for b in self.buttons:
+            b.draw(surface, fonts["body"])
+        draw_status(
+            surface,
+            pygame.Rect(408, self.win.height - 52, self.win.width - 424, T.BUTTON_HEIGHT),
+            self.status, self.status_kind, fonts["small"],
+        )

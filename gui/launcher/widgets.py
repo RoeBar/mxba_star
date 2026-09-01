@@ -215,6 +215,10 @@ class ListView:
 class TextInput:
     """Single-line field with a focus border and blinking cursor."""
 
+    _REPEAT_DELAY_MS = 400
+    _REPEAT_INTERVAL_MS = 40
+    _DELETE_KEYS = (pygame.K_BACKSPACE, pygame.K_DELETE)
+
     def __init__(self, rect: pygame.Rect, value: str = "", placeholder: str = "", max_len: int = 200) -> None:
         self.rect = pygame.Rect(rect)
         self.value = value
@@ -222,19 +226,62 @@ class TextInput:
         self.max_len = max_len
         self.focused = False
         self._blink_at = 0.0
+        self._repeat_held = False
+        self._repeat_started_at = 0
+        self._last_repeat_at = 0
+
+    def _delete_one(self) -> bool:
+        if not self.value:
+            self._stop_repeat()
+            return False
+        self.value = self.value[:-1]
+        if not self.value:
+            self._stop_repeat()
+        return True
+
+    def _start_repeat(self) -> None:
+        now = pygame.time.get_ticks()
+        self._repeat_held = True
+        self._repeat_started_at = now
+        self._last_repeat_at = now
+
+    def _stop_repeat(self) -> None:
+        self._repeat_held = False
+
+    def _tick_repeat(self) -> None:
+        if not self.focused:
+            self._stop_repeat()
+            return
+        if not self._repeat_held:
+            return
+        keys = pygame.key.get_pressed()
+        if not (keys[pygame.K_BACKSPACE] or keys[pygame.K_DELETE]):
+            self._stop_repeat()
+            return
+        now = pygame.time.get_ticks()
+        if now - self._repeat_started_at < self._REPEAT_DELAY_MS:
+            return
+        if now - self._last_repeat_at >= self._REPEAT_INTERVAL_MS:
+            self._delete_one()
+            self._last_repeat_at = now
 
     def handle_event(self, event: pygame.event.Event) -> bool:
         """Return True if the value changed."""
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             self.focused = self.rect.collidepoint(event.pos)
+            if not self.focused:
+                self._stop_repeat()
+            return False
+        if event.type == pygame.KEYUP and event.key in self._DELETE_KEYS:
+            self._stop_repeat()
             return False
         if not self.focused or event.type != pygame.KEYDOWN:
             return False
-        if event.key == pygame.K_BACKSPACE:
+        if event.key in self._DELETE_KEYS:
+            changed = self._delete_one()
             if self.value:
-                self.value = self.value[:-1]
-                return True
-            return False
+                self._start_repeat()
+            return changed
         if event.key in (pygame.K_RETURN, pygame.K_KP_ENTER, pygame.K_TAB, pygame.K_ESCAPE):
             return False
         if event.unicode and event.unicode.isprintable() and len(self.value) < self.max_len:
@@ -243,6 +290,7 @@ class TextInput:
         return False
 
     def draw(self, surface: pygame.Surface, font: pygame.font.Font) -> None:
+        self._tick_repeat()
         pygame.draw.rect(surface, T.INPUT_BG, self.rect, border_radius=3)
         border = T.INPUT_FOCUS if self.focused else T.INPUT_BORDER
         pygame.draw.rect(surface, border, self.rect, 1, border_radius=3)

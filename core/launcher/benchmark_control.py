@@ -208,6 +208,19 @@ def count_done_pairs(raw_csv: str) -> Tuple[int, int]:
     return data_rows, len(pairs)
 
 
+def count_timeout_pairs(raw_csv: str) -> int:
+    """Return unique TIMEOUT (instance, algorithm) pairs in the CSV."""
+    if not os.path.isfile(raw_csv):
+        return 0
+    pairs: Set[Tuple[str, str]] = set()
+    with open(raw_csv, newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        for row in reader:
+            if row.get("status") == "TIMEOUT":
+                pairs.add((row.get("instance", ""), row.get("algorithm", "")))
+    return len(pairs)
+
+
 def list_runs() -> List[RunInfo]:
     if not os.path.isdir(RUNS_DIR):
         return []
