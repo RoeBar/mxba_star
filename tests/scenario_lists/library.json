@@ -74,7 +74,7 @@
         10,
         40
       ],
-      "algorithm": "AStar",
+      "algorithm": "MxaOE",
       "watch_node": null,
       "note": "Short corridor run on den009d."
     },
@@ -104,7 +104,7 @@
         185,
         82
       ],
-      "algorithm": "MxbaMG",
+      "algorithm": "MxbaStarLE",
       "watch_node": null,
       "note": "Reverse of the full-height traverse, useful for direction-selection comparisons."
     },
@@ -535,6 +535,23 @@
       "algorithm": "MxbaMG",
       "watch_node": null,
       "note": "3D voxel map, short run."
+    },
+    {
+      "name": "Complex.3dmap (126, 75, 124) -> (157, 69, 149)",
+      "map_file": "maps/warframe/warframe_map/Complex.3dmap",
+      "start": [
+        126,
+        75,
+        124
+      ],
+      "goal": [
+        157,
+        69,
+        149
+      ],
+      "algorithm": "MxaOE",
+      "watch_node": null,
+      "note": ""
     }
   ]
 }

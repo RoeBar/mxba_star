@@ -1,6 +1,14 @@
-from typing import Dict, List, Tuple, Generator
+import time
+from typing import Dict, Generator, List, Optional, Tuple
+
 from core.data_structures.Node import Node
 from core.data_structures.Open_list import Open_list
+
+DEADLINE_CHECK_EVERY = 8192
+
+
+class AlgorithmTimeout(Exception):
+    """Raised when a search or its oracle exceeds a runner-imposed wall-clock deadline."""
 
 
 class SearchAlgorithm:
@@ -54,6 +62,29 @@ class SearchAlgorithm:
         self.open_list = Open_list("Open")
         self.closed_list: Dict[tuple, Node] = {}
 
+        # Wall-clock cap set by FastRunner / benchmark worker / diag_single.
+        self.deadline: Optional[float] = None
+        self._deadline_pops = 0
+
+    def check_deadline(self, force: bool = False) -> None:
+        """No-op unless `deadline` is set. Cheap; sampled every DEADLINE_CHECK_EVERY calls."""
+        deadline = self.deadline
+        if deadline is None:
+            return
+        if not force:
+            self._deadline_pops += 1
+            if self._deadline_pops % DEADLINE_CHECK_EVERY != 0:
+                return
+        if time.perf_counter() > deadline:
+            raise AlgorithmTimeout(
+                f"Deadline exceeded after {self._deadline_pops} checked pops"
+            )
+
+    def with_deadline(self, oracle: "SearchAlgorithm") -> "SearchAlgorithm":
+        """Copy this search's wall-clock cap onto a freshly built oracle."""
+        oracle.deadline = self.deadline
+        return oracle
+
     def init_stats(self) -> None:
         """Resets performance counters before a new search."""
         self.nodes_expanded = 0
@@ -70,6 +101,12 @@ class SearchAlgorithm:
         """
         if position in self.sensing:
             return position in self.wall_list
+
+        if self.is_3d:
+            x, y, z = position
+            # Out-of-range coords must not wrap via Python negative indexing.
+            if not (0 <= x < self.cols and 0 <= y < self.rows and 0 <= z < self.depth):
+                return True
 
         # Charge sensing cost
         self.sensing.add(position)

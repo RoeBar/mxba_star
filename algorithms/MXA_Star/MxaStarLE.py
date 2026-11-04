@@ -35,14 +35,13 @@ class MxaStarLE(MxaStar):
             if vn is None:
                 break
 
-            # --- YIELD STATE FOR GUI ---
-            if self.visualize:
-                yield {
-                    'open_list': self.open_list,
-                    'closed_list': self.closed_list,
-                    'current_node': vn,
-                    'path': None
-                }
+            # Heartbeat yield (headless runners check timeout here).
+            yield {
+                'open_list': self.open_list,
+                'closed_list': self.closed_list,
+                'current_node': vn,
+                'path': None
+            }
 
             # SENSING / LATE EVALUATION
             # We check if the node is a wall ONLY when we are about to expand it

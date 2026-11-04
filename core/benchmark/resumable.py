@@ -6,12 +6,11 @@ import shutil
 import sys
 import time
 from collections import defaultdict
-from concurrent.futures import TimeoutError
+from concurrent.futures import FIRST_COMPLETED, CancelledError, TimeoutError, wait
 from itertools import combinations
 from typing import Any, Dict, List, Optional, Set, Tuple, Type
 
-from pebble import ProcessPool
-from concurrent.futures import as_completed
+from pebble import ProcessExpired, ProcessPool
 
 # ==========================================
 # BULLETPROOF PATH RESOLUTION (before any repo-root imports)
@@ -21,6 +20,7 @@ if PROJECT_ROOT not in sys.path:
     sys.path.insert(0, PROJECT_ROOT)
 
 from algorithms.AStar import AStar
+from algorithms.SearchAlgorithm import AlgorithmTimeout
 from core.algorithm_registry import ALGORITHM_MAP
 from core.benchmark.generate_scenario_list import discover_directories, find_scenario_path
 from core.data_structures.Node import Node
@@ -340,8 +340,66 @@ def _worker_baseline(
     return -1
 
 
+def _peak_commit_mb() -> int:
+    """Peak commit charge of this process, in MiB. 0 if it cannot be read."""
+    if os.name != "nt":
+        return 0
+    import ctypes
+    import ctypes.wintypes as wt
+
+    class _PMC(ctypes.Structure):
+        _fields_ = [("cb", wt.DWORD), ("PageFaultCount", wt.DWORD)] + [
+            (name, ctypes.c_size_t) for name in (
+                "PeakWorkingSetSize", "WorkingSetSize", "QuotaPeakPagedPoolUsage",
+                "QuotaPagedPoolUsage", "QuotaPeakNonPagedPoolUsage",
+                "QuotaNonPagedPoolUsage", "PagefileUsage", "PeakPagefileUsage",
+            )
+        ]
+
+    pmc = _PMC()
+    pmc.cb = ctypes.sizeof(_PMC)
+    # argtypes required: without them the 64-bit process handle is truncated and the call fails.
+    info = ctypes.windll.psapi.GetProcessMemoryInfo
+    info.argtypes = [wt.HANDLE, ctypes.POINTER(_PMC), wt.DWORD]
+    info.restype = wt.BOOL
+    handle = ctypes.windll.kernel32.GetCurrentProcess()
+    if not info(handle, ctypes.byref(pmc), pmc.cb):
+        return 0
+    return int(pmc.PeakPagefileUsage // (1024 * 1024))
+
+
+def _ensure_progress_log(path: str) -> None:
+    if os.path.exists(path):
+        return
+    with open(path, "w", encoding="utf-8", newline="") as handle:
+        handle.write("timestamp,pid,instance,algorithm,event,elapsed_s,peak_commit_mb\n")
+
+
+def _append_progress(
+    path: str,
+    instance_id: int,
+    algorithm: str,
+    event: str,
+    elapsed_s: float,
+) -> None:
+    """One line in the run folder. A logging failure must not fail the search."""
+    if not path:
+        return
+    line = (
+        f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S},{os.getpid()},{instance_id},"
+        f"{algorithm},{event},{elapsed_s:.2f},{_peak_commit_mb()}\n"
+    )
+    try:
+        with open(path, "a", encoding="utf-8", newline="") as handle:
+            handle.write(line)
+    except OSError:
+        return
+
+
 def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
-    map_path, map_type, map_name, scen, algorithms, timeout_seconds = args
+    map_path, map_type, map_name, scen, algorithms, timeout_seconds, *extra = args
+    progress_path = extra[0] if extra else ""
+    scenario_t0 = time.perf_counter()
 
     is_3d = scen.get('is_3d', False)
     grid_map, dimensions = _get_worker_map(map_path, is_3d)
@@ -365,6 +423,14 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
 
     instance_id = scen['id']
 
+    def _prog(algorithm: str, event: str) -> None:
+        _append_progress(
+            progress_path, instance_id, algorithm, event,
+            time.perf_counter() - scenario_t0,
+        )
+
+    _prog("-", "scenario_start")
+
     if start_is_wall or goal_is_wall:
         results = []
         start_str = "_".join(map(str, start_pos))
@@ -377,19 +443,53 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
                 'Error_Note': "SKIPPED: Start or Goal is trapped inside a wall.",
                 'optimal_cost_expected': -1,
             })
+        _prog("-", "scenario_end")
         return results
 
     # Always use live 4-way A* — scen/CSV optimal_cost is often octile/diagonal (Moving AI).
+    _prog("AStar", "start")
     baseline_cost = _worker_baseline(
         grid_map, start_pos, goal_pos, dimensions, timeout_seconds
     )
+    _prog("AStar", "end")
 
     results = []
+    start_str = "_".join(map(str, start_pos))
+    goal_str = "_".join(map(str, goal_pos))
+
+    def _algo_row(algo, algo_name, elapsed_time, cost, status, error_note):
+        return {
+            'map_type': map_type,
+            'instance': instance_id,
+            'algorithm': algo_name,
+            'map': map_name,
+            'start': start_str,
+            'goal': goal_str,
+            'time': round(elapsed_time, 5),
+            'cost': cost,
+            'start_h': getattr(algo, 'start_h', 0),
+            'generated': getattr(algo, 'nodes_generated', 0),
+            'expanded': getattr(algo, 'nodes_expanded', 0),
+            'expanded_forward': getattr(algo, 'expanded_f', 0),
+            'expanded_backward': getattr(algo, 'expanded_b', 0),
+            'walls_added': len(getattr(algo, 'wall_list', [])),
+            'sensing': len(getattr(algo, 'sensing', [])),
+            'lazy_switch': getattr(algo, 'lazy_switch', 0),
+            'local_generated': getattr(algo, 'local_generated', 0),
+            'local_expanded': getattr(algo, 'local_expanded', 0),
+            'local_walls': getattr(algo, 'local_walls', 0),
+            'direction_flip_count': getattr(algo, 'direction_flip_count', 0),
+            'optimal_cost_expected': baseline_cost,
+            'status': status,
+            'Error_Note': error_note,
+        }
 
     for AlgoClass in algorithms:
+        _prog(AlgoClass.__name__, "start")
         start_time = time.perf_counter()
         algo = AlgoClass(grid_map, start_pos, goal_pos, dimensions=dimensions)
         algo.visualize = False
+        algo.deadline = start_time + timeout_seconds
 
         vs, vg = Node(start_pos), Node(goal_pos)
         generator = algo.search(vs, vg)
@@ -409,6 +509,16 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
         except StopIteration as e:
             if e.value:
                 final_state = e.value
+        except AlgorithmTimeout:
+            timeout_triggered = True
+        except Exception as e:
+            elapsed_time = time.perf_counter() - start_time
+            results.append(_algo_row(
+                algo, AlgoClass.__name__, elapsed_time, -1,
+                "ERROR", f"Unexpected Error: {e}",
+            ))
+            _prog(AlgoClass.__name__, "end")
+            continue
 
         elapsed_time = time.perf_counter() - start_time
         cost = final_state.get('cost', -1) if final_state else -1
@@ -447,32 +557,12 @@ def worker_process_scenario(args: tuple) -> List[Dict[str, Any]]:
             status = "SUBOPTIMAL_ERROR"
             error_note = f"ERROR: Expected true A* cost {baseline_cost}, found {cost}."
 
-        results.append({
-            'map_type': map_type,
-            'instance': instance_id,
-            'algorithm': AlgoClass.__name__,
-            'map': map_name,
-            'start': "_".join(map(str, start_pos)),
-            'goal': "_".join(map(str, goal_pos)),
-            'time': round(elapsed_time, 5),
-            'cost': cost,
-            'start_h': getattr(algo, 'start_h', 0),
-            'generated': getattr(algo, 'nodes_generated', 0),
-            'expanded': getattr(algo, 'nodes_expanded', 0),
-            'expanded_forward': getattr(algo, 'expanded_f', 0),
-            'expanded_backward': getattr(algo, 'expanded_b', 0),
-            'walls_added': len(getattr(algo, 'wall_list', [])),
-            'sensing': len(getattr(algo, 'sensing', [])),
-            'lazy_switch': getattr(algo, 'lazy_switch', 0),
-            'local_generated': getattr(algo, 'local_generated', 0),
-            'local_expanded': getattr(algo, 'local_expanded', 0),
-            'local_walls': getattr(algo, 'local_walls', 0),
-            'direction_flip_count': getattr(algo, 'direction_flip_count', 0),
-            'optimal_cost_expected': baseline_cost,
-            'status': status,
-            'Error_Note': error_note,
-        })
+        results.append(_algo_row(
+            algo, AlgoClass.__name__, elapsed_time, cost, status, error_note
+        ))
+        _prog(AlgoClass.__name__, "end")
 
+    _prog("-", "scenario_end")
     return results
 
 
@@ -758,6 +848,8 @@ class ResumableListBenchmarkRunner:
         for entry in entries:
             groups[entry['map_path']].append(entry)
 
+        progress_path = os.path.join(self.run_dir, "worker_progress.log")
+
         all_tasks: List[tuple] = []
         for map_path, group in groups.items():
             map_type = group[0]['map_type']
@@ -771,7 +863,8 @@ class ResumableListBenchmarkRunner:
                 if not pending_algos:
                     continue
                 all_tasks.append((
-                    e['map_path'], map_type, map_name, scen, pending_algos, self.timeout_seconds
+                    e['map_path'], map_type, map_name, scen, pending_algos,
+                    self.timeout_seconds, progress_path,
                 ))
 
         self._total_tasks = len(all_tasks)
@@ -788,6 +881,8 @@ class ResumableListBenchmarkRunner:
             self.generate_summary()
             return
 
+        _ensure_progress_log(progress_path)
+
         for map_path, group in groups.items():
             map_type = group[0]['map_type']
             map_name = group[0]['map_name']
@@ -799,55 +894,128 @@ class ResumableListBenchmarkRunner:
 
             with ProcessPool(max_workers=self.num_cores) as pool:
                 futures = {}
+                scheduled_at: Dict[Any, float] = {}
                 for task in map_tasks:
                     future = pool.schedule(
                         worker_process_scenario, args=[task], timeout=self.timeout_seconds + 2
                     )
                     futures[future] = task
+                    scheduled_at[future] = time.perf_counter()
 
-                for future in as_completed(futures):
-                    task = futures[future]
-                    scen_info = task[3]
-                    instance_id = scen_info['id']
-                    pending_algos = task[4]
-
-                    try:
-                        scenario_results = future.result()
-                        print(f"  [Scen {instance_id:>4} Done]  ", end="")
-
-                        for data in scenario_results:
-                            self._log_to_csv(data)
-                            self.results[data['map_type']][f"{data['map']}_{data['instance']}"][
-                                data['algorithm']
-                            ] = data
-                            algo_str = f"{data['algorithm']}: {data['status']}"
-                            print(f"{algo_str:<25} ({data['time']:>5.2f}s) | ", end="")
-                        self._completed_tasks += 1
-                        print(self._format_eta())
-
-                    except TimeoutError:
+                logged_lost: Set[Any] = set()
+                pending = set(futures)
+                while pending:
+                    done, pending = wait(pending, timeout=600, return_when=FIRST_COMPLETED)
+                    now = time.perf_counter()
+                    if not done:
+                        parts = [
+                            f"{futures[fut][3]['id']}:{now - scheduled_at[fut]:.0f}s"
+                            for fut in sorted(pending, key=lambda item: futures[item][3]['id'])
+                        ]
                         print(
-                            f"  [Scen {instance_id:>4} Failed] HARD TIMEOUT "
-                            f"(OS killed at {self.timeout_seconds}s)"
+                            f"  [heartbeat] pending {len(pending)}: {', '.join(parts)}",
+                            flush=True,
                         )
-                        scen = task[3]
-                        self._log_failure_rows(
-                            map_type, map_name, instance_id, scen, pending_algos,
-                            "TIMEOUT", "SKIPPED: Hard OS Timeout",
-                            elapsed_time=float(self.timeout_seconds),
-                        )
-                        self._completed_tasks += 1
-                        print(f"  {self._format_eta()}")
+                        for fut in list(pending):
+                            n_algos = len(futures[fut][4])
+                            limit = self.timeout_seconds * (n_algos + 1) + 600
+                            elapsed = now - scheduled_at[fut]
+                            if elapsed <= limit:
+                                continue
+                            fut.cancel()
+                            logged_lost.add(fut)
+                            pending.discard(fut)
+                            task = futures[fut]
+                            scen = task[3]
+                            instance_id = scen['id']
+                            note = (
+                                f"ERROR: worker lost (no result, no expiration) "
+                                f"since_scheduled={elapsed:.0f}s"
+                            )
+                            print(f"  [Scen {instance_id:>4} Failed] {note}")
+                            self._log_failure_rows(
+                                map_type, map_name, instance_id, scen, task[4],
+                                "ERROR", note, elapsed_time=round(elapsed, 2),
+                            )
+                            self._completed_tasks += 1
+                            print(f"  {self._format_eta()}")
+                        continue
 
-                    except Exception as e:
-                        print(f"  [Scen {instance_id:>4} Failed] Unexpected Error: {e}")
-                        scen = task[3]
-                        self._log_failure_rows(
-                            map_type, map_name, instance_id, scen, pending_algos,
-                            "ERROR", f"Unexpected Error: {e}",
-                        )
-                        self._completed_tasks += 1
-                        print(f"  {self._format_eta()}")
+                    for future in done:
+                        if future in logged_lost:
+                            continue
+                        task = futures[future]
+                        scen_info = task[3]
+                        instance_id = scen_info['id']
+                        pending_algos = task[4]
+
+                        try:
+                            scenario_results = future.result()
+                            print(f"  [Scen {instance_id:>4} Done]  ", end="")
+
+                            for data in scenario_results:
+                                self._log_to_csv(data)
+                                self.results[data['map_type']][f"{data['map']}_{data['instance']}"][
+                                    data['algorithm']
+                                ] = data
+                                algo_str = f"{data['algorithm']}: {data['status']}"
+                                print(f"{algo_str:<25} ({data['time']:>5.2f}s) | ", end="")
+                            self._completed_tasks += 1
+                            print(self._format_eta())
+
+                        except TimeoutError:
+                            print(
+                                f"  [Scen {instance_id:>4} Failed] HARD TIMEOUT "
+                                f"(OS killed at {self.timeout_seconds}s)"
+                            )
+                            self._log_failure_rows(
+                                map_type, map_name, instance_id, scen_info, pending_algos,
+                                "TIMEOUT", "SKIPPED: Hard OS Timeout",
+                                elapsed_time=float(self.timeout_seconds),
+                            )
+                            self._completed_tasks += 1
+                            print(f"  {self._format_eta()}")
+
+                        except ProcessExpired as e:
+                            elapsed = time.perf_counter() - scheduled_at[future]
+                            code = int(e.exitcode or 0)
+                            note = (
+                                f"WORKER DIED: exitcode={code} (0x{code & 0xFFFFFFFF:08X}) "
+                                f"pid={e.pid} at={datetime.datetime.now():%Y-%m-%d %H:%M:%S} "
+                                f"since_scheduled={elapsed:.0f}s"
+                            )
+                            print(f"  [Scen {instance_id:>4} Failed] {note}")
+                            self._log_failure_rows(
+                                map_type, map_name, instance_id, scen_info, pending_algos,
+                                "ERROR", note, elapsed_time=round(elapsed, 2),
+                            )
+                            self._completed_tasks += 1
+                            print(f"  {self._format_eta()}")
+
+                        except CancelledError:
+                            if future in logged_lost:
+                                continue
+                            elapsed = time.perf_counter() - scheduled_at[future]
+                            note = (
+                                f"ERROR: worker lost (no result, no expiration) "
+                                f"since_scheduled={elapsed:.0f}s"
+                            )
+                            print(f"  [Scen {instance_id:>4} Failed] {note}")
+                            self._log_failure_rows(
+                                map_type, map_name, instance_id, scen_info, pending_algos,
+                                "ERROR", note, elapsed_time=round(elapsed, 2),
+                            )
+                            self._completed_tasks += 1
+                            print(f"  {self._format_eta()}")
+
+                        except Exception as e:
+                            print(f"  [Scen {instance_id:>4} Failed] Unexpected Error: {e}")
+                            self._log_failure_rows(
+                                map_type, map_name, instance_id, scen_info, pending_algos,
+                                "ERROR", f"Unexpected Error: {e}",
+                            )
+                            self._completed_tasks += 1
+                            print(f"  {self._format_eta()}")
 
         self.generate_summary()
 

@@ -118,12 +118,17 @@ class BidirectionalSearchAlgorithm(SearchAlgorithm):
     def assert_no_closed_reopen(self, curr_closed: dict, neighbor: Node, direction: int) -> bool:
         """
         If neighbor is in curr_closed with same/worse g -> return True (caller should skip).
-        If neighbor would strictly improve closed g -> raise.
+        If neighbor is a known sensed wall -> return True (LE closed it with a junk g).
+        If neighbor would strictly improve closed g on a free cell -> raise.
         If not in closed -> return False.
         """
         existing = curr_closed.get(neighbor.position)
         if existing is None:
             return False
+        # LE stores sensed walls in closed with a junk g (never expanded).
+        # A later shorter route to the same obstacle is not a real reopen.
+        if neighbor.position in self.wall_list:
+            return True
         if neighbor.g < existing.g:
             dir_name = "Forward" if direction == 0 else "Backward"
             raise Exception(

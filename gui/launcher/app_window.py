@@ -140,6 +140,7 @@ class AppWindow:
                 req.algorithm_class,
                 watch_enabled=req.watch_enabled,
                 verify_admissibility=req.verify_admissibility,
+                timeout_seconds=req.timeout_seconds,
             )
             self.goto("run_done")
         except Exception as exc:

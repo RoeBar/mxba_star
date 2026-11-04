@@ -1,4 +1,6 @@
 import time
+
+from algorithms.SearchAlgorithm import AlgorithmTimeout
 from core.csv_logger import CSVLogger
 
 class FastRunner:
@@ -21,6 +23,7 @@ class FastRunner:
 
         # Execute with High-Res Timer
         start_time = time.perf_counter()
+        algo.deadline = start_time + self.timeout
 
         generator = algo.search(vs, vg)
         final_state = None
@@ -43,6 +46,9 @@ class FastRunner:
             # Generator finished (either no path found, or algo returns instead of yields)
             if e.value:  # If algorithm returns the state at the end
                 final_state = e.value
+        except AlgorithmTimeout:
+            print(" [TIMEOUT]")
+            final_state = {'cost': 'TIMEOUT', 'path': []}
 
         end_time = time.perf_counter()
         elapsed_time = end_time - start_time

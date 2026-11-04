@@ -84,7 +84,9 @@ class LowLevelMxbaStar_TD(AStar):
         vs.md = self.base_h_func_min_max(vs.position, vg.position)
         vs.h = vs.md[0]
         self.add_to_open(vs)
+        self.check_deadline(force=True)
         while not self.open_list.is_empty():
+            self.check_deadline()
             vn: Node = self.open_list.pop()
 
             if vn is None:

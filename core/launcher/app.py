@@ -23,6 +23,7 @@ class LaunchRequest:
     mode: str = MODE_FAST
     watch_enabled: bool = False
     verify_admissibility: bool = False
+    timeout_seconds: int = 600
 
 
 def run_launcher(library_path: Optional[str] = None) -> None:

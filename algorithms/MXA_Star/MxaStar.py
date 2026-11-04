@@ -92,4 +92,6 @@ class MxaStar(AStar):
 
     def get_low_level(self):
         obstacles = set(self.closed_list.keys()) | self.wall_list
-        return LowLevelSearch(self.grid, obstacles, self.open_list, self.dimensions)
+        return self.with_deadline(
+            LowLevelSearch(self.grid, obstacles, self.open_list, self.dimensions)
+        )

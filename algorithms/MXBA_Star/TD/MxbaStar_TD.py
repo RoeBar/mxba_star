@@ -20,7 +20,11 @@ class MxbaStar_TD(MxbaStar):
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list
-        return LowLevelMxbaStar_TD(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
+        return self.with_deadline(
+            LowLevelMxbaStar_TD(
+                self.grid, obstacles, curr_open, opp_open, opp_closed, self.dimensions
+            )
+        )
 
     def calc_h(self, v1: Node,v2: Node) -> Tuple[float, Optional[float]]:
 

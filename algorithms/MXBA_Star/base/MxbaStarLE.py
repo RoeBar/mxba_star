@@ -140,12 +140,11 @@ class MxbaStarLE(MxbaStar):
                 b_min_f = self.open_b.peek().f
                 self.LB = max(f_min_f, b_min_f)
 
-            # Yield AFTER full expansion: pop + all neighbors visible in one step
-            if self.visualize:
-                yield {
-                    'current_node': vn,
-                    'path': None
-                }
+            # Heartbeat yield AFTER full expansion (headless runners check timeout here).
+            yield {
+                'current_node': vn,
+                'path': None
+            }
 
         # 7. Search Complete - Format Output
         if self.UP < math.inf:

@@ -192,7 +192,11 @@ class MxbaStar(BidirectionalSearchAlgorithm):
     def get_low_level(self):
         curr_open, curr_closed, opp_open, opp_closed = self.get_lists(self.direction)
         obstacles = set(curr_closed.keys()) | self.wall_list
-        return LowLevelMxbaStar(self.grid, obstacles, curr_open, opp_open, opp_closed , self.dimensions)
+        return self.with_deadline(
+            LowLevelMxbaStar(
+                self.grid, obstacles, curr_open, opp_open, opp_closed, self.dimensions
+            )
+        )
 
     def _watch_calc_context(self, v1: Node, source: str, oracle=None, oracle_result=None) -> None:
         """Stash calc_h context for the watched cell (no-op when not watching)."""

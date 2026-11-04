@@ -78,6 +78,23 @@ def parse_cost(text: str) -> Tuple[Optional[float], Optional[str]]:
         return None, f"Not a number: {raw}"
 
 
+def parse_coord(text: str, dims: int) -> Tuple[Optional[Tuple[int, ...]], Optional[str]]:
+    """Parse a start/goal filter. Empty or incomplete input is not a constraint."""
+    raw = text.strip()
+    if not raw:
+        return None, None
+    parts = raw.replace(",", " ").split()
+    if len(parts) < dims:
+        return None, None
+    if len(parts) > dims:
+        expected = "row, col" if dims == 2 else "x, y, z"
+        return None, f"Need {dims} integers ({expected})"
+    try:
+        return tuple(int(p) for p in parts), None
+    except ValueError:
+        return None, "Coordinates must be integers"
+
+
 class HomeScreen:
     def __init__(self, win) -> None:
         self.win = win
@@ -471,6 +488,8 @@ class PickScenScreen:
         self.list_view: Optional[ListView] = None
         self.min_input: Optional[TextInput] = None
         self.max_input: Optional[TextInput] = None
+        self.start_input: Optional[TextInput] = None
+        self.goal_input: Optional[TextInput] = None
         self.back: Optional[Button] = None
         self.cont: Optional[Button] = None
         self.start: Optional[Tuple] = None
@@ -479,15 +498,32 @@ class PickScenScreen:
         self.status = ""
         self.status_kind = "info"
 
+    def _coord_dims(self) -> int:
+        info = self.win.session.map_info
+        return 3 if info and info.is_3d else 2
+
+    def _filter_inputs(self) -> List[TextInput]:
+        fields = [self.min_input, self.max_input, self.start_input, self.goal_input]
+        return [field for field in fields if field is not None]
+
     def enter(self) -> None:
         w, h = self.win.width, self.win.height
         info = self.win.session.map_info
         panel = 420
         self.preview = MapPreview(pygame.Rect(T.SPACE, 72, w - panel - T.SPACE * 2, h - 140))
         x0 = w - panel
+        coord_ph = "x, y, z" if info and info.is_3d else "row, col"
+        label_w = 48
+        field_w = panel - T.SPACE - label_w
         self.min_input = TextInput(pygame.Rect(x0 + 40, 72, 80, T.INPUT_HEIGHT), placeholder="min")
         self.max_input = TextInput(pygame.Rect(x0 + 170, 72, 80, T.INPUT_HEIGHT), placeholder="max")
-        self.list_view = ListView(pygame.Rect(x0, 112, panel - T.SPACE, h - 180))
+        self.start_input = TextInput(
+            pygame.Rect(x0 + label_w, 108, field_w, T.INPUT_HEIGHT), placeholder=coord_ph,
+        )
+        self.goal_input = TextInput(
+            pygame.Rect(x0 + label_w, 144, field_w, T.INPUT_HEIGHT), placeholder=coord_ph,
+        )
+        self.list_view = ListView(pygame.Rect(x0, 180, panel - T.SPACE, h - 248))
         self.back = Button(pygame.Rect(T.SPACE, h - 52, 120, T.BUTTON_HEIGHT), "Back", "Esc")
         self.cont = Button(pygame.Rect(w - 160, h - 52, 144, T.BUTTON_HEIGHT), "Continue", "Enter", "primary")
         self.place_mode = None
@@ -508,12 +544,19 @@ class PickScenScreen:
     def _apply_filter(self) -> None:
         min_c, err_a = parse_cost(self.min_input.value)
         max_c, err_b = parse_cost(self.max_input.value)
-        if err_a or err_b:
-            self.status, self.status_kind = err_a or err_b, "error"
+        dims = self._coord_dims()
+        start_f, err_c = parse_coord(self.start_input.value, dims)
+        goal_f, err_d = parse_coord(self.goal_input.value, dims)
+        err = err_a or err_b or err_c or err_d
+        if err:
+            self.status, self.status_kind = err, "error"
             return
         self.filtered = [
             e for e in self.entries
-            if (min_c is None or e.optimal_cost >= min_c) and (max_c is None or e.optimal_cost <= max_c)
+            if (min_c is None or e.optimal_cost >= min_c)
+            and (max_c is None or e.optimal_cost <= max_c)
+            and (start_f is None or e.start == start_f)
+            and (goal_f is None or e.goal == goal_f)
         ]
         self.list_view.set_items([e.label() for e in self.filtered])
 
@@ -543,10 +586,14 @@ class PickScenScreen:
                     self._update_preview()
             return None
 
-        if self.min_input.handle_event(event) or self.max_input.handle_event(event):
+        changed = False
+        for field in self._filter_inputs():
+            if field.handle_event(event):
+                changed = True
+        if changed:
             self._apply_filter()
 
-        typing = self.min_input.focused or self.max_input.focused
+        typing = any(field.focused for field in self._filter_inputs())
         if typing and event.type == pygame.KEYDOWN and event.key in (pygame.K_RETURN, pygame.K_KP_ENTER):
             self._apply_filter()
             return None
@@ -605,8 +652,12 @@ class PickScenScreen:
         x0 = self.win.width - 420
         surface.blit(fonts["small"].render("Min", True, T.MUTED), (x0, 78))
         surface.blit(fonts["small"].render("Max", True, T.MUTED), (x0 + 130, 78))
+        surface.blit(fonts["small"].render("Start", True, T.MUTED), (x0, 114))
+        surface.blit(fonts["small"].render("Goal", True, T.MUTED), (x0, 150))
         self.min_input.draw(surface, fonts["small"])
         self.max_input.draw(surface, fonts["small"])
+        self.start_input.draw(surface, fonts["small"])
+        self.goal_input.draw(surface, fonts["small"])
         self.list_view.draw(surface, fonts["small"])
         draw_counter(
             surface,
@@ -630,6 +681,7 @@ class RunSetupScreen:
         self.watch_box: Optional[Checkbox] = None
         self.admis_box: Optional[Checkbox] = None
         self.name_input: Optional[TextInput] = None
+        self.timeout_input: Optional[TextInput] = None
         self.buttons: List[Button] = []
         self.status = ""
         self.status_kind = "info"
@@ -654,6 +706,10 @@ class RunSetupScreen:
             value=scen.name if scen else "",
             placeholder="name to save",
         )
+        self.timeout_input = TextInput(
+            pygame.Rect(320, 362, 120, T.INPUT_HEIGHT),
+            value="600",
+        )
         viz_disabled = bool(scen and scen.is_3d)
         self.buttons = [
             Button(pygame.Rect(T.SPACE, h - 52, 120, T.BUTTON_HEIGHT), "Back", "Esc"),
@@ -672,11 +728,12 @@ class RunSetupScreen:
         self.status_kind = "info"
 
     def handle_event(self, event: pygame.event.Event) -> Optional[str]:
-        typing = self.name_input.focused
+        typing = self.name_input.focused or self.timeout_input.focused
         self.algo_list.handle_event(event)
         self.watch_box.handle_event(event)
         self.admis_box.handle_event(event)
         self.name_input.handle_event(event)
+        self.timeout_input.handle_event(event)
 
         if typing and event.type == pygame.KEYDOWN:
             return None
@@ -717,6 +774,16 @@ class RunSetupScreen:
         scen.algorithm = name
         if self.name_input.value.strip():
             scen.name = self.name_input.value.strip()
+        timeout_seconds = 600
+        if mode == MODE_FAST:
+            try:
+                timeout_seconds = int(self.timeout_input.value.strip())
+            except ValueError:
+                self.status, self.status_kind = "Timeout must be a number", "error"
+                return None
+            if timeout_seconds < 1:
+                self.status, self.status_kind = "Timeout must be >= 1", "error"
+                return None
         self.win.session.request = LaunchRequest(
             scenario=scen,
             algorithm_class=cls,
@@ -724,6 +791,7 @@ class RunSetupScreen:
             mode=mode,
             watch_enabled=self.watch_box.checked,
             verify_admissibility=self.admis_box.checked,
+            timeout_seconds=timeout_seconds,
         )
         return "run_viz" if mode == MODE_VISUALIZE else "run_fast"
 
@@ -752,6 +820,8 @@ class RunSetupScreen:
             surface.blit(fonts["small"].render("Save as", True, T.MUTED), (320, 284))
             self.name_input.draw(surface, fonts["small"])
             self.buttons[3].draw(surface, fonts["small"])
+        surface.blit(fonts["small"].render("Timeout (seconds)", True, T.MUTED), (320, 344))
+        self.timeout_input.draw(surface, fonts["small"])
         self.buttons[1].draw(surface, fonts["body"])
         self.buttons[2].draw(surface, fonts["body"])
         if self.buttons[1].disabled:
