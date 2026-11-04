@@ -4,6 +4,7 @@ from algorithms.AStar import AStar
 from algorithms.MXA_Star.MxaStar import MxaStar
 from algorithms.MXA_Star.MxaStarLE import MxaStarLE
 from algorithms.MxaOE.MxaOE import MxaOE
+from algorithms.MxaOE.MxaOE_NoLE import MxaOE_NoLE
 from algorithms.MXBA_Star.base.MxbaStar import MxbaStar
 from algorithms.MXBA_Star.base.MxbaStarLE import MxbaStarLE
 from algorithms.MXBA_Star.base.MxbaStar_MultiEval import MxbaStar_MultiEval
@@ -28,6 +29,7 @@ ALGORITHM_REGISTRY: List[Tuple[str, Type]] = [
     ("MxaStar", MxaStar),
     ("MxaStarLE", MxaStarLE),
     ("MxaOE", MxaOE),
+    ("MxaOE_NoLE", MxaOE_NoLE),
     ("MxbaStar", MxbaStar),
     ("MxbaStarLE", MxbaStarLE),
     ("MxbaStar_MultiEval", MxbaStar_MultiEval),
