@@ -908,14 +908,6 @@ class ResumableListBenchmarkRunner:
                     done, pending = wait(pending, timeout=600, return_when=FIRST_COMPLETED)
                     now = time.perf_counter()
                     if not done:
-                        parts = [
-                            f"{futures[fut][3]['id']}:{now - scheduled_at[fut]:.0f}s"
-                            for fut in sorted(pending, key=lambda item: futures[item][3]['id'])
-                        ]
-                        print(
-                            f"  [heartbeat] pending {len(pending)}: {', '.join(parts)}",
-                            flush=True,
-                        )
                         for fut in list(pending):
                             n_algos = len(futures[fut][4])
                             limit = self.timeout_seconds * (n_algos + 1) + 600

@@ -25,22 +25,21 @@ class LowLevelMxbaStar(AStar):
         self.open_blocked: Set[Tuple[int, ...]] = set()
 
     def is_wall(self, vn: Node) -> bool:
-        if vn.position in self.known_obstacles:
-            return True
+        # Walls = revealed obstacles + same-side Closed (passed in as known_obstacles).
+        # High-level Open nodes are NOT walls: the MXA*-style open-as-wall rule below
+        # makes h depend on g(v) and can make h drop when g(v) improves (pitfall 2).
+        return vn.position in self.known_obstacles
 
-        if self.high_level_open_list.is_empty():
-            return False
-
-        current_hl_node = self.high_level_open_list.get(vn.position)
-        if current_hl_node is None:
-            return False
-
-        # Keep low-level from exploring states not improving current high-level g.
-        if vn.g + self.start_g >= current_hl_node.g:
-            self.open_blocked.add(vn.position)
-            return True
-        return False
-        # return vn.position in self.known_obstacles
+        # Disabled open-as-wall rule (kept for reference):
+        # if self.high_level_open_list.is_empty():
+        #     return False
+        # current_hl_node = self.high_level_open_list.get(vn.position)
+        # if current_hl_node is None:
+        #     return False
+        # if vn.g + self.start_g >= current_hl_node.g:
+        #     self.open_blocked.add(vn.position)
+        #     return True
+        # return False
 
     def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, ...]]]:
         self.init_stats()
