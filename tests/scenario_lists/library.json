@@ -588,6 +588,24 @@
         9
       ],
       "note": "Pitfall 2 (open-as-wall). Optimal 27. Watch (3,9), critical open node (4,9). With the rule ON: g 7->5, h inf->18. Rule is disabled in LowLevelMxbaStar.is_wall."
+    },
+    {
+      "name": "reopen LE 6x8 (old is_wall)",
+      "map_file": "maps/custom/custom_map/reopen_le_6x8.map",
+      "start": [
+        1,
+        0
+      ],
+      "goal": [
+        5,
+        0
+      ],
+      "algorithm": "MxbaStarLE",
+      "watch_node": [
+        1,
+        4
+      ],
+      "note": "Smallest reopen repro. With the OLD open-as-wall is_wall: Forward reopens (1,4), closed g=6, new g=4. Current code returns optimal 20."
     }
   ]
 }
