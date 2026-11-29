@@ -1,0 +1,11 @@
+map=maps/custom/custom_map/pitfall2_hdrop_inf.map
+size=15x14 free=142
+start=2_11
+goal=13_1
+optimal=27
+v=3_9
+u=4_9
+g1=7 h1=inf
+g2=5 h2=18.0
+direction=forward (open-as-wall uses Open_F)
+note=Pitfall 2 example (open-as-wall rule ON). Coordinates are row_col. Same search state for g1 and g2; only g(v) differs.
