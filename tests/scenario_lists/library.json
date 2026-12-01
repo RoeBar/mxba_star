@@ -552,6 +552,60 @@
       "algorithm": "MxaOE",
       "watch_node": null,
       "note": ""
+    },
+    {
+      "name": "pitfall2 h-drop small (frames 1-4)",
+      "map_file": "maps/custom/custom_map/pitfall2_hdrop_small.map",
+      "start": [
+        1,
+        7
+      ],
+      "goal": [
+        9,
+        5
+      ],
+      "algorithm": "MxbaStar_MultiEval",
+      "watch_node": [
+        3,
+        7
+      ],
+      "note": "Pitfall 2 (open-as-wall). Optimal 12. Watch (3,7), critical open node (4,7). With the rule ON: g 4->2, h 10->8. Rule is disabled in LowLevelMxbaStar.is_wall."
+    },
+    {
+      "name": "pitfall2 h-drop inf (frame 5)",
+      "map_file": "maps/custom/custom_map/pitfall2_hdrop_inf.map",
+      "start": [
+        2,
+        11
+      ],
+      "goal": [
+        13,
+        1
+      ],
+      "algorithm": "MxbaStar_MultiEval",
+      "watch_node": [
+        3,
+        9
+      ],
+      "note": "Pitfall 2 (open-as-wall). Optimal 27. Watch (3,9), critical open node (4,9). With the rule ON: g 7->5, h inf->18. Rule is disabled in LowLevelMxbaStar.is_wall."
+    },
+    {
+      "name": "reopen LE 6x8 (old is_wall)",
+      "map_file": "maps/custom/custom_map/reopen_le_6x8.map",
+      "start": [
+        1,
+        0
+      ],
+      "goal": [
+        5,
+        0
+      ],
+      "algorithm": "MxbaStarLE",
+      "watch_node": [
+        1,
+        4
+      ],
+      "note": "Smallest reopen repro. With the OLD open-as-wall is_wall: Forward reopens (1,4), closed g=6, new g=4. Current code returns optimal 20."
     }
   ]
 }

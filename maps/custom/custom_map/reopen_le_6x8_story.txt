@@ -1,0 +1,11 @@
+map=maps/custom/custom_map/reopen_le_6x8.map
+size=8x6 free=26
+start=1_0
+goal=5_0
+optimal=20
+algorithm=MxbaStarLE (non-MultiEval) with the OLD open-as-wall is_wall (commit before 577dca6)
+error=ALGORITHM ERROR: Forward would reopen closed node (1, 4): closed g=6, new g=4
+watch=1_4
+old_rule: F closes (1,4) through the detour (2,4) with g=6 h=12 f=18, before (1,3) g=3 h=17 f=20; expanding (1,3) then finds (1,4) with g=4 -> reopen
+current_code: (1,2) h=16, (1,3) h=17, (1,4) h=16; (1,4) is closed once with g=4, returns 20
+coordinates are row_col
