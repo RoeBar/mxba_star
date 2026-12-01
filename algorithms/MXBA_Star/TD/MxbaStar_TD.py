@@ -37,11 +37,12 @@ class MxbaStar_TD(MxbaStar):
         else:
             target_pos, cache = self.start_pos, self.cache_b
 
-        if v1.position in cache and \
-                cache[v1.position][0] == len(self.wall_list) and \
-                cache[v1.position][1] > 0 and \
-                cache[v1.position][1] != math.inf:
-            return cache[v1.position][1], None
+        # Cache lookup disabled: always run the oracle (the store below is kept for _is_pruned_h).
+        # if v1.position in cache and \
+        #         cache[v1.position][0] == len(self.wall_list) and \
+        #         cache[v1.position][1] > 0 and \
+        #         cache[v1.position][1] != math.inf:
+        #     return cache[v1.position][1], None
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         next_best_node = curr_open.peek()

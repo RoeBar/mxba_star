@@ -1,5 +1,5 @@
 import math
-from typing import Generator, Dict, Tuple, List, Optional
+from typing import Generator, Dict, Tuple, List, Optional, Set
 from algorithms.BidirectionalSearchAlgorithm import BidirectionalSearchAlgorithm
 from algorithms.AStar import AStar
 from core.data_structures.Node import Node
@@ -46,6 +46,9 @@ class LowLevelMxbaStar_TD(AStar):
         self.opp_open = opp_open
         self.opp_closed = opp_closed
         self.visualize = False
+        self.start_g = 0
+        # Open-list cells blocked by the g-domination rule (not real obstacles).
+        self.open_blocked: Set[Tuple[int, ...]] = set()
 
     def get_neighbors(self, vn: Node) -> List[Node]:
         """
@@ -61,21 +64,24 @@ class LowLevelMxbaStar_TD(AStar):
         return wrapped
 
     def is_wall(self, vn: Node) -> bool:
-        # Walls = revealed obstacles + same-side Closed (passed in as known_obstacles).
-        # High-level Open nodes are NOT walls: the MXA*-style open-as-wall rule below
-        # makes h depend on g(v) and can make h drop when g(v) improves (pitfall 2).
-        return vn.position in self.known_obstacles
-
-        # Disabled open-as-wall rule (kept for reference):
-        # if self.high_level_open_list.is_empty():
-        #     return False
-        # current_hl_node = self.high_level_open_list.get(vn.position)
-        # if current_hl_node is None:
-        #     return False
-        # return vn.g + self.start_g >= current_hl_node.g
+        # Walls = revealed obstacles + same-side Closed (passed in as known_obstacles)
+        # + high-level Open nodes that this path cannot reach more cheaply
+        # (MXA*-style open-as-wall rule).
+        if vn.position in self.known_obstacles:
+            return True
+        if self.high_level_open_list.is_empty():
+            return False
+        current_hl_node = self.high_level_open_list.get(vn.position)
+        if current_hl_node is None:
+            return False
+        if vn.g + self.start_g >= current_hl_node.g:
+            self.open_blocked.add(vn.position)
+            return True
+        return False
 
     def search(self, vs: Node, vg: Node, start_g: int = 0, min_f=math.inf) -> Tuple[float, List[Tuple[int, ...]], Optional[float]]:
         self.init_stats()
+        self.open_blocked = set()
         vs = OracleNode(vs.position)
         vg = Node(vg.position)
         vs.g = 0

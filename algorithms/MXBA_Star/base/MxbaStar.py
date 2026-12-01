@@ -233,12 +233,12 @@ class MxbaStar(BidirectionalSearchAlgorithm):
         else:
             target_pos, cache = self.start_pos, self.cache_b
 
-        if v1.position in cache and \
-                cache[v1.position][0] == len(self.wall_list) and \
-                cache[v1.position][1] > 0 and \
-                cache[v1.position][1] != math.inf:
-            self._watch_calc_context(v1, source="cache")
-            return cache[v1.position][1]
+        # if v1.position in cache and \
+        #         cache[v1.position][0] == len(self.wall_list) and \
+        #         cache[v1.position][1] > 0 and \
+        #         cache[v1.position][1] != math.inf:
+        #     self._watch_calc_context(v1, source="cache")
+        #     return cache[v1.position][1]
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         next_best_node = curr_open.peek()

@@ -18,7 +18,8 @@ class MxbaDIG(MxbaStar):
             else:
                 target_pos, cache = self.start_pos, self.cache_b
 
-            if v1.position in cache and \
+            # Cache lookup disabled via `False and`: always run the oracle (the store is kept for _is_pruned_h).
+            if False and v1.position in cache and \
                     cache[v1.position][0] == len(self.wall_list) and \
                     cache[v1.position][1] > 0 and \
                     cache[v1.position][1] != math.inf:
