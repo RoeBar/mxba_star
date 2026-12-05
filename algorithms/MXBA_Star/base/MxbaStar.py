@@ -19,7 +19,9 @@ class MxbaStar(BidirectionalSearchAlgorithm):
         self.last_iteration_f = 0    # like in MXA* used to check (if, need to call calc_h)
         self.last_iteration_b = 0
 
-        self.cache_f = {}       # like MXA* Value = (h_value, wall_count)
+        # calc_h cache per direction: position -> (wall_count, g, path_len).
+        # See _cache_lookup for when an entry may be reused.
+        self.cache_f = {}
         self.cache_b = {}
 
         self.latest_oracle_path = []
@@ -107,8 +109,30 @@ class MxbaStar(BidirectionalSearchAlgorithm):
         entry = cache.get(node.position)
         if entry is None:
             return False
-        wall_count, path_len = entry
+        wall_count, _, path_len = entry
         return wall_count == len(self.wall_list) and path_len < 0
+
+    def _cache_lookup(self, cache: dict, v1: Node):
+        """
+        Return the cached h for v1, or None if the oracle must run again.
+
+        An entry is reused only if no new wall was found and v1.g is not
+        smaller than the g it was computed with. With open-as-wall, a smaller
+        g can lower h, so the old value could be too high.
+        """
+        entry = cache.get(v1.position)
+        if entry is None:
+            return None
+        wall_count, g_at_store, path_len = entry
+        if wall_count != len(self.wall_list) or v1.g < g_at_store:
+            return None
+        if path_len <= 0 or path_len == math.inf:
+            return None
+        return path_len
+
+    def _cache_store(self, cache: dict, v1: Node, path_len) -> None:
+        """Store the raw oracle result (negative when pruned) with the g it was computed for."""
+        cache[v1.position] = (len(self.wall_list), v1.g, path_len)
 
     def _bump_lazy_iteration(self) -> None:
         if self.direction == 0:
@@ -233,12 +257,10 @@ class MxbaStar(BidirectionalSearchAlgorithm):
         else:
             target_pos, cache = self.start_pos, self.cache_b
 
-        if v1.position in cache and \
-                cache[v1.position][0] == len(self.wall_list) and \
-                cache[v1.position][1] > 0 and \
-                cache[v1.position][1] != math.inf:
+        cached_h = self._cache_lookup(cache, v1)
+        if cached_h is not None:
             self._watch_calc_context(v1, source="cache")
-            return cache[v1.position][1]
+            return cached_h
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         next_best_node = curr_open.peek()
@@ -256,8 +278,7 @@ class MxbaStar(BidirectionalSearchAlgorithm):
         self.local_expanded += oracle.nodes_expanded
         self.local_walls += len(oracle.wall_list)
 
-        # # Cache the result
-        cache[v1.position] = (len(self.wall_list), path_len)
+        self._cache_store(cache, v1, path_len)
         # Oracle may return [] when pruned (min_f) or unreachable; do not wipe a
         # drawable ghost from an earlier calc_h in the same expand_d neighbor loop.
         if len(path) >= 2:

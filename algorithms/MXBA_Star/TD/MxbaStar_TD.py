@@ -37,12 +37,9 @@ class MxbaStar_TD(MxbaStar):
         else:
             target_pos, cache = self.start_pos, self.cache_b
 
-        # Cache lookup
-        if v1.position in cache and \
-                cache[v1.position][0] == len(self.wall_list) and \
-                cache[v1.position][1] > 0 and \
-                cache[v1.position][1] != math.inf:
-            return cache[v1.position][1], None
+        cached_h = self._cache_lookup(cache, v1)
+        if cached_h is not None:
+            return cached_h, None
 
         curr_open, _, _, _ = self.get_lists(self.direction)
         next_best_node = curr_open.peek()
@@ -58,8 +55,7 @@ class MxbaStar_TD(MxbaStar):
         self.local_expanded += oracle.nodes_expanded
         self.local_walls += len(oracle.wall_list)
 
-        # # Cache the result
-        cache[v1.position] = (len(self.wall_list), path_len)
+        self._cache_store(cache, v1, path_len)
         # Oracle may return [] when pruned (min_f) or unreachable; do not wipe a
         # drawable ghost from an earlier calc_h in the same expand_d neighbor loop.
         if len(path) >= 2:

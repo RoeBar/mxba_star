@@ -19,11 +19,10 @@ class MxbaDIG(MxbaStar):
                 target_pos, cache = self.start_pos, self.cache_b
 
             # Cache lookup disabled via `False and`: always run the oracle (the store is kept for _is_pruned_h).
-            if False and v1.position in cache and \
-                    cache[v1.position][0] == len(self.wall_list) and \
-                    cache[v1.position][1] > 0 and \
-                    cache[v1.position][1] != math.inf:
-                h_val = cache[v1.position][1]
+            # Remove `False and` to enable it.
+            cached_h = self._cache_lookup(cache, v1)
+            if False and cached_h is not None:
+                h_val = cached_h
             else:
                 curr_open, _, _, _ = self.get_lists(self.direction)
                 next_best_node = curr_open.peek()
@@ -37,7 +36,7 @@ class MxbaDIG(MxbaStar):
                 self.local_expanded += oracle.nodes_expanded
                 self.local_walls += len(oracle.wall_list)
 
-                cache[v1.position] = (len(self.wall_list), path_len)
+                self._cache_store(cache, v1, path_len)
                 if len(path) >= 2:
                     self.latest_oracle_path = path
                 elif path_len == math.inf:
