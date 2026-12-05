@@ -481,7 +481,18 @@ class MxbaStar(BidirectionalSearchAlgorithm):
             if vn is None:
                 break
             if self.check_node_in_opp_closed(vn, direction=self.direction):
-                break
+                # vn is closed by both sides. Stopping is valid only if UP <= LB with
+                # the current LB (the loop-top check uses the previous iteration's LB).
+                _, _, opp_open, _ = self.get_lists(self.direction)
+                opp_best = opp_open.peek()
+                lb_now = max(vn.f, opp_best.f if opp_best is not None else math.inf)
+                if self.UP <= lb_now:
+                    break
+                raise Exception(
+                    f"ALGORITHM ERROR: stop at {vn.position} (closed by both sides) before UP <= LB: "
+                    f"dir={'F' if self.direction == 0 else 'B'}, g={vn.g}, f={vn.f}, "
+                    f"UP={self.UP}, LB_now={lb_now}"
+                )
             # 5. Expand Node
             self.add_to_close_dir(vn, self.direction)
             self.expand_d(vn, self.direction)
